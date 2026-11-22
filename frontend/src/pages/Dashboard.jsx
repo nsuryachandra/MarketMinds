@@ -288,40 +288,42 @@ export function Dashboard() {
             <Badge tone="neutral">Market data</Badge>
           </div>
 
-          <div className="relative mt-6 grid gap-6 sm:grid-cols-[210px_1fr] sm:items-center">
+          <div className="relative mt-6 grid gap-6 sm:grid-cols-[240px_1fr] sm:items-center">
             {/* Opportunity Index Hero Gauge */}
-            <div className="rounded-2xl border border-line/70 bg-[#FBFCFE] p-4 transition-all duration-300 hover:border-amber-300/60 hover:shadow-soft">
-              <div className="flex items-end gap-2.5">
+            <div className="rounded-2xl border border-line/70 bg-[#FBFCFE] p-4.5 transition-all duration-300 hover:border-amber-300/60 hover:shadow-soft">
+              <div className="flex items-center justify-between gap-2">
+                <p className="text-[10.5px] font-bold uppercase tracking-[0.06em] text-ink-mute">
+                  Opportunity index / 100
+                </p>
+                <span
+                  className={cn(
+                    'inline-flex shrink-0 items-center gap-1 rounded-md px-2 py-0.5 text-[9.5px] font-bold',
+                    scores?.opportunity_index >= 60
+                      ? 'bg-jade-50 text-jade-700 border border-jade-200/60'
+                      : 'bg-gold-50 text-gold-700 border border-gold-200/60',
+                  )}
+                >
+                  <Sparkles className="h-2.5 w-2.5" />
+                  benchmark
+                </span>
+              </div>
+              <div className="mt-2.5 flex items-baseline">
                 {scores?.opportunity_index !== undefined && scores?.opportunity_index !== null ? (
                   <AnimatedNumber
                     value={scores.opportunity_index}
                     decimals={2}
-                    className="tabular font-display text-[46px] font-extrabold leading-[0.95] tracking-[-0.055em] text-ink"
+                    className="tabular font-display text-[44px] font-extrabold leading-[0.95] tracking-[-0.055em] text-ink"
                   />
                 ) : (
-                  <span className="tabular font-display text-[46px] font-extrabold leading-[0.95] tracking-[-0.055em] text-ink">
+                  <span className="tabular font-display text-[44px] font-extrabold leading-[0.95] tracking-[-0.055em] text-ink">
                     —
                   </span>
                 )}
-                <span
-                  className={cn(
-                    'mb-1 inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[10px] font-bold',
-                    scores?.opportunity_index >= 60
-                      ? 'bg-jade-50 text-jade-700'
-                      : 'bg-gold-50 text-gold-700',
-                  )}
-                >
-                  <Sparkles className="h-3 w-3" />
-                  benchmark
-                </span>
               </div>
-              <p className="mt-2 text-[11px] font-bold uppercase tracking-[0.06em] text-ink-mute">
-                Opportunity index / 100
-              </p>
               <Meter
                 value={scores?.opportunity_index ?? 0}
                 tone={scoreTone(scores?.opportunity_index)}
-                className="mt-2.5 w-full"
+                className="mt-3 w-full"
               />
             </div>
 
