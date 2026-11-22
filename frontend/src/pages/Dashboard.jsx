@@ -1,5 +1,6 @@
 import { useMemo } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { motion } from 'framer-motion'
 import {
   Activity,
   ArrowRight,
@@ -31,6 +32,7 @@ import { PanelHeader } from '../components/ui/PanelHeader'
 import { Badge } from '../components/ui/Badge'
 import { Meter } from '../components/ui/Meter'
 import { AnimatedNumber } from '../components/ui/AnimatedNumber'
+import { MagneticButton } from '../components/ui/MagneticButton'
 import { CategoryGlyph, tintHex } from '../components/ui/CategoryGlyph'
 import { RiskGauge } from '../components/domain/RiskGauge'
 import { SearchConsole } from '../components/domain/SearchConsole'
@@ -212,10 +214,12 @@ export function Dashboard() {
               <Search className="h-4 w-4 text-ink-mute" />
               Search
             </button>
-            <button type="button" className="btn-primary" onClick={() => navigate('/risk-analysis')}>
-              <ShieldAlert className="h-4 w-4" />
-              Full risk analysis
-            </button>
+            <MagneticButton strength={0.2}>
+              <button type="button" className="btn-primary" onClick={() => navigate('/risk-analysis')}>
+                <ShieldAlert className="h-4 w-4" />
+                Full risk analysis
+              </button>
+            </MagneticButton>
           </>
         }
       />
@@ -315,9 +319,13 @@ export function Dashboard() {
               />
             </div>
 
-            {/* De-cluttered 4-Metric Unified Strip */}
+            {/* De-cluttered 4-Metric Unified Strip with Spring Hover Physics */}
             <div className="grid grid-cols-2 gap-3">
-              <div className="rounded-xl border border-line/70 bg-[#FBFCFE] p-3 transition-all duration-200 hover:border-amber-200 hover:shadow-xs">
+              <motion.div
+                whileHover={{ y: -3, scale: 1.015 }}
+                transition={{ type: 'spring', stiffness: 380, damping: 25 }}
+                className="rounded-xl border border-line/70 bg-[#FBFCFE] p-3 transition-all duration-200 hover:border-amber-300 hover:shadow-soft cursor-default"
+              >
                 <p className="label">Catchment Supply</p>
                 <p className="tabular mt-1 font-display text-[19px] font-bold text-ink">
                   <AnimatedNumber value={snapshot?.mapped_poi_count ?? 0} /> Places
@@ -325,9 +333,13 @@ export function Dashboard() {
                 <p className="mt-0.5 text-[10px] font-medium text-ink-faint">
                   {cityCategory?.share_of_mapped_pct ?? '—'}% of city mapped supply
                 </p>
-              </div>
+              </motion.div>
 
-              <div className="rounded-xl border border-line/70 bg-[#FBFCFE] p-3 transition-all duration-200 hover:border-amber-200 hover:shadow-xs">
+              <motion.div
+                whileHover={{ y: -3, scale: 1.015 }}
+                transition={{ type: 'spring', stiffness: 380, damping: 25 }}
+                className="rounded-xl border border-line/70 bg-[#FBFCFE] p-3 transition-all duration-200 hover:border-amber-300 hover:shadow-soft cursor-default"
+              >
                 <p className="label">Direct Competitors</p>
                 <p className="tabular mt-1 font-display text-[19px] font-bold text-ink">
                   <AnimatedNumber value={competitors?.competitor_count ?? 0} /> Mapped
@@ -337,9 +349,13 @@ export function Dashboard() {
                     ? `${formatNumber(competitors.unnamed_competitor_count)} unnamed in set`
                     : 'All named outlets'}
                 </p>
-              </div>
+              </motion.div>
 
-              <div className="rounded-xl border border-line/70 bg-[#FBFCFE] p-3 transition-all duration-200 hover:border-amber-200 hover:shadow-xs">
+              <motion.div
+                whileHover={{ y: -3, scale: 1.015 }}
+                transition={{ type: 'spring', stiffness: 380, damping: 25 }}
+                className="rounded-xl border border-line/70 bg-[#FBFCFE] p-3 transition-all duration-200 hover:border-amber-300 hover:shadow-soft cursor-default"
+              >
                 <p className="label">Transit Access</p>
                 <p className="tabular mt-1 font-display text-[19px] font-bold text-ink">
                   <AnimatedNumber value={access?.bus_stops_within_radius ?? 0} /> Bus · <AnimatedNumber value={access?.metro_stations_within_radius ?? 0} /> Metro
@@ -347,9 +363,13 @@ export function Dashboard() {
                 <p className="mt-0.5 text-[10px] font-medium text-ink-faint">
                   Access score {scores?.access_index ?? '—'}/100
                 </p>
-              </div>
+              </motion.div>
 
-              <div className="rounded-xl border border-line/70 bg-[#FBFCFE] p-3 transition-all duration-200 hover:border-amber-200 hover:shadow-xs">
+              <motion.div
+                whileHover={{ y: -3, scale: 1.015 }}
+                transition={{ type: 'spring', stiffness: 380, damping: 25 }}
+                className="rounded-xl border border-line/70 bg-[#FBFCFE] p-3 transition-all duration-200 hover:border-amber-300 hover:shadow-soft cursor-default"
+              >
                 <p className="label">Concentration</p>
                 <p className="tabular mt-1 font-display text-[19px] font-bold text-ink">
                   HHI {snapshot?.category_mix_hhi ?? '—'}
@@ -357,7 +377,7 @@ export function Dashboard() {
                 <p className="mt-0.5 text-[10px] font-medium text-ink-faint">
                   Competition idx {scores?.competition_index ?? '—'}/100
                 </p>
-              </div>
+              </motion.div>
             </div>
           </div>
         </GlassPanel>

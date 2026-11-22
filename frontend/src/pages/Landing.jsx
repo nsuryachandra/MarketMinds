@@ -1,94 +1,32 @@
 import { useState } from 'react'
-import { motion } from 'framer-motion'
+import { motion, AnimatePresence } from 'framer-motion'
 import { Link, useNavigate } from 'react-router-dom'
 import {
+  Activity,
   ArrowRight,
   BarChart3,
   Calculator,
   CheckCircle2,
   Compass,
   GitCompareArrows,
+  Layers,
   MapPin,
   Search,
   ShieldAlert,
   Sparkles,
   TrendingUp,
   UsersRound,
+  Zap,
 } from 'lucide-react'
 import { Logo } from '../components/ui/Logo'
 import { Badge } from '../components/ui/Badge'
 import { AnimatedNumber } from '../components/ui/AnimatedNumber'
+import { SpotlightCard } from '../components/ui/SpotlightCard'
+import { MagneticButton } from '../components/ui/MagneticButton'
 import { SearchConsole } from '../components/domain/SearchConsole'
 import { SourceNote } from '../components/domain/DataState'
 import { useMarket } from '../context/MarketContext'
 import { cn, formatNumber } from '../lib/utils'
-
-const features = [
-  {
-    title: 'Overview',
-    description: 'One market pulse across supply, activity, access, and risk.',
-    to: '/dashboard',
-    icon: BarChart3,
-    tone: 'brand',
-  },
-  {
-    title: 'Market Explorer',
-    description: 'Compare mapped supply and opportunity across 50+ Hyderabad localities.',
-    to: '/market-explorer',
-    icon: Compass,
-    tone: 'sea',
-  },
-  {
-    title: 'Competitor Intelligence',
-    description: 'See nearby businesses, concentration, and category whitespace.',
-    to: '/competitor-intelligence',
-    icon: UsersRound,
-    tone: 'brand',
-  },
-  {
-    title: 'Market Trends',
-    description: 'Read historical licence activity and relative search interest.',
-    to: '/market-trends',
-    icon: TrendingUp,
-    tone: 'jade',
-  },
-  {
-    title: 'Risk Analysis',
-    description: 'Understand location pressure before committing capital.',
-    to: '/risk-analysis',
-    icon: ShieldAlert,
-    tone: 'coral',
-  },
-  {
-    title: 'Location Comparison',
-    description: 'Compare two to four localities on identical evidence.',
-    to: '/location-comparison',
-    icon: GitCompareArrows,
-    tone: 'sea',
-  },
-  {
-    title: 'Financial Feasibility',
-    description: 'Test rent, staffing, investment, and revenue assumptions.',
-    to: '/financial-feasibility',
-    icon: Calculator,
-    tone: 'jade',
-  },
-  {
-    title: 'Market Assistant',
-    description: 'Ask grounded questions about the market you are reviewing.',
-    to: '/market-assistant',
-    icon: Sparkles,
-    tone: 'brand',
-  },
-]
-
-const toneClass = {
-  brand: 'border-brand-100 bg-brand-50 text-brand-700',
-  sea: 'border-sea-100 bg-sea-50 text-sea-700',
-  gold: 'border-gold-100 bg-gold-50 text-gold-700',
-  coral: 'border-coral-100 bg-coral-50 text-coral-700',
-  jade: 'border-jade-100 bg-jade-50 text-jade-700',
-}
 
 const fadeUp = {
   initial: { opacity: 0, y: 12 },
@@ -133,10 +71,10 @@ const HERO_LOCALITIES = [
     topCategory: 'Cafes & Bakeries',
     catchment: '1,000m',
     poisList: [
-      { id: 'am-1', label: 'Coaching Hubs', x: 26, y: 22, color: '#C8792C' },
-      { id: 'am-2', label: 'Irani Cafés', x: 68, y: 32, color: '#0A0D12' },
-      { id: 'am-3', label: 'Metro Bakeries', x: 20, y: 68, color: '#D97706' },
-      { id: 'am-4', label: 'Hardware Marts', x: 74, y: 72, color: '#059669' },
+      { id: 'am-1', label: 'Coaching Hubs', x: 26, y: 22, color: '#C8792C', count: 184, footfall: 'Peak Daytime', trend: '+18% YoY' },
+      { id: 'am-2', label: 'Irani Cafés', x: 68, y: 32, color: '#0A0D12', count: 112, footfall: 'Evening Prime', trend: '+12% YoY' },
+      { id: 'am-3', label: 'Metro Bakeries', x: 20, y: 68, color: '#D97706', count: 74, footfall: 'Transit Corridor', trend: '+14% YoY' },
+      { id: 'am-4', label: 'Hardware Marts', x: 74, y: 72, color: '#059669', count: 96, footfall: 'Consistent Day', trend: '+6% YoY' },
     ],
     segments: [
       { name: 'Cafes & Bakeries', share: 36, color: '#0A0D12' },
@@ -157,10 +95,10 @@ const HERO_LOCALITIES = [
     topCategory: 'Dining & Wellness',
     catchment: '2,000m',
     poisList: [
-      { id: 'gb-1', label: 'Tech Campuses', x: 28, y: 20, color: '#0A0D12' },
-      { id: 'gb-2', label: 'Third-Wave Coffee', x: 72, y: 26, color: '#C8792C' },
-      { id: 'gb-3', label: 'CrossFit Studios', x: 18, y: 70, color: '#059669' },
-      { id: 'gb-4', label: 'Executive Dining', x: 70, y: 72, color: '#D97706' },
+      { id: 'gb-1', label: 'Tech Campuses', x: 28, y: 20, color: '#0A0D12', count: 240, footfall: 'Tech Workforce', trend: '+28% YoY' },
+      { id: 'gb-2', label: 'Third-Wave Coffee', x: 72, y: 26, color: '#C8792C', count: 88, footfall: 'Remote Work', trend: '+34% YoY' },
+      { id: 'gb-3', label: 'CrossFit Studios', x: 18, y: 70, color: '#059669', count: 52, footfall: 'Early/Late Peak', trend: '+22% YoY' },
+      { id: 'gb-4', label: 'Executive Dining', x: 70, y: 72, color: '#D97706', count: 135, footfall: 'Night Life', trend: '+19% YoY' },
     ],
     segments: [
       { name: 'Dining & Food Courts', share: 42, color: '#0A0D12' },
@@ -181,10 +119,10 @@ const HERO_LOCALITIES = [
     topCategory: 'Boutiques & Specialty',
     catchment: '1,500m',
     poisList: [
-      { id: 'bh-1', label: 'Couture Boutiques', x: 24, y: 24, color: '#0A0D12' },
-      { id: 'bh-2', label: 'Artisan Eateries', x: 74, y: 30, color: '#C8792C' },
-      { id: 'bh-3', label: 'Wellness Spas', x: 22, y: 66, color: '#059669' },
-      { id: 'bh-4', label: 'Jewelry Salons', x: 70, y: 74, color: '#D97706' },
+      { id: 'bh-1', label: 'Couture Boutiques', x: 24, y: 24, color: '#0A0D12', count: 142, footfall: 'High Net Worth', trend: '+11% YoY' },
+      { id: 'bh-2', label: 'Artisan Eateries', x: 74, y: 30, color: '#C8792C', count: 98, footfall: 'Bespoke Dining', trend: '+15% YoY' },
+      { id: 'bh-3', label: 'Wellness Spas', x: 22, y: 66, color: '#059669', count: 64, footfall: 'Appointment VIP', trend: '+8% YoY' },
+      { id: 'bh-4', label: 'Jewelry Salons', x: 70, y: 74, color: '#D97706', count: 76, footfall: 'High Cart Value', trend: '+9% YoY' },
     ],
     segments: [
       { name: 'Fine Dining', share: 38, color: '#0A0D12' },
@@ -205,10 +143,10 @@ const HERO_LOCALITIES = [
     topCategory: 'Supermarkets & FMCG',
     catchment: '1,000m',
     poisList: [
-      { id: 'kp-1', label: 'Electronics Hubs', x: 26, y: 22, color: '#0A0D12' },
-      { id: 'kp-2', label: 'Sweet Houses', x: 70, y: 28, color: '#C8792C' },
-      { id: 'kp-3', label: 'Pharmacies', x: 20, y: 72, color: '#059669' },
-      { id: 'kp-4', label: 'Hypermarkets', x: 72, y: 70, color: '#D97706' },
+      { id: 'kp-1', label: 'Electronics Hubs', x: 26, y: 22, color: '#0A0D12', count: 165, footfall: 'Retail Crowds', trend: '+16% YoY' },
+      { id: 'kp-2', label: 'Sweet Houses', x: 70, y: 28, color: '#C8792C', count: 120, footfall: 'Family Footfall', trend: '+10% YoY' },
+      { id: 'kp-3', label: 'Pharmacies', x: 20, y: 72, color: '#059669', count: 95, footfall: 'Daily Footfall', trend: '+7% YoY' },
+      { id: 'kp-4', label: 'Hypermarkets', x: 72, y: 70, color: '#D97706', count: 140, footfall: 'Weekend Surge', trend: '+13% YoY' },
     ],
     segments: [
       { name: 'Supermarkets & FMCG', share: 34, color: '#0A0D12' },
@@ -223,8 +161,12 @@ export function Landing() {
   const navigate = useNavigate()
   const { categories, localities, setLocalityId, metaLoading, metaError, reloadMeta } = useMarket()
   const [activeLocalityIndex, setActiveLocalityIndex] = useState(0)
+  const [activeRadius, setActiveRadius] = useState('1,000m')
+  const [hoveredPoi, setHoveredPoi] = useState(null)
   const activeLocality = HERO_LOCALITIES[activeLocalityIndex]
 
+  const radiusMultiplier = activeRadius === '500m' ? 0.45 : activeRadius === '2,000m' ? 1.75 : 1.0
+  const radiusScale = activeRadius === '500m' ? 0.8 : activeRadius === '2,000m' ? 1.16 : 1.0
   const mappedTotal = categories.reduce((sum, item) => sum + (item.mapped_poi_count ?? 0), 0)
 
   const handleExploreCatchment = (id) => {
@@ -261,10 +203,12 @@ export function Landing() {
             <a href="#limits" className="btn-ghost h-9 text-[12px]">
               Limits
             </a>
-            <Link to="/dashboard" className="btn-primary btn-luminous group ml-2 h-9 px-4 text-[12px] font-semibold tracking-wide">
-              <span>Open workspace</span>
-              <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
-            </Link>
+            <MagneticButton strength={0.22}>
+              <Link to="/dashboard" className="btn-primary btn-luminous group ml-2 h-9 px-4 text-[12px] font-semibold tracking-wide">
+                <span>Open workspace</span>
+                <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+              </Link>
+            </MagneticButton>
           </nav>
           <Link to="/dashboard" className="btn-primary btn-luminous h-9 px-3.5 text-[12px] md:hidden">
             Workspace
@@ -288,10 +232,27 @@ export function Landing() {
                 </span>
               </div>
               <h1 className="mt-5 max-w-[640px] font-display text-[46px] font-bold leading-[1.02] tracking-[-0.055em] text-ink sm:text-[58px] lg:text-[66px]">
-                Know the market
-                <br />
-                <span className="font-serif italic font-normal tracking-normal text-ink-mute">before you </span>
-                <span className="text-gradient-brand">commit.</span>
+                <span className="block overflow-hidden">
+                  <motion.span
+                    initial={{ y: '100%' }}
+                    animate={{ y: 0 }}
+                    transition={{ duration: 0.68, ease: [0.16, 1, 0.3, 1] }}
+                    className="block"
+                  >
+                    Know the market
+                  </motion.span>
+                </span>
+                <span className="block overflow-hidden">
+                  <motion.span
+                    initial={{ y: '100%' }}
+                    animate={{ y: 0 }}
+                    transition={{ duration: 0.68, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+                    className="block"
+                  >
+                    <span className="font-serif italic font-normal tracking-normal text-ink-mute">before you </span>
+                    <span className="text-gradient-brand">commit.</span>
+                  </motion.span>
+                </span>
               </h1>
               <p className="mt-5 max-w-[560px] text-[15px] leading-[1.7] text-ink-mute sm:text-[16px]">
                 Search any business category and locality. MarketMinds connects mapped retail supply,
@@ -385,7 +346,7 @@ export function Landing() {
             <div className="absolute -inset-2 rounded-[36px] bg-gradient-to-br from-brand-500/[0.08] via-blue-500/[0.04] to-sea-500/[0.07] blur-xl" />
 
             <div className="relative overflow-hidden rounded-3xl border border-stone-200/80 bg-white/90 p-5 shadow-[0_24px_50px_-15px_rgba(200,121,44,0.14),0_1px_3px_rgba(16,24,40,0.04)] backdrop-blur-xl sm:p-6">
-              {/* Header: Catchment title and locality switcher pills */}
+              {/* Header: Catchment title, locality switcher pills, and radius filter */}
               <div className="flex flex-col gap-3 border-b border-line/70 pb-4 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                   <div className="flex items-center gap-1.5">
@@ -399,38 +360,95 @@ export function Landing() {
                   </p>
                 </div>
 
-                {/* Locality Selector Pills */}
-                <div className="flex flex-wrap items-center gap-1">
-                  {HERO_LOCALITIES.map((loc, idx) => {
-                    const isActive = activeLocalityIndex === idx
-                    return (
-                      <button
-                        key={loc.id}
-                        type="button"
-                        onClick={() => setActiveLocalityIndex(idx)}
-                        className={cn(
-                          'relative rounded-lg px-2.5 py-1 text-[11px] font-semibold transition-colors duration-200',
-                          isActive ? 'text-white' : 'text-ink-mute hover:text-[#C8792C]',
-                        )}
-                      >
-                        {isActive && (
-                          <motion.div
-                            layoutId="heroRadarPill"
-                            className="absolute inset-0 rounded-lg bg-[#C8792C] shadow-xs"
-                            transition={{ type: 'spring', stiffness: 400, damping: 30 }}
-                          />
-                        )}
-                        <span className="relative z-10">{loc.name}</span>
-                      </button>
-                    )
-                  })}
+                <div className="flex flex-wrap items-center gap-2">
+                  {/* Catchment Radius Selector */}
+                  <div className="flex items-center gap-0.5 rounded-lg border border-amber-200/80 bg-amber-50/40 p-0.5">
+                    {['500m', '1,000m', '2,000m'].map((rad) => {
+                      const isRadActive = activeRadius === rad
+                      return (
+                        <button
+                          key={rad}
+                          type="button"
+                          onClick={() => setActiveRadius(rad)}
+                          className={cn(
+                            'relative rounded-md px-2 py-0.5 text-[10px] font-bold transition-colors duration-150',
+                            isRadActive ? 'text-white' : 'text-ink-mute hover:text-[#C8792C]',
+                          )}
+                        >
+                          {isRadActive && (
+                            <motion.div
+                              layoutId="radarRadiusPill"
+                              className="absolute inset-0 rounded-md bg-[#141416] shadow-2xs"
+                              transition={{ type: 'spring', stiffness: 450, damping: 32 }}
+                            />
+                          )}
+                          <span className="relative z-10">{rad}</span>
+                        </button>
+                      )
+                    })}
+                  </div>
+
+                  {/* Locality Selector Pills */}
+                  <div className="flex flex-wrap items-center gap-1">
+                    {HERO_LOCALITIES.map((loc, idx) => {
+                      const isActive = activeLocalityIndex === idx
+                      return (
+                        <button
+                          key={loc.id}
+                          type="button"
+                          onClick={() => setActiveLocalityIndex(idx)}
+                          className={cn(
+                            'relative rounded-lg px-2.5 py-1 text-[11px] font-semibold transition-colors duration-200',
+                            isActive ? 'text-white' : 'text-ink-mute hover:text-[#C8792C]',
+                          )}
+                        >
+                          {isActive && (
+                            <motion.div
+                              layoutId="heroRadarPill"
+                              className="absolute inset-0 rounded-lg bg-[#C8792C] shadow-xs"
+                              transition={{ type: 'spring', stiffness: 400, damping: 30 }}
+                            />
+                          )}
+                          <span className="relative z-10">{loc.name}</span>
+                        </button>
+                      )
+                    })}
+                  </div>
                 </div>
               </div>
 
-              {/* Spatial Catchment Radar Graphic */}
+              {/* Spatial Catchment Radar Graphic with Interactive Hover Cards */}
               <div className="relative mt-4 flex items-center justify-center overflow-hidden rounded-2xl border border-line/60 bg-gradient-to-b from-[#FAF8F5] to-[#F3EDE4] py-6">
+                {/* Floating POI Inspection Popover Card */}
+                <AnimatePresence>
+                  {hoveredPoi && (
+                    <motion.div
+                      initial={{ opacity: 0, scale: 0.9, y: 6 }}
+                      animate={{ opacity: 1, scale: 1, y: 0 }}
+                      exit={{ opacity: 0, scale: 0.9, y: 4 }}
+                      transition={{ type: 'spring', stiffness: 450, damping: 28 }}
+                      className="pointer-events-none absolute top-3 left-1/2 z-30 -translate-x-1/2 rounded-xl border border-amber-300/90 bg-white/95 px-3.5 py-1.5 shadow-[0_12px_28px_-4px_rgba(200,121,44,0.28)] backdrop-blur-md"
+                    >
+                      <div className="flex items-center gap-2">
+                        <span className="h-2 w-2 rounded-full" style={{ backgroundColor: hoveredPoi.color }} />
+                        <span className="text-[11px] font-bold text-ink">{hoveredPoi.label}</span>
+                        <span className="rounded bg-amber-50 px-1.5 py-0.2 text-[9px] font-bold text-[#C8792C]">
+                          {hoveredPoi.trend}
+                        </span>
+                      </div>
+                      <p className="mt-0.5 text-[9.5px] font-medium text-ink-mute">
+                        <span className="font-bold text-ink">{hoveredPoi.count} verified locations</span> · {hoveredPoi.footfall}
+                      </p>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+
                 {/* SVG Concentric Rings and Radar Animation */}
-                <div className="relative h-[210px] w-[210px]">
+                <motion.div
+                  animate={{ scale: radiusScale }}
+                  transition={{ type: 'spring', stiffness: 300, damping: 26 }}
+                  className="relative h-[210px] w-[210px]"
+                >
                   {/* Concentric Catchment Orbit Circles */}
                   <div className="absolute inset-0 rounded-full border border-dashed border-amber-200/80" />
                   <div className="absolute inset-[24px] rounded-full border border-dashed border-amber-300/70" />
@@ -462,10 +480,10 @@ export function Landing() {
 
                   {/* Concentric Distance Labels */}
                   <span className="pointer-events-none absolute left-1/2 top-2 -translate-x-1/2 text-[8.5px] font-bold tracking-wider text-amber-700/80">
-                    {activeLocality.catchment}
+                    {activeRadius}
                   </span>
                   <span className="pointer-events-none absolute left-1/2 top-[26px] -translate-x-1/2 text-[8px] font-bold tracking-wider text-amber-600">
-                    500m
+                    {activeRadius === '500m' ? '250m' : activeRadius === '2,000m' ? '1,000m' : '500m'}
                   </span>
 
                   {/* Dynamic Mapped POI Floating Nodes */}
@@ -483,8 +501,10 @@ export function Landing() {
                         layout: { type: 'spring', stiffness: 340, damping: 28 },
                         y: { repeat: Infinity, duration: 3.2 + idx * 0.5, ease: 'easeInOut' },
                       }}
-                      whileHover={{ scale: 1.12, y: -5 }}
-                      className="absolute flex items-center gap-1.5 rounded-full bg-white/95 px-2.5 py-0.5 shadow-xs border border-amber-200/90 cursor-default select-none transition-shadow hover:shadow-soft"
+                      onMouseEnter={() => setHoveredPoi(poi)}
+                      onMouseLeave={() => setHoveredPoi(null)}
+                      whileHover={{ scale: 1.15, y: -6 }}
+                      className="absolute flex items-center gap-1.5 rounded-full bg-white/95 px-2.5 py-0.5 shadow-xs border border-amber-200/90 cursor-pointer select-none transition-shadow hover:shadow-soft hover:border-amber-400"
                       style={{ left: `${poi.x}%`, top: `${poi.y}%` }}
                     >
                       <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: poi.color }} />
@@ -499,7 +519,7 @@ export function Landing() {
                       <span className="absolute -inset-1.5 animate-ping rounded-full bg-[#F4D9A0] opacity-60" />
                     </div>
                   </div>
-                </div>
+                </motion.div>
 
                 {/* Catchment Info Badge */}
                 <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between rounded-lg bg-white/85 px-3 py-1.5 text-[10px] shadow-xs backdrop-blur-sm border border-line/60">
@@ -512,10 +532,10 @@ export function Landing() {
               <div className="mt-4 grid grid-cols-3 divide-x divide-line/70 rounded-xl border border-line/70 bg-[#FAF8F5] p-2.5">
                 <div className="px-2">
                   <p className="text-[9px] font-bold uppercase tracking-[0.06em] text-ink-faint">
-                    Catchment Supply
+                    Catchment Supply ({activeRadius})
                   </p>
                   <p className="tabular mt-0.5 font-display text-[17px] font-bold text-ink">
-                    <AnimatedNumber value={activeLocality.pois} /> POIs
+                    <AnimatedNumber value={Math.round(activeLocality.pois * radiusMultiplier)} /> POIs
                   </p>
                   <p className="text-[9px] font-medium text-ink-faint truncate">{activeLocality.topCategory}</p>
                 </div>
@@ -645,51 +665,350 @@ export function Landing() {
         <section id="views" className="mx-auto w-full max-w-[1240px] px-4 py-16 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
             <div>
-              <p className="label">Connected decision views</p>
-              <h2 className="mt-2 max-w-xl font-display text-[30px] font-bold tracking-[-0.045em] text-ink sm:text-[36px]">
-                One market. Eight ways to understand it.
+              <div className="inline-flex items-center gap-1.5 rounded-full border border-amber-200/80 bg-white/80 px-2.5 py-0.5 text-[10.5px] font-bold uppercase tracking-wider text-[#C8792C]">
+                <Layers className="h-3 w-3" />
+                Evidence Workspace
+              </div>
+              <h2 className="mt-2.5 max-w-xl font-display text-[30px] font-bold tracking-[-0.045em] text-ink sm:text-[38px]">
+                One market. Connected decision views.
               </h2>
             </div>
-            <p className="max-w-sm text-[12px] leading-relaxed text-ink-mute">
-              Change the category, locality, or radius once. Every view recalculates from the same
-              market context.
+            <p className="max-w-md text-[13px] leading-relaxed text-ink-mute">
+              Change the category, locality, or radius once. Every specialized analytical engine
+              recalculates instantly from the exact same spatial evidence.
             </p>
           </div>
 
-          <div className="mt-7 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-            {features.map((feature, index) => (
-              <motion.div
-                key={feature.to}
-                {...fadeUp}
-                transition={{ ...fadeUp.transition, delay: index * 0.03 }}
-                whileHover={{ y: -5, scale: 1.012 }}
-                className="h-full"
-              >
-                <Link
-                  to={feature.to}
-                  className="group flex h-full flex-col rounded-xl border border-line bg-white p-4 transition-all duration-300 hover:border-amber-300 hover:shadow-[0_12px_28px_-6px_rgba(200,121,44,0.18)]"
-                >
-                  <span
-                    className={cn(
-                      'flex h-9 w-9 items-center justify-center rounded-lg border transition-transform duration-300 group-hover:scale-110',
-                      toneClass[feature.tone],
-                    )}
-                  >
-                    <feature.icon className="h-4 w-4" strokeWidth={1.9} />
-                  </span>
-                  <h3 className="mt-3.5 font-display text-[14px] font-bold tracking-[-0.02em] text-ink transition-colors group-hover:text-[#C8792C]">
-                    {feature.title}
+          <div className="mt-9 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {/* Cell 1 (Featured: Spans 2 cols on lg): Market Explorer & Spatial Radar */}
+            <SpotlightCard className="p-6 lg:col-span-2">
+              <Link to="/market-explorer" className="flex h-full flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-amber-200 bg-amber-50 text-[#C8792C]">
+                      <Compass className="h-5 w-5" />
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-white/90 px-2.5 py-1 text-[10px] font-bold text-ink">
+                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                      54 Localities Mapped
+                    </span>
+                  </div>
+
+                  <h3 className="mt-5 font-display text-[20px] font-bold tracking-[-0.03em] text-ink">
+                    Catchment Explorer & Spatial Density
                   </h3>
-                  <p className="mt-1 flex-1 text-[11px] leading-relaxed text-ink-mute">
-                    {feature.description}
+                  <p className="mt-1.5 max-w-lg text-[12px] leading-relaxed text-ink-mute">
+                    Full spatial audit across commercial corridors, metro transit buffers, and micro-markets.
+                    Filter by catchment radius and compare density across Hyderabad.
                   </p>
-                  <span className="mt-3 inline-flex items-center gap-1 text-[10.5px] font-bold text-[#C8792C]">
-                    <span>Open view</span>
-                    <ArrowRight className="h-3 w-3 transition-transform duration-200 group-hover:translate-x-1" />
-                  </span>
-                </Link>
-              </motion.div>
-            ))}
+                </div>
+
+                {/* Interactive Mini Spatial Preview */}
+                <div className="mt-5 overflow-hidden rounded-xl border border-line/70 bg-[#FAF8F5] p-3.5">
+                  <div className="flex items-center justify-between text-[11px] font-semibold text-ink-mute pb-2 border-b border-line/60">
+                    <span>Active Catchment Audit</span>
+                    <span className="font-mono text-[10.5px] font-bold text-[#C8792C]">5,409 Outlets Verified</span>
+                  </div>
+                  <div className="mt-3 grid grid-cols-4 gap-2 text-center">
+                    {[
+                      { name: 'Ameerpet', pois: 762, tag: 'Interchange' },
+                      { name: 'Gachibowli', pois: 894, tag: 'Tech Spine' },
+                      { name: 'Banjara Hills', pois: 648, tag: 'Luxury Core' },
+                      { name: 'Kukatpally', pois: 815, tag: 'High-Density' },
+                    ].map((hub) => (
+                      <div key={hub.name} className="rounded-lg border border-line/60 bg-white/80 p-2 shadow-2xs">
+                        <p className="font-display text-[14px] font-bold text-ink">{hub.pois}</p>
+                        <p className="text-[10px] font-semibold text-ink-mute truncate">{hub.name}</p>
+                        <p className="text-[8.5px] font-medium text-amber-700/80">{hub.tag}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="mt-5 inline-flex items-center gap-1.5 text-[11px] font-bold text-[#C8792C]">
+                  <span>Launch Spatial Explorer</span>
+                  <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+                </div>
+              </Link>
+            </SpotlightCard>
+
+            {/* Cell 2: Directional Risk Engine */}
+            <SpotlightCard className="p-6">
+              <Link to="/risk-analysis" className="flex h-full flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-rose-200 bg-rose-50 text-rose-600">
+                      <ShieldAlert className="h-5 w-5" />
+                    </span>
+                    <span className="rounded-full border border-amber-200/80 bg-amber-50 px-2.5 py-0.5 text-[10px] font-bold text-[#C8792C]">
+                      Risk Index
+                    </span>
+                  </div>
+
+                  <h3 className="mt-5 font-display text-[18px] font-bold tracking-[-0.025em] text-ink">
+                    Directional Risk Gauge
+                  </h3>
+                  <p className="mt-1.5 text-[12px] leading-relaxed text-ink-mute">
+                    Calibrated index based on category saturation, licence filing velocity, and transit friction.
+                  </p>
+                </div>
+
+                {/* Mini Risk Arc Visual */}
+                <div className="my-4 flex items-center justify-center py-2">
+                  <div className="relative flex flex-col items-center">
+                    <svg viewBox="0 0 120 70" width="120" height="70">
+                      <path
+                        d="M 15 60 A 45 45 0 0 1 105 60"
+                        fill="none"
+                        stroke="#E5EAF1"
+                        strokeWidth="10"
+                        strokeLinecap="round"
+                      />
+                      <motion.path
+                        d="M 15 60 A 45 45 0 0 1 105 60"
+                        fill="none"
+                        stroke="url(#bento-risk-grad)"
+                        strokeWidth="10"
+                        strokeLinecap="round"
+                        initial={{ pathLength: 0 }}
+                        whileInView={{ pathLength: 0.45 }}
+                        transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
+                      />
+                      <defs>
+                        <linearGradient id="bento-risk-grad" x1="0" y1="0" x2="1" y2="0">
+                          <stop offset="0%" stopColor="#F4D9A0" />
+                          <stop offset="100%" stopColor="#C8792C" />
+                        </linearGradient>
+                      </defs>
+                    </svg>
+                    <div className="absolute bottom-0 text-center">
+                      <span className="font-display text-[22px] font-extrabold text-ink">41</span>
+                      <p className="text-[9px] font-bold uppercase text-amber-700">Moderate Risk</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#C8792C]">
+                  <span>Review Risk Analysis</span>
+                  <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+                </div>
+              </Link>
+            </SpotlightCard>
+
+            {/* Cell 3: Competitor Intelligence */}
+            <SpotlightCard className="p-6">
+              <Link to="/competitor-intelligence" className="flex h-full flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-sky-200 bg-sky-50 text-sky-700">
+                      <UsersRound className="h-5 w-5" />
+                    </span>
+                    <span className="rounded-full border border-sky-200 bg-sky-50 px-2 py-0.5 text-[9.5px] font-bold text-sky-700">
+                      Whitespace
+                    </span>
+                  </div>
+
+                  <h3 className="mt-5 font-display text-[18px] font-bold tracking-[-0.025em] text-ink">
+                    Competitor Intelligence
+                  </h3>
+                  <p className="mt-1.5 text-[12px] leading-relaxed text-ink-mute">
+                    Map named competitors and detect underserved market gaps within walking radius.
+                  </p>
+                </div>
+
+                {/* Mini Whitespace Bar */}
+                <div className="my-4 rounded-xl border border-line/60 bg-[#FAF8F5] p-3">
+                  <div className="flex justify-between text-[10px] font-semibold text-ink-mute">
+                    <span>Category Mix Saturation</span>
+                    <span className="font-bold text-ink">HHI 1921</span>
+                  </div>
+                  <div className="mt-2 flex h-2 w-full overflow-hidden rounded-full bg-line-soft">
+                    <div style={{ width: '42%' }} className="bg-[#141416]" />
+                    <div style={{ width: '28%' }} className="bg-[#C8792C]" />
+                    <div style={{ width: '18%' }} className="bg-[#059669]" />
+                    <div style={{ width: '12%' }} className="bg-[#D97706]" />
+                  </div>
+                </div>
+
+                <div className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#C8792C]">
+                  <span>Audit Competitors</span>
+                  <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+                </div>
+              </Link>
+            </SpotlightCard>
+
+            {/* Cell 4: Market Trends & Historical Filings */}
+            <SpotlightCard className="p-6">
+              <Link to="/market-trends" className="flex h-full flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-700">
+                      <TrendingUp className="h-5 w-5" />
+                    </span>
+                    <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[9.5px] font-bold text-emerald-700">
+                      +14.2% YoY
+                    </span>
+                  </div>
+
+                  <h3 className="mt-5 font-display text-[18px] font-bold tracking-[-0.025em] text-ink">
+                    Historical Filing Velocity
+                  </h3>
+                  <p className="mt-1.5 text-[12px] leading-relaxed text-ink-mute">
+                    Read GHMC trade licence momentum alongside relative Google search curves over 4 years.
+                  </p>
+                </div>
+
+                {/* Mini SVG Sparkline Trend */}
+                <div className="my-4 flex items-center justify-center rounded-xl border border-line/60 bg-[#FAF8F5] p-3">
+                  <svg viewBox="0 0 160 40" width="100%" height="40" className="overflow-visible">
+                    <path
+                      d="M 5 32 Q 40 28, 70 20 T 110 14 T 155 6"
+                      fill="none"
+                      stroke="#C8792C"
+                      strokeWidth="2.5"
+                      strokeLinecap="round"
+                    />
+                    <circle cx="155" cy="6" r="3.5" fill="#C8792C" className="animate-ping opacity-75" />
+                    <circle cx="155" cy="6" r="3.5" fill="#C8792C" />
+                  </svg>
+                </div>
+
+                <div className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#C8792C]">
+                  <span>Explore Market Trends</span>
+                  <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+                </div>
+              </Link>
+            </SpotlightCard>
+
+            {/* Cell 5: Financial Feasibility */}
+            <SpotlightCard className="p-6">
+              <Link to="/financial-feasibility" className="flex h-full flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-amber-200 bg-amber-50 text-[#C8792C]">
+                      <Calculator className="h-5 w-5" />
+                    </span>
+                    <span className="rounded-full border border-line bg-white px-2 py-0.5 text-[9.5px] font-bold text-ink">
+                      Breakeven
+                    </span>
+                  </div>
+
+                  <h3 className="mt-5 font-display text-[18px] font-bold tracking-[-0.025em] text-ink">
+                    Financial Feasibility
+                  </h3>
+                  <p className="mt-1.5 text-[12px] leading-relaxed text-ink-mute">
+                    Stress-test commercial rent ceilings, staffing overheads, and investment payback horizons.
+                  </p>
+                </div>
+
+                {/* Mini Financial Assumptions Preview */}
+                <div className="my-4 grid grid-cols-2 gap-2 text-center">
+                  <div className="rounded-lg border border-line/60 bg-[#FAF8F5] p-2">
+                    <p className="font-display text-[14px] font-bold text-ink">₹65k/mo</p>
+                    <p className="text-[9px] font-medium text-ink-faint">Rent Ceiling</p>
+                  </div>
+                  <div className="rounded-lg border border-line/60 bg-[#FAF8F5] p-2">
+                    <p className="font-display text-[14px] font-bold text-emerald-700">14.2 mo</p>
+                    <p className="text-[9px] font-medium text-ink-faint">Payback Target</p>
+                  </div>
+                </div>
+
+                <div className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#C8792C]">
+                  <span>Test Financial Feasibility</span>
+                  <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+                </div>
+              </Link>
+            </SpotlightCard>
+
+            {/* Cell 6 (Spans 2 cols on lg): Evidence-Grounded AI Assistant */}
+            <SpotlightCard className="p-6 lg:col-span-2">
+              <Link to="/market-assistant" className="flex h-full flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-amber-200 bg-amber-50 text-[#C8792C]">
+                      <Sparkles className="h-5 w-5" />
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[10px] font-bold text-emerald-800">
+                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-600 animate-pulse" />
+                      Grounded in Civic Evidence
+                    </span>
+                  </div>
+
+                  <h3 className="mt-5 font-display text-[20px] font-bold tracking-[-0.03em] text-ink">
+                    Market Intelligence Assistant
+                  </h3>
+                  <p className="mt-1.5 max-w-xl text-[12px] leading-relaxed text-ink-mute">
+                    Ask grounded cross-sectional questions without AI hallucination. Every response is synthesized
+                    strictly from audited OSM supply, GHMC licences, and mobility access.
+                  </p>
+                </div>
+
+                {/* Interactive Simulated Prompt Chip */}
+                <div className="mt-4 rounded-xl border border-line/70 bg-[#FAF8F5] p-3.5">
+                  <div className="flex items-center gap-2">
+                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#141416] text-[10px] text-white font-mono">
+                      Q
+                    </span>
+                    <p className="text-[11.5px] font-semibold text-ink">
+                      "Is Jubilee Hills saturated for specialty bakeries compared to Srinagar Colony?"
+                    </p>
+                  </div>
+                  <div className="mt-2.5 flex items-center gap-2 text-[10px] font-medium text-ink-mute pl-7">
+                    <span className="h-1.5 w-1.5 rounded-full bg-amber-500" />
+                    <span>Cross-referencing 54 localities · 1,339 cafes & bakeries mapped</span>
+                  </div>
+                </div>
+
+                <div className="mt-5 inline-flex items-center gap-1.5 text-[11px] font-bold text-[#C8792C]">
+                  <span>Ask Market Assistant</span>
+                  <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+                </div>
+              </Link>
+            </SpotlightCard>
+
+            {/* Cell 7: Multi-Location Comparison Matrix */}
+            <SpotlightCard className="p-6">
+              <Link to="/location-comparison" className="flex h-full flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-purple-200 bg-purple-50 text-purple-700">
+                      <GitCompareArrows className="h-5 w-5" />
+                    </span>
+                    <span className="rounded-full border border-purple-200 bg-purple-50 px-2 py-0.5 text-[9.5px] font-bold text-purple-700">
+                      Multi-catchment
+                    </span>
+                  </div>
+
+                  <h3 className="mt-5 font-display text-[18px] font-bold tracking-[-0.025em] text-ink">
+                    Location Comparison Matrix
+                  </h3>
+                  <p className="mt-1.5 text-[12px] leading-relaxed text-ink-mute">
+                    Compare up to 4 Hyderabad localities side-by-side on identical supply and transit access metrics.
+                  </p>
+                </div>
+
+                {/* Mini Comparison Bar Table */}
+                <div className="my-4 space-y-1.5 rounded-xl border border-line/60 bg-[#FAF8F5] p-3 text-[10px]">
+                  <div className="flex justify-between font-bold text-ink">
+                    <span>Ameerpet</span>
+                    <span className="text-[#C8792C]">98/100 Transit</span>
+                  </div>
+                  <div className="flex justify-between font-bold text-ink">
+                    <span>Gachibowli</span>
+                    <span className="text-[#C8792C]">91/100 Transit</span>
+                  </div>
+                  <div className="flex justify-between font-bold text-ink">
+                    <span>Banjara Hills</span>
+                    <span className="text-[#C8792C]">88/100 Transit</span>
+                  </div>
+                </div>
+
+                <div className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#C8792C]">
+                  <span>Compare Localities</span>
+                  <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+                </div>
+              </Link>
+            </SpotlightCard>
           </div>
         </section>
 
