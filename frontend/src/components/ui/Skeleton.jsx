@@ -240,40 +240,138 @@ export function CompetitorSkeleton() {
 }
 
 /**
- * RiskAnalysisSkeleton - Replicates Risk Analysis layout
+ * RiskAnalysisSkeleton - Replicates Risk Analysis layout 1:1
  */
 export function RiskAnalysisSkeleton() {
   return (
     <div className="space-y-5 animate-in fade-in duration-300">
-      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between border-b border-line/60 pb-4">
-        <div className="space-y-1.5">
-          <Skeleton className="h-3 w-24" />
-          <Skeleton className="h-7 w-60" />
+      {/* Header Skeleton */}
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-line/60 pb-5">
+        <div className="space-y-2">
+          <Skeleton className="h-3 w-28" />
+          <Skeleton className="h-8 w-64" />
+          <Skeleton className="h-4 w-96 max-w-full" />
         </div>
-        <Skeleton className="h-9 w-32 rounded-xl" />
+        <div className="flex items-center gap-2">
+          <Skeleton className="h-9 w-32 rounded-xl" />
+          <Skeleton className="h-9 w-36 rounded-xl" />
+        </div>
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-[1fr_1.3fr]">
-        <div className="rounded-2xl border border-line/80 bg-white p-5 flex flex-col items-center justify-center space-y-4">
-          <Skeleton className="h-4 w-36" />
-          <div className="h-44 w-44 rounded-full border-4 border-dashed border-stone-200/80 flex items-center justify-center">
-            <Skeleton className="h-12 w-16" />
+      {/* Main Grid: [Left: 380px Cost Assumptions | Right: 1fr Risk Profile] */}
+      <div className="grid gap-4 xl:grid-cols-[380px_minmax(0,1fr)]">
+        {/* Left Card: 01 · Costs / Cost assumptions */}
+        <div className="rounded-2xl border border-line/80 bg-white p-5 shadow-soft space-y-4">
+          {/* Panel Header */}
+          <div className="space-y-1.5 border-b border-line/60 pb-3">
+            <Skeleton className="h-2.5 w-20" />
+            <Skeleton className="h-5 w-36" />
+            <Skeleton className="h-3 w-64 max-w-full" />
           </div>
-          <Skeleton className="h-3 w-40" />
-        </div>
 
-        <div className="rounded-2xl border border-line/80 bg-white p-5 space-y-3">
-          <Skeleton className="h-4 w-48" />
-          <div className="space-y-3 pt-2">
-            {[1, 2, 3, 4].map((i) => (
-              <div key={i} className="space-y-1">
-                <div className="flex justify-between">
+          {/* Current Market Preview Box */}
+          <div className="rounded-xl border border-line/60 bg-[#FAF8F5] p-3 space-y-2">
+            <Skeleton className="h-2 w-20" />
+            <div className="flex items-center gap-2.5">
+              <Skeleton className="h-8 w-8 rounded-lg" />
+              <div className="space-y-1">
+                <Skeleton className="h-3.5 w-28" />
+                <Skeleton className="h-2.5 w-36" />
+              </div>
+            </div>
+            <Skeleton className="h-2 w-48" />
+          </div>
+
+          {/* 4 Form Input Fields */}
+          <div className="space-y-3 pt-1">
+            {[
+              { label: 'Monthly rent', hint: 'w-48' },
+              { label: 'Staff expenses / month', hint: 'w-56' },
+              { label: 'Other monthly expenses', hint: 'w-52' },
+              { label: 'Expected monthly revenue', hint: 'w-60' },
+            ].map((field, i) => (
+              <div key={i} className="space-y-1.5">
+                <Skeleton className="h-2.5 w-28" />
+                <div className="h-9 w-full rounded-xl border border-line/60 bg-[#FAF8F5] px-3 flex items-center">
                   <Skeleton className="h-3 w-32" />
-                  <Skeleton className="h-3 w-16" />
                 </div>
-                <Skeleton className="h-2 w-full rounded-full" />
+                <Skeleton className={`h-2 ${field.hint}`} />
               </div>
             ))}
+          </div>
+
+          {/* Info Box */}
+          <div className="rounded-xl border border-line/60 bg-[#FAF8F5] p-2.5 flex items-start gap-2">
+            <Skeleton className="h-3.5 w-3.5 shrink-0 rounded-full" />
+            <div className="space-y-1 w-full">
+              <Skeleton className="h-2 w-full" />
+              <Skeleton className="h-2 w-3/4" />
+            </div>
+          </div>
+
+          {/* Bottom Button */}
+          <Skeleton className="h-9 w-full rounded-xl" />
+        </div>
+
+        {/* Right Card: 02 · Estimate / Risk profile */}
+        <div className="rounded-2xl border border-line/80 bg-white shadow-soft overflow-hidden">
+          {/* Panel Header + Badges */}
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line/60 p-5">
+            <div className="space-y-1">
+              <Skeleton className="h-2.5 w-24" />
+              <Skeleton className="h-5 w-32" />
+              <Skeleton className="h-3 w-56" />
+            </div>
+            <div className="flex items-center gap-2">
+              <Skeleton className="h-6 w-32 rounded-full" />
+              <Skeleton className="h-6 w-24 rounded-full" />
+            </div>
+          </div>
+
+          {/* Content Split: [Left: 250px Arc Gauge | Right: 1fr Breakdown] */}
+          <div className="grid items-center gap-6 p-5 md:grid-cols-[250px_1fr]">
+            {/* Sub-column 1: The Arc Gauge */}
+            <div className="flex flex-col items-center justify-center space-y-3 py-2">
+              <div className="relative flex h-44 w-44 items-center justify-center rounded-full border-4 border-dashed border-amber-200/80">
+                <div className="text-center space-y-1">
+                  <Skeleton className="h-10 w-16 mx-auto" />
+                  <Skeleton className="h-2.5 w-20 mx-auto" />
+                </div>
+              </div>
+              <Skeleton className="h-5 w-24 rounded-full" />
+              <Skeleton className="h-2.5 w-36" />
+            </div>
+
+            {/* Sub-column 2: Classification + 2x2 Grid */}
+            <div className="space-y-4">
+              <div className="space-y-1.5">
+                <Skeleton className="h-2.5 w-36" />
+                <Skeleton className="h-7 w-60" />
+                <Skeleton className="h-3 w-80 max-w-full" />
+              </div>
+
+              {/* 2x2 Grid of Factor Score Cards */}
+              <div className="grid grid-cols-2 gap-2.5">
+                {[
+                  'Mapped competitive supply',
+                  'GHMC circle activity',
+                  'Accessibility context',
+                  'Operating cost pressure',
+                ].map((name, i) => (
+                  <div key={i} className="rounded-xl border border-line/60 bg-[#FAF8F5] p-2.5 space-y-1.5">
+                    <Skeleton className="h-2.5 w-28" />
+                    <Skeleton className="h-5 w-16" />
+                    <Skeleton className="h-1.5 w-full rounded-full" />
+                    <Skeleton className="h-2 w-20" />
+                  </div>
+                ))}
+              </div>
+
+              {/* Footer Note */}
+              <div className="rounded-lg border border-line/50 bg-[#FAF8F5] p-2">
+                <Skeleton className="h-2.5 w-72 max-w-full" />
+              </div>
+            </div>
           </div>
         </div>
       </div>
