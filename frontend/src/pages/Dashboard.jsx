@@ -263,7 +263,7 @@ export function Dashboard() {
                 </Badge>
                 <span className="text-[9.5px] font-semibold text-ink-faint">
                   {snapshot?.catchment?.radius_m
-                    ? `${snapshot.catchment.radius_m / 1000} km catchment`
+                    ? `${snapshot.catchment.radius_m / 1000} km area`
                     : ''}
                 </span>
               </div>
@@ -330,7 +330,7 @@ export function Dashboard() {
                   className="w-full"
                 />
                 <div className="mt-2 flex items-center justify-between text-[10.5px] font-medium text-ink-faint">
-                  <span>Catchment potential</span>
+                  <span>Market potential</span>
                   <span className="font-bold text-ink-mute">
                     {(scores?.opportunity_index ?? 0) >= 60
                       ? 'High expansion'
@@ -349,7 +349,7 @@ export function Dashboard() {
                 transition={{ type: 'spring', stiffness: 380, damping: 25 }}
                 className="rounded-xl border border-line/70 bg-[#FBFCFE] p-3 transition-all duration-200 hover:border-amber-300 hover:shadow-soft cursor-default"
               >
-                <p className="label">Catchment Supply</p>
+                <p className="label">Nearby Businesses</p>
                 <p className="tabular mt-1 font-display text-[19px] font-bold text-ink">
                   <AnimatedNumber value={snapshot?.mapped_poi_count ?? 0} /> Places
                 </p>
@@ -502,7 +502,7 @@ export function Dashboard() {
         <GlassPanel className="p-5">
           <PanelHeader
             title="Top localities"
-            description={`Highest mapped ${category?.shortName ?? category?.name} counts in a ${radius / 1000} km catchment.`}
+            description={`Highest mapped ${category?.shortName ?? category?.name} counts within ${radius / 1000} km.`}
             icon={Compass}
           />
           <div className="mt-3 h-[230px] w-full">
@@ -527,7 +527,7 @@ export function Dashboard() {
 
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
         <MetricCard
-          label="Catchment density"
+          label="Business density"
           value={snapshot?.density_per_sq_km ?? '—'}
           icon={Building2}
           tone="brand"

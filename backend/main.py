@@ -12,7 +12,8 @@ from fastapi import Depends, FastAPI, HTTPException, Query, Request
 from fastapi.encoders import jsonable_encoder
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 BACKEND_DIR = Path(__file__).resolve().parent
@@ -109,9 +110,9 @@ app = FastAPI(
 )
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
+    allow_origins=["*"],
     allow_credentials=False,
-    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_methods=["*"],
     allow_headers=["*"],
 )
 
@@ -592,3 +593,30 @@ def financial_estimate(payload: FinancialEstimateRequest) -> dict[str, Any]:
 async def market_assistant(payload: AssistantChatRequest) -> dict[str, Any]:
     messages = [message.model_dump() for message in payload.messages]
     return await asyncio.to_thread(assistant_chat, messages, payload.context)
+
+
+# --- Static File & Single Page Application (SPA) Serving for Render Full-Stack Deployment ---
+FRONTEND_DIST = BACKEND_DIR.parent / "frontend" / "dist"
+
+if FRONTEND_DIST.exists():
+    assets_dir = FRONTEND_DIST / "assets"
+    if assets_dir.exists():
+        app.mount("/assets", StaticFiles(directory=str(assets_dir)), name="assets")
+
+    @app.get("/{full_path:path}", include_in_schema=False)
+    async def serve_spa(full_path: str):
+        # Do not intercept API, docs, or OpenAPI schema
+        if full_path.startswith("api/") or full_path in ("docs", "redoc", "openapi.json"):
+            raise HTTPException(status_code=404, detail="Not Found")
+
+        target_file = FRONTEND_DIST / full_path
+        if full_path and target_file.is_file():
+            return FileResponse(target_file)
+
+        index_file = FRONTEND_DIST / "index.html"
+        if index_file.exists():
+            return FileResponse(index_file)
+        raise HTTPException(
+            status_code=404,
+            detail="Frontend build index.html not found. Run 'npm run build' inside frontend.",
+        )

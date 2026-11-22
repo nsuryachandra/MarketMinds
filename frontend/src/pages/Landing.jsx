@@ -290,7 +290,7 @@ export function Landing() {
                       className="tabular font-display text-[22px] font-bold tracking-[-0.04em] text-ink sm:text-[25px]"
                     />
                   ),
-                  label: 'Active Catchments',
+                  label: 'Active Localities',
                   detail: '155 GHMC wards covered',
                 },
                 {
@@ -340,7 +340,7 @@ export function Landing() {
             <div className="absolute -inset-2 rounded-[36px] bg-gradient-to-br from-brand-500/[0.08] via-blue-500/[0.04] to-sea-500/[0.07] blur-xl" />
 
             <div className="relative overflow-hidden rounded-3xl border border-stone-200/80 bg-white/90 p-5 shadow-[0_24px_50px_-15px_rgba(200,121,44,0.14),0_1px_3px_rgba(16,24,40,0.04)] backdrop-blur-xl sm:p-6">
-              {/* Header: Catchment title, live radar telemetry, and locality switcher */}
+              {/* Header: Area title, live radar telemetry, and locality switcher */}
               <div className="space-y-3 border-b border-line/70 pb-4">
                 <div className="flex items-center justify-between">
                   <div>
@@ -350,11 +350,11 @@ export function Landing() {
                         <span className="relative inline-flex h-2 w-2 rounded-full bg-[#C8792C]" />
                       </span>
                       <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#C8792C]">
-                        Live Spatial Radar
+                        Live Area Radar
                       </p>
                     </div>
                     <h3 className="mt-0.5 font-display text-[18px] font-bold tracking-tight text-ink whitespace-nowrap">
-                      {activeLocality.name} Catchment
+                      {activeLocality.name} Market Area
                     </h3>
                   </div>
 
@@ -578,7 +578,7 @@ export function Landing() {
               {/* Proportional Category Distribution Bar */}
               <div className="mt-4">
                 <div className="flex items-center justify-between text-[10px]">
-                  <span className="font-bold text-ink-mute">Catchment Category Mix</span>
+                  <span className="font-bold text-ink-mute">Area Business Mix</span>
                   <span className="text-[9px] text-ink-faint">OpenStreetMap Verified</span>
                 </div>
                 {/* Segmented Bar */}
@@ -607,13 +607,13 @@ export function Landing() {
                 </div>
               </div>
 
-              {/* Interactive CTA button to open that exact catchment */}
+              {/* Interactive CTA button to open that exact area */}
               <button
                 type="button"
                 onClick={() => handleExploreCatchment(activeLocality.id)}
                 className="btn-secondary group mt-5 flex w-full items-center justify-center gap-2 rounded-xl py-2.5 text-[12.5px] font-bold text-ink"
               >
-                <span>Explore {activeLocality.name} in Catchment Explorer</span>
+                <span>Explore {activeLocality.name} in Market Explorer</span>
                 <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
               </button>
             </div>
@@ -709,18 +709,18 @@ export function Landing() {
                   </div>
 
                   <h3 className="mt-5 font-display text-[20px] font-bold tracking-[-0.03em] text-ink">
-                    Catchment Explorer & Spatial Density
+                    Market Explorer & Business Density
                   </h3>
                   <p className="mt-1.5 max-w-lg text-[12px] leading-relaxed text-ink-mute">
                     Full spatial audit across commercial corridors, metro transit buffers, and micro-markets.
-                    Filter by catchment radius and compare density across Hyderabad.
+                    Filter by search radius and compare density across Hyderabad.
                   </p>
                 </div>
 
                 {/* Interactive Mini Spatial Preview */}
                 <div className="mt-5 overflow-hidden rounded-xl border border-line/70 bg-[#FAF8F5] p-3.5">
                   <div className="flex items-center justify-between text-[11px] font-semibold text-ink-mute pb-2 border-b border-line/60">
-                    <span>Active Catchment Audit</span>
+                    <span>Active Locality Overview</span>
                     <span className="font-mono text-[10.5px] font-bold text-[#C8792C]">5,409 Outlets Verified</span>
                   </div>
                   <div className="mt-3 grid grid-cols-4 gap-2 text-center">
@@ -989,7 +989,7 @@ export function Landing() {
                       <GitCompareArrows className="h-5 w-5" />
                     </span>
                     <span className="rounded-full border border-purple-200 bg-purple-50 px-2 py-0.5 text-[9.5px] font-bold text-purple-700">
-                      Multi-catchment
+                      Multi-area
                     </span>
                   </div>
 
@@ -1118,7 +1118,7 @@ export function Landing() {
           <div className="mt-5 grid gap-2.5 md:grid-cols-2 xl:grid-cols-3">
             {[
               'OpenStreetMap is incomplete and community-mapped. A low count is not proof of low competition.',
-              'Circular catchments overlap. Locality counts cannot be added into unique city totals.',
+              'Surrounding search areas overlap. Locality counts cannot be added into unique city totals.',
               'GHMC figures are reported licence applications from 2022–2023, not confirmed openings.',
               'Google Trends measures relative search interest, not customer volume or revenue.',
               'Rent, footfall, sales, and closures are not invented. Rent is used only when you enter it.',

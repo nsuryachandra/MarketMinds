@@ -177,7 +177,7 @@ const FAQS = [
   },
   {
     id: 'tellapur-kokapet-emerging',
-    category: 'Emerging Catchments',
+    category: 'Emerging Localities',
     locality: 'Tellapur',
     relatedLocalities: ['Tellapur', 'Kokapet', 'Nallagandla', 'Financial District'],
     question: 'What are the commercial opportunities in emerging corridors like Tellapur, Kokapet, and Nallagandla?',
@@ -398,7 +398,7 @@ export function MarketFAQs() {
               Frequently Asked Questions
             </h1>
             <p className="mt-1 text-[13.5px] text-ink-mute">
-              Objective market answers and commercial benchmarks across 56 Hyderabad catchments.
+              Objective market answers and commercial benchmarks across 56 Hyderabad localities.
             </p>
           </div>
 

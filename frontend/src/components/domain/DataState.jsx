@@ -37,7 +37,7 @@ export function LoadingBlock({ label = 'Preparing market analysis…', className
           </span>
           <p className="text-[13px] font-semibold text-ink">{label}</p>
         </div>
-        <span className="text-[11px] font-medium tracking-wide text-ink-faint">Live telemetry</span>
+        <span className="text-[11px] font-medium tracking-wide text-ink-faint">Live market data</span>
       </div>
       <div className="space-y-3 pt-1">
         <div className="h-4 w-3/4 skeleton-bone rounded" />

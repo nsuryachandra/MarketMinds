@@ -1,4 +1,7 @@
-const DEFAULT_BASE_URL = 'http://127.0.0.1:8000/api/v1'
+const isViteDev = typeof window !== 'undefined' && window.location.port === '5173'
+const DEFAULT_BASE_URL = isViteDev
+  ? 'http://127.0.0.1:8000/api/v1'
+  : (typeof window !== 'undefined' ? `${window.location.origin}/api/v1` : 'http://127.0.0.1:8000/api/v1')
 
 export const apiBaseUrl = (
   import.meta.env.VITE_API_BASE_URL || DEFAULT_BASE_URL
