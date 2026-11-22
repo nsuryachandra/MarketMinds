@@ -150,7 +150,30 @@ npm run preview -- --port 5173 --host 127.0.0.1
 
 ---
 
-## 5. Automated Verification & Testing
+## 5. Deploying on Render (Unified Full-Stack Web Service)
+
+MarketMinds is configured for **unified single-service deployment** on [Render](https://render.com). The FastAPI backend serves both the compiled React SPA frontend (HTML, static assets, and client-side routes) and the complete `/api/v1` data suite on the exact same port and domain.
+
+### Deployment via Render Blueprint (Recommended)
+1. Push your repository to GitHub.
+2. In the Render Dashboard, click **New +** $\to$ **Blueprint**.
+3. Connect your repository. Render automatically reads `render.yaml` and executes:
+   - **Build Command**: `./build.sh` (builds frontend to `frontend/dist`, installs Python dependencies, and initializes SQLite)
+   - **Start Command**: `uvicorn backend.main:app --host 0.0.0.0 --port $PORT`
+4. Click **Apply**. Your full-stack application is live at `https://<service-name>.onrender.com` with zero extra configuration!
+
+### Manual Web Service Setup (Alternative)
+- **Service Type**: Web Service
+- **Environment**: Python
+- **Build Command**: `./build.sh`
+- **Start Command**: `uvicorn backend.main:app --host 0.0.0.0 --port $PORT`
+- **Environment Variables**:
+  - `PYTHON_VERSION`: `3.11.9`
+  - `NODE_VERSION`: `20.18.0`
+
+---
+
+## 6. Automated Verification & Testing
 
 MarketMinds includes comprehensive automated test suites verifying database integrity, API contracts, machine learning models, and frontend responsiveness:
 
