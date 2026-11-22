@@ -70,10 +70,10 @@ const HERO_LOCALITIES = [
     topCategory: 'Cafes & Bakeries',
     catchment: '1,000m',
     poisList: [
-      { id: 'am-1', label: 'Coaching Hubs', x: 12, y: 44, color: '#C8792C', count: 184, footfall: 'Peak Daytime', trend: '+18% YoY' },
+      { id: 'am-1', label: 'Coaching Hubs', x: -2, y: 44, color: '#C8792C', count: 184, footfall: 'Peak Daytime', trend: '+18% YoY' },
       { id: 'am-2', label: 'Irani Cafés', x: 74, y: 44, color: '#0A0D12', count: 112, footfall: 'Evening Prime', trend: '+12% YoY' },
-      { id: 'am-3', label: 'Metro Bakeries', x: 20, y: 78, color: '#D97706', count: 74, footfall: 'Transit Corridor', trend: '+14% YoY' },
-      { id: 'am-4', label: 'Hardware Marts', x: 70, y: 78, color: '#059669', count: 96, footfall: 'Consistent Day', trend: '+6% YoY' },
+      { id: 'am-3', label: 'Metro Bakeries', x: 15, y: 80, color: '#D97706', count: 74, footfall: 'Transit Corridor', trend: '+14% YoY' },
+      { id: 'am-4', label: 'Hardware Marts', x: 68, y: 80, color: '#059669', count: 96, footfall: 'Consistent Day', trend: '+6% YoY' },
     ],
     segments: [
       { name: 'Cafes & Bakeries', share: 36, color: '#0A0D12' },
@@ -94,10 +94,10 @@ const HERO_LOCALITIES = [
     topCategory: 'Dining & Wellness',
     catchment: '2,000m',
     poisList: [
-      { id: 'gb-1', label: 'Tech Campuses', x: 12, y: 44, color: '#0A0D12', count: 240, footfall: 'Tech Workforce', trend: '+28% YoY' },
+      { id: 'gb-1', label: 'Tech Campuses', x: -2, y: 44, color: '#0A0D12', count: 240, footfall: 'Tech Workforce', trend: '+28% YoY' },
       { id: 'gb-2', label: 'Third-Wave Coffee', x: 74, y: 44, color: '#C8792C', count: 88, footfall: 'Remote Work', trend: '+34% YoY' },
-      { id: 'gb-3', label: 'CrossFit Studios', x: 20, y: 78, color: '#059669', count: 52, footfall: 'Early/Late Peak', trend: '+22% YoY' },
-      { id: 'gb-4', label: 'Executive Dining', x: 70, y: 78, color: '#D97706', count: 135, footfall: 'Night Life', trend: '+19% YoY' },
+      { id: 'gb-3', label: 'CrossFit Studios', x: 15, y: 80, color: '#059669', count: 52, footfall: 'Early/Late Peak', trend: '+22% YoY' },
+      { id: 'gb-4', label: 'Executive Dining', x: 68, y: 80, color: '#D97706', count: 135, footfall: 'Night Life', trend: '+19% YoY' },
     ],
     segments: [
       { name: 'Dining & Food Courts', share: 42, color: '#0A0D12' },
@@ -118,10 +118,10 @@ const HERO_LOCALITIES = [
     topCategory: 'Boutiques & Specialty',
     catchment: '1,500m',
     poisList: [
-      { id: 'bh-1', label: 'Couture Boutiques', x: 12, y: 44, color: '#0A0D12', count: 142, footfall: 'High Net Worth', trend: '+11% YoY' },
+      { id: 'bh-1', label: 'Couture Boutiques', x: -2, y: 44, color: '#0A0D12', count: 142, footfall: 'High Net Worth', trend: '+11% YoY' },
       { id: 'bh-2', label: 'Artisan Eateries', x: 74, y: 44, color: '#C8792C', count: 98, footfall: 'Bespoke Dining', trend: '+15% YoY' },
-      { id: 'bh-3', label: 'Wellness Spas', x: 20, y: 78, color: '#059669', count: 64, footfall: 'Appointment VIP', trend: '+8% YoY' },
-      { id: 'bh-4', label: 'Jewelry Salons', x: 70, y: 78, color: '#D97706', count: 76, footfall: 'High Cart Value', trend: '+9% YoY' },
+      { id: 'bh-3', label: 'Wellness Spas', x: 15, y: 80, color: '#059669', count: 64, footfall: 'Appointment VIP', trend: '+8% YoY' },
+      { id: 'bh-4', label: 'Jewelry Salons', x: 68, y: 80, color: '#D97706', count: 76, footfall: 'High Cart Value', trend: '+9% YoY' },
     ],
     segments: [
       { name: 'Fine Dining', share: 38, color: '#0A0D12' },
@@ -142,10 +142,10 @@ const HERO_LOCALITIES = [
     topCategory: 'Supermarkets & FMCG',
     catchment: '1,000m',
     poisList: [
-      { id: 'kp-1', label: 'Electronics Hubs', x: 12, y: 44, color: '#0A0D12', count: 165, footfall: 'Retail Crowds', trend: '+16% YoY' },
+      { id: 'kp-1', label: 'Electronics Hubs', x: -2, y: 44, color: '#0A0D12', count: 165, footfall: 'Retail Crowds', trend: '+16% YoY' },
       { id: 'kp-2', label: 'Sweet Houses', x: 74, y: 44, color: '#C8792C', count: 120, footfall: 'Family Footfall', trend: '+10% YoY' },
-      { id: 'kp-3', label: 'Pharmacies', x: 20, y: 78, color: '#059669', count: 95, footfall: 'Daily Footfall', trend: '+7% YoY' },
-      { id: 'kp-4', label: 'Hypermarkets', x: 70, y: 78, color: '#D97706', count: 140, footfall: 'Weekend Surge', trend: '+13% YoY' },
+      { id: 'kp-3', label: 'Pharmacies', x: 15, y: 80, color: '#059669', count: 95, footfall: 'Daily Footfall', trend: '+7% YoY' },
+      { id: 'kp-4', label: 'Hypermarkets', x: 68, y: 80, color: '#D97706', count: 140, footfall: 'Weekend Surge', trend: '+13% YoY' },
     ],
     segments: [
       { name: 'Supermarkets & FMCG', share: 34, color: '#0A0D12' },
@@ -340,22 +340,32 @@ export function Landing() {
             <div className="absolute -inset-2 rounded-[36px] bg-gradient-to-br from-brand-500/[0.08] via-blue-500/[0.04] to-sea-500/[0.07] blur-xl" />
 
             <div className="relative overflow-hidden rounded-3xl border border-stone-200/80 bg-white/90 p-5 shadow-[0_24px_50px_-15px_rgba(200,121,44,0.14),0_1px_3px_rgba(16,24,40,0.04)] backdrop-blur-xl sm:p-6">
-              {/* Header: Catchment title, locality switcher pills, and radius filter */}
-              <div className="flex flex-col gap-3 border-b border-line/70 pb-4 sm:flex-row sm:items-center sm:justify-between">
-                <div>
-                  <div className="flex items-center gap-1.5">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#C8792C]" />
-                    <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#C8792C]">
-                      Live Spatial Radar
-                    </p>
+              {/* Header: Catchment title, live radar telemetry, and locality switcher */}
+              <div className="space-y-3 border-b border-line/70 pb-4">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <div className="flex items-center gap-1.5">
+                      <span className="relative flex h-2 w-2">
+                        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#C8792C] opacity-75" />
+                        <span className="relative inline-flex h-2 w-2 rounded-full bg-[#C8792C]" />
+                      </span>
+                      <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#C8792C]">
+                        Live Spatial Radar
+                      </p>
+                    </div>
+                    <h3 className="mt-0.5 font-display text-[18px] font-bold tracking-tight text-ink whitespace-nowrap">
+                      {activeLocality.name} Catchment
+                    </h3>
                   </div>
-                  <p className="mt-0.5 font-display text-[17px] font-bold tracking-[-0.03em] text-ink">
-                    {activeLocality.name} Catchment
-                  </p>
+
+                  <span className="hidden sm:inline-flex items-center gap-1 rounded-full border border-amber-200/80 bg-amber-50/80 px-2.5 py-0.5 text-[10px] font-bold text-amber-800">
+                    <Sparkles className="h-2.5 w-2.5 text-[#C8792C]" />
+                    Interactive Radar
+                  </span>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-1.5">
-                  {/* Locality Selector Pills */}
+                {/* 4 Places - Guaranteed in ONE line with segmented tab design */}
+                <div className="grid grid-cols-4 gap-1.5 rounded-xl border border-line/70 bg-[#FAF8F5] p-1">
                   {HERO_LOCALITIES.map((loc, idx) => {
                     const isActive = activeLocalityIndex === idx
                     return (
@@ -364,18 +374,13 @@ export function Landing() {
                         type="button"
                         onClick={() => setActiveLocalityIndex(idx)}
                         className={cn(
-                          'relative rounded-lg px-2.5 py-1 text-[11px] font-semibold transition-colors duration-200',
-                          isActive ? 'text-white' : 'text-ink-mute hover:text-[#C8792C]',
+                          'relative rounded-lg py-1.5 text-center text-[11.5px] font-semibold transition-all duration-200 whitespace-nowrap',
+                          isActive
+                            ? 'bg-gradient-to-r from-[#C8792C] to-[#A05C18] text-white shadow-xs font-bold'
+                            : 'text-ink-mute hover:text-ink hover:bg-white',
                         )}
                       >
-                        {isActive && (
-                          <motion.div
-                            layoutId="heroRadarPill"
-                            className="absolute inset-0 rounded-lg bg-[#C8792C] shadow-xs"
-                            transition={{ type: 'spring', stiffness: 400, damping: 30 }}
-                          />
-                        )}
-                        <span className="relative z-10">{loc.name}</span>
+                        {loc.name}
                       </button>
                     )
                   })}
