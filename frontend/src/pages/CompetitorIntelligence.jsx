@@ -32,6 +32,7 @@ import { Toast } from '../components/ui/Toast'
 import { CategoryGlyph, tintHex } from '../components/ui/CategoryGlyph'
 import { ChartTooltip } from '../components/charts/ChartTooltip'
 import { EmptyBlock, ErrorBlock, LoadingBlock, SourceNote } from '../components/domain/DataState'
+import { CompetitorSkeleton } from '../components/ui/Skeleton'
 import { useMarket } from '../context/MarketContext'
 import { useApiResource } from '../hooks/useApiResource'
 import { marketApi } from '../lib/api'
@@ -263,12 +264,7 @@ export function CompetitorIntelligence() {
   }
 
   if (metaLoading || competitorResult.loading || snapshotResult.loading || pressureResult.loading) {
-    return (
-      <div className="space-y-5">
-        <PageHeader eyebrow="Competitive landscape" title="Competitor intelligence" location={locality?.name} />
-        <LoadingBlock label="Loading nearby competitor rows and market context…" />
-      </div>
-    )
+    return <CompetitorSkeleton />
   }
 
   const error = metaError || competitorResult.error || snapshotResult.error || pressureResult.error

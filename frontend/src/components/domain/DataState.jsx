@@ -24,17 +24,29 @@ export function LoadingBlock({ label = 'Preparing market analysis…', className
   return (
     <div
       className={cn(
-        'flex min-h-[180px] flex-col items-center justify-center gap-3 rounded-2xl border border-line bg-white px-6 py-10 text-center',
+        'rounded-2xl border border-line/80 bg-white p-6 shadow-2xs space-y-4 animate-in fade-in duration-300',
         className,
       )}
       role="status"
     >
-      <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-brand-100 bg-brand-50 text-brand-700">
-        <Loader2 className="h-4 w-4 animate-spin" />
-      </span>
-      <div>
-        <p className="text-[13px] font-semibold text-ink">{label}</p>
-        <p className="mt-0.5 text-[11.5px] text-ink-faint">Using the latest available market data.</p>
+      <div className="flex items-center justify-between border-b border-line/60 pb-3">
+        <div className="flex items-center gap-2.5">
+          <span className="relative flex h-2 w-2">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-400 opacity-75"></span>
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-brand-500"></span>
+          </span>
+          <p className="text-[13px] font-semibold text-ink">{label}</p>
+        </div>
+        <span className="text-[11px] font-medium tracking-wide text-ink-faint">Live telemetry</span>
+      </div>
+      <div className="space-y-3 pt-1">
+        <div className="h-4 w-3/4 skeleton-bone rounded" />
+        <div className="h-3 w-1/2 skeleton-bone rounded" />
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+          <div className="h-16 rounded-xl skeleton-bone" />
+          <div className="h-16 rounded-xl skeleton-bone" />
+          <div className="h-16 rounded-xl skeleton-bone" />
+        </div>
       </div>
     </div>
   )

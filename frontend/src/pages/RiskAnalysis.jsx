@@ -33,6 +33,7 @@ import { CategoryGlyph } from '../components/ui/CategoryGlyph'
 import { RiskGauge } from '../components/domain/RiskGauge'
 import { ChartTooltip } from '../components/charts/ChartTooltip'
 import { EmptyBlock, ErrorBlock, LoadingBlock, SourceNote } from '../components/domain/DataState'
+import { RiskAnalysisSkeleton } from '../components/ui/Skeleton'
 import { useMarket } from '../context/MarketContext'
 import { useApiResource } from '../hooks/useApiResource'
 import { marketApi } from '../lib/api'
@@ -224,12 +225,7 @@ export function RiskAnalysis() {
   const scores = snapshot?.scores ?? {}
 
   if (metaLoading || snapshotResult.loading) {
-    return (
-      <div className="space-y-5">
-        <PageHeader eyebrow="Decision support" title="Business risk analysis" location={locality?.name} />
-        <LoadingBlock label="Loading catchment signals and risk factors…" />
-      </div>
-    )
+    return <RiskAnalysisSkeleton />
   }
 
   const pageError = metaError || snapshotResult.error || riskResult.error

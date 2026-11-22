@@ -35,6 +35,7 @@ import { Meter } from '../components/ui/Meter'
 import { Toast } from '../components/ui/Toast'
 import { ChartTooltip } from '../components/charts/ChartTooltip'
 import { EmptyBlock, ErrorBlock, LoadingBlock, SourceNote } from '../components/domain/DataState'
+import { ComparisonSkeleton } from '../components/ui/Skeleton'
 import { useMarket } from '../context/MarketContext'
 import { useApiResource } from '../hooks/useApiResource'
 import { marketApi } from '../lib/api'
@@ -261,12 +262,7 @@ export function LocationComparison() {
   }
 
   if (metaLoading) {
-    return (
-      <div className="space-y-5">
-        <PageHeader eyebrow="Spatial decisions" title="Compare localities" />
-        <LoadingBlock label="Loading localities…" />
-      </div>
-    )
+    return <ComparisonSkeleton />
   }
 
   const pageError = metaError || comparison.error

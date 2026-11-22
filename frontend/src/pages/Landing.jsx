@@ -70,10 +70,10 @@ const HERO_LOCALITIES = [
     topCategory: 'Cafes & Bakeries',
     catchment: '1,000m',
     poisList: [
-      { id: 'am-1', label: 'Coaching Hubs', x: 16, y: 24, color: '#C8792C', count: 184, footfall: 'Peak Daytime', trend: '+18% YoY' },
-      { id: 'am-2', label: 'Irani Cafés', x: 76, y: 28, color: '#0A0D12', count: 112, footfall: 'Evening Prime', trend: '+12% YoY' },
-      { id: 'am-3', label: 'Metro Bakeries', x: 18, y: 72, color: '#D97706', count: 74, footfall: 'Transit Corridor', trend: '+14% YoY' },
-      { id: 'am-4', label: 'Hardware Marts', x: 74, y: 72, color: '#059669', count: 96, footfall: 'Consistent Day', trend: '+6% YoY' },
+      { id: 'am-1', label: 'Coaching Hubs', x: 12, y: 44, color: '#C8792C', count: 184, footfall: 'Peak Daytime', trend: '+18% YoY' },
+      { id: 'am-2', label: 'Irani Cafés', x: 74, y: 44, color: '#0A0D12', count: 112, footfall: 'Evening Prime', trend: '+12% YoY' },
+      { id: 'am-3', label: 'Metro Bakeries', x: 20, y: 78, color: '#D97706', count: 74, footfall: 'Transit Corridor', trend: '+14% YoY' },
+      { id: 'am-4', label: 'Hardware Marts', x: 70, y: 78, color: '#059669', count: 96, footfall: 'Consistent Day', trend: '+6% YoY' },
     ],
     segments: [
       { name: 'Cafes & Bakeries', share: 36, color: '#0A0D12' },
@@ -94,10 +94,10 @@ const HERO_LOCALITIES = [
     topCategory: 'Dining & Wellness',
     catchment: '2,000m',
     poisList: [
-      { id: 'gb-1', label: 'Tech Campuses', x: 16, y: 22, color: '#0A0D12', count: 240, footfall: 'Tech Workforce', trend: '+28% YoY' },
-      { id: 'gb-2', label: 'Third-Wave Coffee', x: 74, y: 26, color: '#C8792C', count: 88, footfall: 'Remote Work', trend: '+34% YoY' },
-      { id: 'gb-3', label: 'CrossFit Studios', x: 18, y: 70, color: '#059669', count: 52, footfall: 'Early/Late Peak', trend: '+22% YoY' },
-      { id: 'gb-4', label: 'Executive Dining', x: 70, y: 72, color: '#D97706', count: 135, footfall: 'Night Life', trend: '+19% YoY' },
+      { id: 'gb-1', label: 'Tech Campuses', x: 12, y: 44, color: '#0A0D12', count: 240, footfall: 'Tech Workforce', trend: '+28% YoY' },
+      { id: 'gb-2', label: 'Third-Wave Coffee', x: 74, y: 44, color: '#C8792C', count: 88, footfall: 'Remote Work', trend: '+34% YoY' },
+      { id: 'gb-3', label: 'CrossFit Studios', x: 20, y: 78, color: '#059669', count: 52, footfall: 'Early/Late Peak', trend: '+22% YoY' },
+      { id: 'gb-4', label: 'Executive Dining', x: 70, y: 78, color: '#D97706', count: 135, footfall: 'Night Life', trend: '+19% YoY' },
     ],
     segments: [
       { name: 'Dining & Food Courts', share: 42, color: '#0A0D12' },
@@ -118,10 +118,10 @@ const HERO_LOCALITIES = [
     topCategory: 'Boutiques & Specialty',
     catchment: '1,500m',
     poisList: [
-      { id: 'bh-1', label: 'Couture Boutiques', x: 16, y: 24, color: '#0A0D12', count: 142, footfall: 'High Net Worth', trend: '+11% YoY' },
-      { id: 'bh-2', label: 'Artisan Eateries', x: 74, y: 28, color: '#C8792C', count: 98, footfall: 'Bespoke Dining', trend: '+15% YoY' },
-      { id: 'bh-3', label: 'Wellness Spas', x: 20, y: 68, color: '#059669', count: 64, footfall: 'Appointment VIP', trend: '+8% YoY' },
-      { id: 'bh-4', label: 'Jewelry Salons', x: 72, y: 72, color: '#D97706', count: 76, footfall: 'High Cart Value', trend: '+9% YoY' },
+      { id: 'bh-1', label: 'Couture Boutiques', x: 12, y: 44, color: '#0A0D12', count: 142, footfall: 'High Net Worth', trend: '+11% YoY' },
+      { id: 'bh-2', label: 'Artisan Eateries', x: 74, y: 44, color: '#C8792C', count: 98, footfall: 'Bespoke Dining', trend: '+15% YoY' },
+      { id: 'bh-3', label: 'Wellness Spas', x: 20, y: 78, color: '#059669', count: 64, footfall: 'Appointment VIP', trend: '+8% YoY' },
+      { id: 'bh-4', label: 'Jewelry Salons', x: 70, y: 78, color: '#D97706', count: 76, footfall: 'High Cart Value', trend: '+9% YoY' },
     ],
     segments: [
       { name: 'Fine Dining', share: 38, color: '#0A0D12' },
@@ -142,10 +142,10 @@ const HERO_LOCALITIES = [
     topCategory: 'Supermarkets & FMCG',
     catchment: '1,000m',
     poisList: [
-      { id: 'kp-1', label: 'Electronics Hubs', x: 16, y: 22, color: '#0A0D12', count: 165, footfall: 'Retail Crowds', trend: '+16% YoY' },
-      { id: 'kp-2', label: 'Sweet Houses', x: 72, y: 28, color: '#C8792C', count: 120, footfall: 'Family Footfall', trend: '+10% YoY' },
-      { id: 'kp-3', label: 'Pharmacies', x: 20, y: 72, color: '#059669', count: 95, footfall: 'Daily Footfall', trend: '+7% YoY' },
-      { id: 'kp-4', label: 'Hypermarkets', x: 72, y: 70, color: '#D97706', count: 140, footfall: 'Weekend Surge', trend: '+13% YoY' },
+      { id: 'kp-1', label: 'Electronics Hubs', x: 12, y: 44, color: '#0A0D12', count: 165, footfall: 'Retail Crowds', trend: '+16% YoY' },
+      { id: 'kp-2', label: 'Sweet Houses', x: 74, y: 44, color: '#C8792C', count: 120, footfall: 'Family Footfall', trend: '+10% YoY' },
+      { id: 'kp-3', label: 'Pharmacies', x: 20, y: 78, color: '#059669', count: 95, footfall: 'Daily Footfall', trend: '+7% YoY' },
+      { id: 'kp-4', label: 'Hypermarkets', x: 70, y: 78, color: '#D97706', count: 140, footfall: 'Weekend Surge', trend: '+13% YoY' },
     ],
     segments: [
       { name: 'Supermarkets & FMCG', share: 34, color: '#0A0D12' },

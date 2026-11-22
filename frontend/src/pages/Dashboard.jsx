@@ -42,6 +42,7 @@ import {
   LoadingBlock,
   SourceNote,
 } from '../components/domain/DataState'
+import { DashboardSkeleton } from '../components/ui/Skeleton'
 import { ChartTooltip } from '../components/charts/ChartTooltip'
 import { useMarket } from '../context/MarketContext'
 import { useApiResource } from '../hooks/useApiResource'
@@ -168,13 +169,7 @@ export function Dashboard() {
   const center = snapshot?.analysis_center
 
   if (isLoading) {
-    return (
-      <div className="space-y-5">
-        <PageHeader eyebrow="Market overview" title="Preparing your market overview…" location="Hyderabad" />
-        <SearchConsole variant="dashboard" />
-        <LoadingBlock label="Connecting supply, competition, trends, and risk…" />
-      </div>
-    )
+    return <DashboardSkeleton />
   }
 
   if (error) {
@@ -291,13 +286,13 @@ export function Dashboard() {
           <div className="relative mt-6 grid gap-6 sm:grid-cols-[240px_1fr] sm:items-center">
             {/* Opportunity Index Hero Gauge */}
             <div className="rounded-2xl border border-line/70 bg-[#FBFCFE] p-4.5 transition-all duration-300 hover:border-amber-300/60 hover:shadow-soft">
-              <div className="flex items-center justify-between gap-2">
-                <p className="text-[10.5px] font-bold uppercase tracking-[0.06em] text-ink-mute">
-                  Opportunity index / 100
+              <div className="flex items-center gap-2">
+                <p className="text-[11px] font-bold uppercase tracking-[0.06em] text-ink-mute whitespace-nowrap">
+                  Opportunity index
                 </p>
                 <span
                   className={cn(
-                    'inline-flex shrink-0 items-center gap-1 rounded-md px-2 py-0.5 text-[9.5px] font-bold',
+                    'inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[9.5px] font-bold whitespace-nowrap',
                     scores?.opportunity_index >= 60
                       ? 'bg-jade-50 text-jade-700 border border-jade-200/60'
                       : 'bg-gold-50 text-gold-700 border border-gold-200/60',
@@ -307,18 +302,19 @@ export function Dashboard() {
                   benchmark
                 </span>
               </div>
-              <div className="mt-2.5 flex items-baseline">
+              <div className="mt-2.5 flex items-baseline gap-1.5">
                 {scores?.opportunity_index !== undefined && scores?.opportunity_index !== null ? (
                   <AnimatedNumber
                     value={scores.opportunity_index}
                     decimals={2}
-                    className="tabular font-display text-[44px] font-extrabold leading-[0.95] tracking-[-0.055em] text-ink"
+                    className="tabular font-display text-[44px] font-extrabold leading-none tracking-[-0.055em] text-ink"
                   />
                 ) : (
-                  <span className="tabular font-display text-[44px] font-extrabold leading-[0.95] tracking-[-0.055em] text-ink">
+                  <span className="tabular font-display text-[44px] font-extrabold leading-none tracking-[-0.055em] text-ink">
                     —
                   </span>
                 )}
+                <span className="font-mono text-[13px] font-bold text-ink-faint">/ 100</span>
               </div>
               <Meter
                 value={scores?.opportunity_index ?? 0}

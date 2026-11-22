@@ -37,6 +37,7 @@ import {
   LoadingBlock,
   SourceNote,
 } from '../components/domain/DataState'
+import { MarketExplorerSkeleton } from '../components/ui/Skeleton'
 import { useMarket } from '../context/MarketContext'
 import { useApiResource } from '../hooks/useApiResource'
 import { marketApi } from '../lib/api'
@@ -162,12 +163,7 @@ export function MarketExplorer() {
   }
 
   if (metaLoading || result.loading) {
-    return (
-      <div className="space-y-5">
-        <PageHeader eyebrow="Explore" title="Market explorer" location="Hyderabad" />
-        <LoadingBlock label="Comparing locality analyses across Hyderabad…" />
-      </div>
-    )
+    return <MarketExplorerSkeleton />
   }
 
   if (metaError || result.error) {

@@ -1,0 +1,354 @@
+import { cn } from '../../lib/utils'
+
+export function Skeleton({ className, ...props }) {
+  return (
+    <div
+      className={cn('skeleton-bone', className)}
+      {...props}
+    />
+  )
+}
+
+/**
+ * DashboardSkeleton - Exactly mirrors the Dashboard layout
+ */
+export function DashboardSkeleton() {
+  return (
+    <div className="space-y-5 animate-in fade-in duration-300">
+      {/* Header Skeleton */}
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-line/60 pb-5">
+        <div className="space-y-2">
+          <Skeleton className="h-3 w-28" />
+          <Skeleton className="h-8 w-64" />
+          <Skeleton className="h-4 w-96 max-w-full" />
+        </div>
+        <div className="flex items-center gap-2">
+          <Skeleton className="h-9 w-24 rounded-xl" />
+          <Skeleton className="h-9 w-32 rounded-xl" />
+        </div>
+      </div>
+
+      {/* Search Console Skeleton */}
+      <div className="rounded-2xl border border-line/70 bg-white p-2.5 shadow-2xs">
+        <Skeleton className="h-11 w-full rounded-xl" />
+      </div>
+
+      {/* Top Main Grid: [Left 1.55fr | Right 1fr] */}
+      <div className="grid gap-4 xl:grid-cols-[1.55fr_1fr]">
+        {/* Left Container */}
+        <div className="rounded-2xl border border-line/80 bg-white p-5 shadow-soft space-y-6">
+          {/* Market Category Header */}
+          <div className="flex items-center justify-between border-b border-line/60 pb-4">
+            <div className="flex items-center gap-3">
+              <Skeleton className="h-10 w-10 rounded-xl" />
+              <div className="space-y-1.5">
+                <Skeleton className="h-5 w-40" />
+                <Skeleton className="h-3 w-28" />
+              </div>
+            </div>
+            <Skeleton className="h-6 w-20 rounded-full" />
+          </div>
+
+          {/* Metrics Row: Opportunity Index Card (240px) + 4-Metric Grid */}
+          <div className="grid gap-4 sm:grid-cols-[240px_1fr]">
+            {/* Opportunity Index Card */}
+            <div className="rounded-2xl border border-line/70 bg-[#FBFCFE] p-4.5 space-y-3">
+              <div className="flex items-center justify-between">
+                <Skeleton className="h-3 w-28" />
+                <Skeleton className="h-4 w-16 rounded" />
+              </div>
+              <Skeleton className="h-10 w-24" />
+              <Skeleton className="h-2 w-full rounded-full" />
+            </div>
+
+            {/* 4 Metrics Grid */}
+            <div className="grid grid-cols-2 gap-2.5">
+              {[1, 2, 3, 4].map((i) => (
+                <div key={i} className="rounded-xl border border-line/70 bg-[#FBFCFE] p-3 space-y-2">
+                  <Skeleton className="h-2.5 w-20" />
+                  <Skeleton className="h-6 w-16" />
+                  <Skeleton className="h-2 w-24" />
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Right Container: Directional Risk Panel */}
+        <div className="rounded-2xl border border-line/80 bg-white p-5 shadow-soft flex flex-col justify-between space-y-5">
+          <div className="flex items-center justify-between border-b border-line/60 pb-3">
+            <div className="space-y-1">
+              <Skeleton className="h-4 w-32" />
+              <Skeleton className="h-2.5 w-44" />
+            </div>
+            <Skeleton className="h-5 w-16 rounded" />
+          </div>
+
+          {/* Arc Gauge Circular Skeleton */}
+          <div className="flex flex-col items-center justify-center py-4 space-y-3">
+            <div className="relative flex h-36 w-36 items-center justify-center rounded-full border-4 border-dashed border-stone-200/80">
+              <Skeleton className="h-10 w-14" />
+            </div>
+            <Skeleton className="h-3 w-24" />
+          </div>
+
+          <Skeleton className="h-9 w-full rounded-xl" />
+        </div>
+      </div>
+
+      {/* Lower Row: Charts and Rankings Grid */}
+      <div className="grid gap-4 lg:grid-cols-2">
+        <div className="rounded-2xl border border-line/80 bg-white p-5 shadow-soft space-y-4">
+          <div className="flex items-center justify-between border-b border-line/60 pb-3">
+            <Skeleton className="h-4 w-44" />
+            <Skeleton className="h-4 w-20" />
+          </div>
+          <div className="space-y-3 pt-2">
+            {[1, 2, 3, 4, 5].map((i) => (
+              <div key={i} className="space-y-1">
+                <div className="flex justify-between">
+                  <Skeleton className="h-3 w-24" />
+                  <Skeleton className="h-3 w-12" />
+                </div>
+                <Skeleton className="h-2 w-full rounded-full" />
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="rounded-2xl border border-line/80 bg-white p-5 shadow-soft space-y-4">
+          <div className="flex items-center justify-between border-b border-line/60 pb-3">
+            <Skeleton className="h-4 w-36" />
+            <Skeleton className="h-4 w-16" />
+          </div>
+          <div className="space-y-2.5 pt-2">
+            {[1, 2, 3, 4, 5].map((i) => (
+              <div key={i} className="flex items-center justify-between rounded-xl border border-line/60 p-3">
+                <div className="flex items-center gap-2.5">
+                  <Skeleton className="h-7 w-7 rounded-lg" />
+                  <div className="space-y-1">
+                    <Skeleton className="h-3.5 w-28" />
+                    <Skeleton className="h-2.5 w-16" />
+                  </div>
+                </div>
+                <Skeleton className="h-5 w-14 rounded" />
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+/**
+ * MarketExplorerSkeleton - Replicates Market Explorer layout
+ */
+export function MarketExplorerSkeleton() {
+  return (
+    <div className="space-y-5 animate-in fade-in duration-300">
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between border-b border-line/60 pb-4">
+        <div className="space-y-1.5">
+          <Skeleton className="h-3 w-24" />
+          <Skeleton className="h-7 w-56" />
+        </div>
+        <Skeleton className="h-9 w-40 rounded-xl" />
+      </div>
+
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {[1, 2, 3, 4].map((i) => (
+          <div key={i} className="rounded-xl border border-line/70 bg-white p-4 space-y-2">
+            <Skeleton className="h-3 w-20" />
+            <Skeleton className="h-7 w-28" />
+            <Skeleton className="h-2.5 w-32" />
+          </div>
+        ))}
+      </div>
+
+      <div className="grid gap-4 lg:grid-cols-[1fr_340px]">
+        <div className="rounded-2xl border border-line/80 bg-white p-5 space-y-3">
+          <Skeleton className="h-4 w-48" />
+          <div className="h-64 rounded-xl skeleton-bone" />
+        </div>
+        <div className="rounded-2xl border border-line/80 bg-white p-5 space-y-3">
+          <Skeleton className="h-4 w-36" />
+          <div className="space-y-2">
+            {[1, 2, 3, 4].map((i) => (
+              <Skeleton key={i} className="h-12 w-full rounded-xl" />
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+/**
+ * CompetitorSkeleton - Replicates Competitor Intelligence layout
+ */
+export function CompetitorSkeleton() {
+  return (
+    <div className="space-y-5 animate-in fade-in duration-300">
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between border-b border-line/60 pb-4">
+        <div className="space-y-1.5">
+          <Skeleton className="h-3 w-24" />
+          <Skeleton className="h-7 w-64" />
+        </div>
+        <Skeleton className="h-9 w-36 rounded-xl" />
+      </div>
+
+      <div className="grid gap-3 sm:grid-cols-3">
+        {[1, 2, 3].map((i) => (
+          <div key={i} className="rounded-xl border border-line/70 bg-white p-4 space-y-2">
+            <Skeleton className="h-3 w-24" />
+            <Skeleton className="h-8 w-20" />
+            <Skeleton className="h-2.5 w-36" />
+          </div>
+        ))}
+      </div>
+
+      <div className="rounded-2xl border border-line/80 bg-white p-5 space-y-3">
+        <Skeleton className="h-4 w-44" />
+        <div className="space-y-2 pt-2">
+          {[1, 2, 3, 4, 5, 6].map((i) => (
+            <div key={i} className="flex items-center justify-between border-b border-line/60 py-2.5">
+              <div className="flex items-center gap-3">
+                <Skeleton className="h-8 w-8 rounded-lg" />
+                <div className="space-y-1">
+                  <Skeleton className="h-3.5 w-36" />
+                  <Skeleton className="h-2.5 w-24" />
+                </div>
+              </div>
+              <Skeleton className="h-4 w-20" />
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  )
+}
+
+/**
+ * RiskAnalysisSkeleton - Replicates Risk Analysis layout
+ */
+export function RiskAnalysisSkeleton() {
+  return (
+    <div className="space-y-5 animate-in fade-in duration-300">
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between border-b border-line/60 pb-4">
+        <div className="space-y-1.5">
+          <Skeleton className="h-3 w-24" />
+          <Skeleton className="h-7 w-60" />
+        </div>
+        <Skeleton className="h-9 w-32 rounded-xl" />
+      </div>
+
+      <div className="grid gap-4 lg:grid-cols-[1fr_1.3fr]">
+        <div className="rounded-2xl border border-line/80 bg-white p-5 flex flex-col items-center justify-center space-y-4">
+          <Skeleton className="h-4 w-36" />
+          <div className="h-44 w-44 rounded-full border-4 border-dashed border-stone-200/80 flex items-center justify-center">
+            <Skeleton className="h-12 w-16" />
+          </div>
+          <Skeleton className="h-3 w-40" />
+        </div>
+
+        <div className="rounded-2xl border border-line/80 bg-white p-5 space-y-3">
+          <Skeleton className="h-4 w-48" />
+          <div className="space-y-3 pt-2">
+            {[1, 2, 3, 4].map((i) => (
+              <div key={i} className="space-y-1">
+                <div className="flex justify-between">
+                  <Skeleton className="h-3 w-32" />
+                  <Skeleton className="h-3 w-16" />
+                </div>
+                <Skeleton className="h-2 w-full rounded-full" />
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+/**
+ * TrendsSkeleton - Replicates Market Trends layout
+ */
+export function TrendsSkeleton() {
+  return (
+    <div className="space-y-5 animate-in fade-in duration-300">
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between border-b border-line/60 pb-4">
+        <div className="space-y-1.5">
+          <Skeleton className="h-3 w-28" />
+          <Skeleton className="h-7 w-52" />
+        </div>
+        <Skeleton className="h-9 w-36 rounded-xl" />
+      </div>
+
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {[1, 2, 3].map((i) => (
+          <div key={i} className="rounded-xl border border-line/70 bg-white p-4 space-y-2">
+            <Skeleton className="h-3 w-28" />
+            <Skeleton className="h-7 w-20" />
+            <Skeleton className="h-2.5 w-36" />
+          </div>
+        ))}
+      </div>
+
+      <div className="rounded-2xl border border-line/80 bg-white p-5 space-y-4">
+        <div className="flex items-center justify-between border-b border-line/60 pb-3">
+          <Skeleton className="h-4 w-48" />
+          <Skeleton className="h-4 w-24" />
+        </div>
+        <div className="h-64 rounded-xl skeleton-bone" />
+      </div>
+
+      <div className="grid gap-4 lg:grid-cols-2">
+        <div className="rounded-2xl border border-line/80 bg-white p-5 space-y-3">
+          <Skeleton className="h-4 w-40" />
+          <div className="h-48 rounded-xl skeleton-bone" />
+        </div>
+        <div className="rounded-2xl border border-line/80 bg-white p-5 space-y-3">
+          <Skeleton className="h-4 w-40" />
+          <div className="h-48 rounded-xl skeleton-bone" />
+        </div>
+      </div>
+    </div>
+  )
+}
+
+/**
+ * ComparisonSkeleton - Replicates Location Comparison layout
+ */
+export function ComparisonSkeleton() {
+  return (
+    <div className="space-y-5 animate-in fade-in duration-300">
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between border-b border-line/60 pb-4">
+        <div className="space-y-1.5">
+          <Skeleton className="h-3 w-28" />
+          <Skeleton className="h-7 w-60" />
+        </div>
+        <div className="flex gap-2">
+          <Skeleton className="h-9 w-24 rounded-xl" />
+          <Skeleton className="h-9 w-28 rounded-xl" />
+        </div>
+      </div>
+
+      <div className="flex gap-2 pb-2">
+        <Skeleton className="h-8 w-28 rounded-full" />
+        <Skeleton className="h-8 w-32 rounded-full" />
+        <Skeleton className="h-8 w-28 rounded-full" />
+      </div>
+
+      <div className="grid gap-4 lg:grid-cols-2">
+        <div className="rounded-2xl border border-line/80 bg-white p-5 space-y-3">
+          <Skeleton className="h-4 w-44" />
+          <div className="h-64 rounded-xl skeleton-bone" />
+        </div>
+        <div className="rounded-2xl border border-line/80 bg-white p-5 space-y-3">
+          <Skeleton className="h-4 w-44" />
+          <div className="h-64 rounded-xl skeleton-bone" />
+        </div>
+      </div>
+    </div>
+  )
+}

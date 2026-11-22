@@ -38,6 +38,7 @@ import { CategoryGlyph } from '../components/ui/CategoryGlyph'
 import { Badge } from '../components/ui/Badge'
 import { ChartTooltip } from '../components/charts/ChartTooltip'
 import { EmptyBlock, ErrorBlock, LoadingBlock, SourceNote } from '../components/domain/DataState'
+import { TrendsSkeleton } from '../components/ui/Skeleton'
 import { useMarket } from '../context/MarketContext'
 import { useApiResource } from '../hooks/useApiResource'
 import { marketApi } from '../lib/api'
@@ -123,12 +124,7 @@ export function MarketTrends() {
   )
 
   if (metaLoading || result.loading) {
-    return (
-      <div className="space-y-5">
-        <PageHeader eyebrow="Historical intelligence" title="Market trends" location="Hyderabad · 2022–2023" />
-        <LoadingBlock label="Loading recorded GHMC activity and available search-interest trends…" />
-      </div>
-    )
+    return <TrendsSkeleton />
   }
 
   const pageError = metaError || result.error
