@@ -32,7 +32,6 @@ import { PanelHeader } from '../components/ui/PanelHeader'
 import { Badge } from '../components/ui/Badge'
 import { Meter } from '../components/ui/Meter'
 import { AnimatedNumber } from '../components/ui/AnimatedNumber'
-import { MagneticButton } from '../components/ui/MagneticButton'
 import { CategoryGlyph, tintHex } from '../components/ui/CategoryGlyph'
 import { RiskGauge } from '../components/domain/RiskGauge'
 import { SearchConsole } from '../components/domain/SearchConsole'
@@ -214,12 +213,10 @@ export function Dashboard() {
               <Search className="h-4 w-4 text-ink-mute" />
               Search
             </button>
-            <MagneticButton strength={0.2}>
-              <button type="button" className="btn-primary" onClick={() => navigate('/risk-analysis')}>
-                <ShieldAlert className="h-4 w-4" />
-                Full risk analysis
-              </button>
-            </MagneticButton>
+            <button type="button" className="btn-primary" onClick={() => navigate('/risk-analysis')}>
+              <ShieldAlert className="h-4 w-4" />
+              Full risk analysis
+            </button>
           </>
         }
       />

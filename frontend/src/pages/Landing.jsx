@@ -22,7 +22,6 @@ import { Logo } from '../components/ui/Logo'
 import { Badge } from '../components/ui/Badge'
 import { AnimatedNumber } from '../components/ui/AnimatedNumber'
 import { SpotlightCard } from '../components/ui/SpotlightCard'
-import { MagneticButton } from '../components/ui/MagneticButton'
 import { SearchConsole } from '../components/domain/SearchConsole'
 import { SourceNote } from '../components/domain/DataState'
 import { useMarket } from '../context/MarketContext'
@@ -203,12 +202,10 @@ export function Landing() {
             <a href="#limits" className="btn-ghost h-9 text-[12px]">
               Limits
             </a>
-            <MagneticButton strength={0.22}>
-              <Link to="/dashboard" className="btn-primary btn-luminous group ml-2 h-9 px-4 text-[12px] font-semibold tracking-wide">
-                <span>Open workspace</span>
-                <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
-              </Link>
-            </MagneticButton>
+            <Link to="/dashboard" className="btn-primary btn-luminous group ml-2 h-9 px-4 text-[12px] font-semibold tracking-wide">
+              <span>Open workspace</span>
+              <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+            </Link>
           </nav>
           <Link to="/dashboard" className="btn-primary btn-luminous h-9 px-3.5 text-[12px] md:hidden">
             Workspace

@@ -11,7 +11,6 @@ import {
 } from 'lucide-react'
 import { useMarket } from '../../context/MarketContext'
 import { InlineError } from './DataState'
-import { MagneticButton } from '../ui/MagneticButton'
 import { cn, formatNumber, humanizeMarketText } from '../../lib/utils'
 
 const EXAMPLES = [
@@ -108,33 +107,20 @@ export function SearchConsole({ variant = 'hero', onComplete, className }) {
               )}
             />
           </div>
-          {isHero ? (
-            <MagneticButton strength={0.2}>
-              <button
-                type="submit"
-                disabled={loading}
-                className="btn-primary btn-luminous group shrink-0 font-semibold tracking-wide h-[50px] rounded-xl px-6 text-[13.5px]"
-              >
-                {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
-                <span>{loading ? 'Reading your search…' : 'Explore market'}</span>
-                {!loading && (
-                  <ArrowRight className="h-4 w-4 transition-transform duration-300 ease-out group-hover:translate-x-1" />
-                )}
-              </button>
-            </MagneticButton>
-          ) : (
-            <button
-              type="submit"
-              disabled={loading}
-              className="btn-primary btn-luminous group shrink-0 font-semibold tracking-wide h-10 rounded-lg px-4 text-[12.5px]"
-            >
-              {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
-              <span>{loading ? 'Reading your search…' : 'Explore market'}</span>
-              {!loading && (
-                <ArrowRight className="h-4 w-4 transition-transform duration-300 ease-out group-hover:translate-x-1" />
-              )}
-            </button>
-          )}
+          <button
+            type="submit"
+            disabled={loading}
+            className={cn(
+              'btn-primary btn-luminous group shrink-0 font-semibold tracking-wide',
+              isHero ? 'h-[50px] rounded-xl px-6 text-[13.5px]' : 'h-10 rounded-lg px-4 text-[12.5px]',
+            )}
+          >
+            {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
+            <span>{loading ? 'Reading your search…' : 'Explore market'}</span>
+            {!loading && (
+              <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
+            )}
+          </button>
         </form>
       </div>
 
