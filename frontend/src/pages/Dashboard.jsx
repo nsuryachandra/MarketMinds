@@ -283,44 +283,63 @@ export function Dashboard() {
             <Badge tone="neutral">Market data</Badge>
           </div>
 
-          <div className="relative mt-6 grid gap-6 sm:grid-cols-[240px_1fr] sm:items-center">
+          <div className="relative mt-6 grid gap-4 sm:grid-cols-[280px_1fr] lg:grid-cols-[290px_1fr] items-stretch">
             {/* Opportunity Index Hero Gauge */}
-            <div className="rounded-2xl border border-line/70 bg-[#FBFCFE] p-4.5 transition-all duration-300 hover:border-amber-300/60 hover:shadow-soft">
-              <div className="flex items-center gap-2">
-                <p className="text-[11px] font-bold uppercase tracking-[0.06em] text-ink-mute whitespace-nowrap">
-                  Opportunity index
-                </p>
-                <span
-                  className={cn(
-                    'inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[9.5px] font-bold whitespace-nowrap',
-                    scores?.opportunity_index >= 60
-                      ? 'bg-jade-50 text-jade-700 border border-jade-200/60'
-                      : 'bg-gold-50 text-gold-700 border border-gold-200/60',
-                  )}
-                >
-                  <Sparkles className="h-2.5 w-2.5" />
-                  benchmark
-                </span>
-              </div>
-              <div className="mt-2.5 flex items-baseline gap-1.5">
-                {scores?.opportunity_index !== undefined && scores?.opportunity_index !== null ? (
-                  <AnimatedNumber
-                    value={scores.opportunity_index}
-                    decimals={2}
-                    className="tabular font-display text-[44px] font-extrabold leading-none tracking-[-0.055em] text-ink"
-                  />
-                ) : (
-                  <span className="tabular font-display text-[44px] font-extrabold leading-none tracking-[-0.055em] text-ink">
-                    —
+            <div className="flex flex-col justify-between rounded-2xl border border-line/80 bg-[#FBFCFE] p-5 shadow-2xs transition-all duration-300 hover:border-amber-300/80 hover:shadow-soft">
+              <div>
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-1.5">
+                    <span className="h-1.5 w-1.5 rounded-full bg-brand-500" />
+                    <span className="text-[11px] font-bold uppercase tracking-[0.05em] text-ink-mute">
+                      Opportunity index
+                    </span>
+                  </div>
+                  <span
+                    className={cn(
+                      'inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[9.5px] font-bold tracking-tight',
+                      (scores?.opportunity_index ?? 0) >= 60
+                        ? 'bg-jade-50 text-jade-700 border border-jade-200/80'
+                        : 'bg-amber-50 text-amber-700 border border-amber-200/80',
+                    )}
+                  >
+                    <Sparkles className="h-2.5 w-2.5 text-amber-600" />
+                    benchmark
                   </span>
-                )}
-                <span className="font-mono text-[13px] font-bold text-ink-faint">/ 100</span>
+                </div>
+
+                <div className="mt-3.5 flex items-baseline gap-2">
+                  {scores?.opportunity_index !== undefined && scores?.opportunity_index !== null ? (
+                    <AnimatedNumber
+                      value={scores.opportunity_index}
+                      decimals={2}
+                      className="tabular font-display text-[44px] font-extrabold leading-none tracking-[-0.04em] text-ink"
+                    />
+                  ) : (
+                    <span className="tabular font-display text-[44px] font-extrabold leading-none tracking-[-0.04em] text-ink">
+                      —
+                    </span>
+                  )}
+                  <span className="text-[13px] font-bold text-ink-faint">/ 100</span>
+                </div>
               </div>
-              <Meter
-                value={scores?.opportunity_index ?? 0}
-                tone={scoreTone(scores?.opportunity_index)}
-                className="mt-3 w-full"
-              />
+
+              <div className="mt-4 pt-1">
+                <Meter
+                  value={scores?.opportunity_index ?? 0}
+                  tone={scoreTone(scores?.opportunity_index)}
+                  className="w-full"
+                />
+                <div className="mt-2 flex items-center justify-between text-[10.5px] font-medium text-ink-faint">
+                  <span>Catchment potential</span>
+                  <span className="font-bold text-ink-mute">
+                    {(scores?.opportunity_index ?? 0) >= 60
+                      ? 'High expansion'
+                      : (scores?.opportunity_index ?? 0) >= 40
+                        ? 'Moderate viability'
+                        : 'Emerging market'}
+                  </span>
+                </div>
+              </div>
             </div>
 
             {/* De-cluttered 4-Metric Unified Strip with Spring Hover Physics */}

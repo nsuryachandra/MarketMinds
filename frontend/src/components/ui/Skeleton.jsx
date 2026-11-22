@@ -49,16 +49,27 @@ export function DashboardSkeleton() {
             <Skeleton className="h-6 w-20 rounded-full" />
           </div>
 
-          {/* Metrics Row: Opportunity Index Card (240px) + 4-Metric Grid */}
-          <div className="grid gap-4 sm:grid-cols-[240px_1fr]">
+          {/* Metrics Row: Opportunity Index Card (280px) + 4-Metric Grid */}
+          <div className="grid gap-4 sm:grid-cols-[280px_1fr] lg:grid-cols-[290px_1fr] items-stretch">
             {/* Opportunity Index Card */}
-            <div className="rounded-2xl border border-line/70 bg-[#FBFCFE] p-4.5 space-y-3">
-              <div className="flex items-center justify-between">
-                <Skeleton className="h-3 w-28" />
-                <Skeleton className="h-4 w-16 rounded" />
+            <div className="flex flex-col justify-between rounded-2xl border border-line/80 bg-[#FBFCFE] p-5 shadow-2xs space-y-4">
+              <div>
+                <div className="flex items-center justify-between">
+                  <Skeleton className="h-3.5 w-28" />
+                  <Skeleton className="h-4.5 w-20 rounded-full" />
+                </div>
+                <div className="mt-3 flex items-baseline gap-2">
+                  <Skeleton className="h-10 w-28" />
+                  <Skeleton className="h-4 w-10" />
+                </div>
               </div>
-              <Skeleton className="h-10 w-24" />
-              <Skeleton className="h-2 w-full rounded-full" />
+              <div className="space-y-2 pt-1">
+                <Skeleton className="h-2 w-full rounded-full" />
+                <div className="flex justify-between">
+                  <Skeleton className="h-2.5 w-24" />
+                  <Skeleton className="h-2.5 w-20" />
+                </div>
+              </div>
             </div>
 
             {/* 4 Metrics Grid */}
