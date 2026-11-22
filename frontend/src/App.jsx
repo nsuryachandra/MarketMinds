@@ -9,6 +9,7 @@ import { FinancialFeasibility } from './pages/FinancialFeasibility'
 import { Landing } from './pages/Landing'
 import { LocationComparison } from './pages/LocationComparison'
 import { MarketExplorer } from './pages/MarketExplorer'
+import { MarketFAQs } from './pages/MarketFAQs'
 import { MarketTrends } from './pages/MarketTrends'
 import { RiskAnalysis } from './pages/RiskAnalysis'
 
@@ -38,6 +39,8 @@ export default function App() {
             <Route path="/location-comparison" element={<LocationComparison />} />
             <Route path="/financial-feasibility" element={<FinancialFeasibility />} />
             <Route path="/market-assistant" element={<AIAssistant />} />
+            <Route path="/faqs" element={<MarketFAQs />} />
+            <Route path="/faq" element={<Navigate to="/faqs" replace />} />
           </Route>
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

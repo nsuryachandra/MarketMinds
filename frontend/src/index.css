@@ -161,14 +161,14 @@
     overflow: hidden;
     isolation: isolate;
     background-color: #C8792C;
-    background-image: linear-gradient(180deg, #D97706 0%, #B45309 60%, #92400E 100%);
-    border: 1px solid rgba(254, 215, 170, 0.35) !important;
+    background-image: linear-gradient(180deg, #D97706 0%, #C8792C 55%, #B45309 100%);
+    border: none !important;
     outline: none !important;
     box-shadow:
-      0 1px 2px rgba(20, 20, 22, 0.08),
-      0 3px 8px -1px rgba(180, 83, 9, 0.24),
-      inset 0 1px 0.5px rgba(255, 255, 255, 0.4),
-      inset 0 -1px 1px rgba(0, 0, 0, 0.14);
+      0 1px 2px rgba(30, 20, 10, 0.06),
+      0 3px 8px -1px rgba(180, 83, 9, 0.22),
+      inset 0 1px 0 rgba(255, 255, 255, 0.45),
+      inset 0 -1px 0 rgba(146, 64, 14, 0.22);
     transition: background 0.25s ease, box-shadow 0.25s ease, transform 0.15s ease;
   }
 
@@ -197,12 +197,14 @@
 
   .btn-primary:hover,
   .btn-luminous:hover {
-    background-image: linear-gradient(180deg, #EA580C 0%, #C2410C 60%, #9A3412 100%);
+    background-color: #D48435 !important;
+    background-image: linear-gradient(180deg, #E58E3C 0%, #D48435 55%, #B86518 100%) !important;
     box-shadow:
-      0 2px 4px rgba(20, 20, 22, 0.08),
-      0 6px 16px -2px rgba(180, 83, 9, 0.32),
-      inset 0 1px 0.5px rgba(255, 255, 255, 0.5),
-      inset 0 -1px 1px rgba(0, 0, 0, 0.12);
+      0 2px 4px rgba(30, 20, 10, 0.06),
+      0 6px 14px -2px rgba(180, 83, 9, 0.28),
+      inset 0 1px 0 rgba(255, 255, 255, 0.55),
+      inset 0 -1px 0 rgba(146, 64, 14, 0.18) !important;
+    border: none !important;
     /* Anchored firmly - no wandering/jumping */
     transform: none !important;
   }
@@ -210,10 +212,11 @@
   .btn-primary:active,
   .btn-luminous:active {
     transform: scale(0.98) !important;
-    background-image: linear-gradient(180deg, #92400E 0%, #78350F 100%) !important;
+    background-image: linear-gradient(180deg, #A15214 0%, #8A410D 100%) !important;
     box-shadow:
-      0 1px 2px rgba(20, 20, 22, 0.1),
+      0 1px 2px rgba(30, 20, 10, 0.1),
       inset 0 1px 2px rgba(0, 0, 0, 0.25) !important;
+    border: none !important;
   }
 
   .btn-primary:disabled,

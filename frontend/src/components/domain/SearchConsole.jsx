@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import {
   ArrowRight,
   CheckCircle2,
@@ -182,6 +183,19 @@ export function SearchConsole({ variant = 'hero', onComplete, className }) {
               <span className="chip border-jade-200 bg-jade-50 text-jade-700">
                 {searchResult.search_type === 'business' ? 'Business analysis' : 'Category analysis'}
               </span>
+            </div>
+          )}
+
+          {searchStatus === 'matched' && (
+            <div className="mt-2.5 flex items-center justify-between border-t border-line/70 pt-2 text-[11px]">
+              <span className="text-ink-faint">Need location dynamics or rental benchmarks?</span>
+              <Link
+                to="/faqs"
+                className="inline-flex items-center gap-1 font-bold text-[#C8792C] hover:underline"
+              >
+                <span>56 Locality FAQs</span>
+                <ArrowRight className="h-3 w-3" />
+              </Link>
             </div>
           )}
 

@@ -70,9 +70,9 @@ const HERO_LOCALITIES = [
     topCategory: 'Cafes & Bakeries',
     catchment: '1,000m',
     poisList: [
-      { id: 'am-1', label: 'Coaching Hubs', x: 26, y: 22, color: '#C8792C', count: 184, footfall: 'Peak Daytime', trend: '+18% YoY' },
-      { id: 'am-2', label: 'Irani Cafés', x: 68, y: 32, color: '#0A0D12', count: 112, footfall: 'Evening Prime', trend: '+12% YoY' },
-      { id: 'am-3', label: 'Metro Bakeries', x: 20, y: 68, color: '#D97706', count: 74, footfall: 'Transit Corridor', trend: '+14% YoY' },
+      { id: 'am-1', label: 'Coaching Hubs', x: 16, y: 24, color: '#C8792C', count: 184, footfall: 'Peak Daytime', trend: '+18% YoY' },
+      { id: 'am-2', label: 'Irani Cafés', x: 76, y: 28, color: '#0A0D12', count: 112, footfall: 'Evening Prime', trend: '+12% YoY' },
+      { id: 'am-3', label: 'Metro Bakeries', x: 18, y: 72, color: '#D97706', count: 74, footfall: 'Transit Corridor', trend: '+14% YoY' },
       { id: 'am-4', label: 'Hardware Marts', x: 74, y: 72, color: '#059669', count: 96, footfall: 'Consistent Day', trend: '+6% YoY' },
     ],
     segments: [
@@ -94,8 +94,8 @@ const HERO_LOCALITIES = [
     topCategory: 'Dining & Wellness',
     catchment: '2,000m',
     poisList: [
-      { id: 'gb-1', label: 'Tech Campuses', x: 28, y: 20, color: '#0A0D12', count: 240, footfall: 'Tech Workforce', trend: '+28% YoY' },
-      { id: 'gb-2', label: 'Third-Wave Coffee', x: 72, y: 26, color: '#C8792C', count: 88, footfall: 'Remote Work', trend: '+34% YoY' },
+      { id: 'gb-1', label: 'Tech Campuses', x: 16, y: 22, color: '#0A0D12', count: 240, footfall: 'Tech Workforce', trend: '+28% YoY' },
+      { id: 'gb-2', label: 'Third-Wave Coffee', x: 74, y: 26, color: '#C8792C', count: 88, footfall: 'Remote Work', trend: '+34% YoY' },
       { id: 'gb-3', label: 'CrossFit Studios', x: 18, y: 70, color: '#059669', count: 52, footfall: 'Early/Late Peak', trend: '+22% YoY' },
       { id: 'gb-4', label: 'Executive Dining', x: 70, y: 72, color: '#D97706', count: 135, footfall: 'Night Life', trend: '+19% YoY' },
     ],
@@ -118,10 +118,10 @@ const HERO_LOCALITIES = [
     topCategory: 'Boutiques & Specialty',
     catchment: '1,500m',
     poisList: [
-      { id: 'bh-1', label: 'Couture Boutiques', x: 24, y: 24, color: '#0A0D12', count: 142, footfall: 'High Net Worth', trend: '+11% YoY' },
-      { id: 'bh-2', label: 'Artisan Eateries', x: 74, y: 30, color: '#C8792C', count: 98, footfall: 'Bespoke Dining', trend: '+15% YoY' },
-      { id: 'bh-3', label: 'Wellness Spas', x: 22, y: 66, color: '#059669', count: 64, footfall: 'Appointment VIP', trend: '+8% YoY' },
-      { id: 'bh-4', label: 'Jewelry Salons', x: 70, y: 74, color: '#D97706', count: 76, footfall: 'High Cart Value', trend: '+9% YoY' },
+      { id: 'bh-1', label: 'Couture Boutiques', x: 16, y: 24, color: '#0A0D12', count: 142, footfall: 'High Net Worth', trend: '+11% YoY' },
+      { id: 'bh-2', label: 'Artisan Eateries', x: 74, y: 28, color: '#C8792C', count: 98, footfall: 'Bespoke Dining', trend: '+15% YoY' },
+      { id: 'bh-3', label: 'Wellness Spas', x: 20, y: 68, color: '#059669', count: 64, footfall: 'Appointment VIP', trend: '+8% YoY' },
+      { id: 'bh-4', label: 'Jewelry Salons', x: 72, y: 72, color: '#D97706', count: 76, footfall: 'High Cart Value', trend: '+9% YoY' },
     ],
     segments: [
       { name: 'Fine Dining', share: 38, color: '#0A0D12' },
@@ -142,8 +142,8 @@ const HERO_LOCALITIES = [
     topCategory: 'Supermarkets & FMCG',
     catchment: '1,000m',
     poisList: [
-      { id: 'kp-1', label: 'Electronics Hubs', x: 26, y: 22, color: '#0A0D12', count: 165, footfall: 'Retail Crowds', trend: '+16% YoY' },
-      { id: 'kp-2', label: 'Sweet Houses', x: 70, y: 28, color: '#C8792C', count: 120, footfall: 'Family Footfall', trend: '+10% YoY' },
+      { id: 'kp-1', label: 'Electronics Hubs', x: 16, y: 22, color: '#0A0D12', count: 165, footfall: 'Retail Crowds', trend: '+16% YoY' },
+      { id: 'kp-2', label: 'Sweet Houses', x: 72, y: 28, color: '#C8792C', count: 120, footfall: 'Family Footfall', trend: '+10% YoY' },
       { id: 'kp-3', label: 'Pharmacies', x: 20, y: 72, color: '#059669', count: 95, footfall: 'Daily Footfall', trend: '+7% YoY' },
       { id: 'kp-4', label: 'Hypermarkets', x: 72, y: 70, color: '#D97706', count: 140, footfall: 'Weekend Surge', trend: '+13% YoY' },
     ],
@@ -165,7 +165,7 @@ export function Landing() {
   const activeLocality = HERO_LOCALITIES[activeLocalityIndex]
 
   const radiusMultiplier = activeRadius === '500m' ? 0.45 : activeRadius === '2,000m' ? 1.75 : 1.0
-  const radiusScale = activeRadius === '500m' ? 0.8 : activeRadius === '2,000m' ? 1.16 : 1.0
+  const radiusScale = activeRadius === '500m' ? 1.25 : activeRadius === '2,000m' ? 0.82 : 1.0
   const mappedTotal = categories.reduce((sum, item) => sum + (item.mapped_poi_count ?? 0), 0)
 
   const handleExploreCatchment = (id) => {
@@ -202,14 +202,22 @@ export function Landing() {
             <a href="#limits" className="btn-ghost h-9 text-[12px]">
               Limits
             </a>
+            <Link to="/faqs" className="btn-ghost h-9 text-[12px]">
+              FAQs
+            </Link>
             <Link to="/dashboard" className="btn-primary btn-luminous group ml-2 h-9 px-4 text-[12px] font-semibold tracking-wide">
               <span>Open workspace</span>
               <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
             </Link>
           </nav>
-          <Link to="/dashboard" className="btn-primary btn-luminous h-9 px-3.5 text-[12px] md:hidden">
-            Workspace
-          </Link>
+          <div className="flex items-center gap-1 md:hidden">
+            <Link to="/faqs" className="btn-ghost h-9 px-2.5 text-[12px]">
+              FAQs
+            </Link>
+            <Link to="/dashboard" className="btn-primary btn-luminous h-9 px-3 text-[12px]">
+              Workspace
+            </Link>
+          </div>
         </div>
       </header>
 
@@ -217,18 +225,7 @@ export function Landing() {
         <section className="mx-auto grid w-full max-w-[1240px] gap-10 px-4 pb-16 pt-8 sm:px-6 sm:pt-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(380px,0.95fr)] lg:items-center lg:gap-12 lg:px-8 lg:pb-20 lg:pt-16">
           <div>
             <motion.div {...fadeUp}>
-              <div className="inline-flex items-center gap-2 rounded-full border border-amber-200/90 bg-white/95 px-3.5 py-1 text-[11px] font-semibold text-stone-900 shadow-xs backdrop-blur-xs">
-                <span className="relative flex h-2 w-2">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#F4D9A0] opacity-90" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-[#C8792C]" />
-                </span>
-                <span>Hyderabad Urban Market Intelligence</span>
-                <span className="text-ink-faint">·</span>
-                <span className="font-mono text-[10.5px] font-bold text-[#C8792C]">
-                  {localities.length ? `${localities.length} Localities` : '54 Localities'}
-                </span>
-              </div>
-              <h1 className="mt-5 max-w-[640px] font-display text-[46px] font-bold leading-[1.02] tracking-[-0.055em] text-ink sm:text-[58px] lg:text-[66px]">
+              <h1 className="max-w-[640px] font-display text-[46px] font-bold leading-[1.02] tracking-[-0.055em] text-ink sm:text-[58px] lg:text-[66px]">
                 <span className="block overflow-hidden">
                   <motion.span
                     initial={{ y: '100%' }}
@@ -357,60 +354,31 @@ export function Landing() {
                   </p>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-2">
-                  {/* Catchment Radius Selector */}
-                  <div className="flex items-center gap-0.5 rounded-lg border border-amber-200/80 bg-amber-50/40 p-0.5">
-                    {['500m', '1,000m', '2,000m'].map((rad) => {
-                      const isRadActive = activeRadius === rad
-                      return (
-                        <button
-                          key={rad}
-                          type="button"
-                          onClick={() => setActiveRadius(rad)}
-                          className={cn(
-                            'relative rounded-md px-2 py-0.5 text-[10px] font-bold transition-colors duration-150',
-                            isRadActive ? 'text-white' : 'text-ink-mute hover:text-[#C8792C]',
-                          )}
-                        >
-                          {isRadActive && (
-                            <motion.div
-                              layoutId="radarRadiusPill"
-                              className="absolute inset-0 rounded-md bg-[#141416] shadow-2xs"
-                              transition={{ type: 'spring', stiffness: 450, damping: 32 }}
-                            />
-                          )}
-                          <span className="relative z-10">{rad}</span>
-                        </button>
-                      )
-                    })}
-                  </div>
-
+                <div className="flex flex-wrap items-center gap-1.5">
                   {/* Locality Selector Pills */}
-                  <div className="flex flex-wrap items-center gap-1">
-                    {HERO_LOCALITIES.map((loc, idx) => {
-                      const isActive = activeLocalityIndex === idx
-                      return (
-                        <button
-                          key={loc.id}
-                          type="button"
-                          onClick={() => setActiveLocalityIndex(idx)}
-                          className={cn(
-                            'relative rounded-lg px-2.5 py-1 text-[11px] font-semibold transition-colors duration-200',
-                            isActive ? 'text-white' : 'text-ink-mute hover:text-[#C8792C]',
-                          )}
-                        >
-                          {isActive && (
-                            <motion.div
-                              layoutId="heroRadarPill"
-                              className="absolute inset-0 rounded-lg bg-[#C8792C] shadow-xs"
-                              transition={{ type: 'spring', stiffness: 400, damping: 30 }}
-                            />
-                          )}
-                          <span className="relative z-10">{loc.name}</span>
-                        </button>
-                      )
-                    })}
-                  </div>
+                  {HERO_LOCALITIES.map((loc, idx) => {
+                    const isActive = activeLocalityIndex === idx
+                    return (
+                      <button
+                        key={loc.id}
+                        type="button"
+                        onClick={() => setActiveLocalityIndex(idx)}
+                        className={cn(
+                          'relative rounded-lg px-2.5 py-1 text-[11px] font-semibold transition-colors duration-200',
+                          isActive ? 'text-white' : 'text-ink-mute hover:text-[#C8792C]',
+                        )}
+                      >
+                        {isActive && (
+                          <motion.div
+                            layoutId="heroRadarPill"
+                            className="absolute inset-0 rounded-lg bg-[#C8792C] shadow-xs"
+                            transition={{ type: 'spring', stiffness: 400, damping: 30 }}
+                          />
+                        )}
+                        <span className="relative z-10">{loc.name}</span>
+                      </button>
+                    )
+                  })}
                 </div>
               </div>
 
@@ -446,10 +414,43 @@ export function Landing() {
                   transition={{ type: 'spring', stiffness: 300, damping: 26 }}
                   className="relative h-[210px] w-[210px]"
                 >
-                  {/* Concentric Catchment Orbit Circles */}
-                  <div className="absolute inset-0 rounded-full border border-dashed border-amber-200/80" />
-                  <div className="absolute inset-[24px] rounded-full border border-dashed border-amber-300/70" />
-                  <div className="absolute inset-[48px] rounded-full border border-amber-300/40 bg-amber-50/30" />
+                  {/* Concentric Catchment Orbit Circles - Clickable Rings */}
+                  <div
+                    role="button"
+                    tabIndex={0}
+                    onClick={() => setActiveRadius('2,000m')}
+                    className={cn(
+                      'absolute inset-0 rounded-full border border-dashed transition-all duration-200 cursor-pointer',
+                      activeRadius === '2,000m'
+                        ? 'border-amber-400/90 bg-amber-400/[0.06] shadow-xs'
+                        : 'border-amber-200/80 hover:border-amber-400/70',
+                    )}
+                    title="Click ring to view 2,000m"
+                  />
+                  <div
+                    role="button"
+                    tabIndex={0}
+                    onClick={() => setActiveRadius('1,000m')}
+                    className={cn(
+                      'absolute inset-[24px] rounded-full border border-dashed transition-all duration-200 cursor-pointer',
+                      activeRadius === '1,000m'
+                        ? 'border-amber-500/90 bg-amber-500/[0.07] shadow-xs'
+                        : 'border-amber-300/70 hover:border-amber-400',
+                    )}
+                    title="Click ring to view 1,000m"
+                  />
+                  <div
+                    role="button"
+                    tabIndex={0}
+                    onClick={() => setActiveRadius('500m')}
+                    className={cn(
+                      'absolute inset-[48px] rounded-full border transition-all duration-200 cursor-pointer',
+                      activeRadius === '500m'
+                        ? 'border-[#C8792C] bg-amber-100/50 shadow-xs'
+                        : 'border-amber-300/40 bg-amber-50/30 hover:border-amber-400',
+                    )}
+                    title="Click ring to zoom into 500m"
+                  />
 
                   {/* Sonar Expanding Waves */}
                   {[0, 1.5, 3.0].map((delay) => (
@@ -471,17 +472,61 @@ export function Landing() {
                   ))}
 
                   {/* Radar Sweep Line */}
-                  <div className="animate-radar absolute inset-0 origin-center">
+                  <div className="animate-radar absolute inset-0 origin-center pointer-events-none">
                     <div className="h-1/2 w-1/2 origin-bottom-right bg-gradient-to-br from-[#C8792C]/25 to-transparent [clip-path:polygon(100%_100%,_0_0,_100%_0)]" />
                   </div>
 
-                  {/* Concentric Distance Labels */}
-                  <span className="pointer-events-none absolute left-1/2 top-2 -translate-x-1/2 text-[8.5px] font-bold tracking-wider text-amber-700/80">
-                    {activeRadius}
-                  </span>
-                  <span className="pointer-events-none absolute left-1/2 top-[26px] -translate-x-1/2 text-[8px] font-bold tracking-wider text-amber-600">
-                    {activeRadius === '500m' ? '250m' : activeRadius === '2,000m' ? '1,000m' : '500m'}
-                  </span>
+                  {/* Clickable Distance Labels directly on the radar rings */}
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation()
+                      setActiveRadius('2,000m')
+                    }}
+                    className={cn(
+                      'absolute left-1/2 -top-1.5 -translate-x-1/2 z-20 cursor-pointer select-none rounded-full px-2 py-0.5 text-[8.5px] font-bold tracking-wider transition-all duration-200 hover:scale-110 active:scale-95 shadow-xs',
+                      activeRadius === '2,000m'
+                        ? 'bg-[#141416] text-white ring-2 ring-amber-400/70'
+                        : 'bg-white/95 text-amber-800 border border-amber-300/90 hover:bg-amber-100 hover:text-[#C8792C]',
+                    )}
+                    title="Click to zoom 2,000m"
+                  >
+                    2,000m
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation()
+                      setActiveRadius('1,000m')
+                    }}
+                    className={cn(
+                      'absolute left-1/2 top-[19px] -translate-x-1/2 z-20 cursor-pointer select-none rounded-full px-2 py-0.5 text-[8.5px] font-bold tracking-wider transition-all duration-200 hover:scale-110 active:scale-95 shadow-xs',
+                      activeRadius === '1,000m'
+                        ? 'bg-[#141416] text-white ring-2 ring-amber-400/70'
+                        : 'bg-white/95 text-amber-800 border border-amber-300/90 hover:bg-amber-100 hover:text-[#C8792C]',
+                    )}
+                    title="Click to view 1,000m"
+                  >
+                    1,000m
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation()
+                      setActiveRadius('500m')
+                    }}
+                    className={cn(
+                      'absolute left-1/2 top-[43px] -translate-x-1/2 z-20 cursor-pointer select-none rounded-full px-2 py-0.5 text-[8.5px] font-bold tracking-wider transition-all duration-200 hover:scale-110 active:scale-95 shadow-xs',
+                      activeRadius === '500m'
+                        ? 'bg-[#141416] text-white ring-2 ring-amber-400/70'
+                        : 'bg-white/95 text-amber-800 border border-amber-300/90 hover:bg-amber-100 hover:text-[#C8792C]',
+                    )}
+                    title="Click to zoom into 500m"
+                  >
+                    500m
+                  </button>
 
                   {/* Dynamic Mapped POI Floating Nodes */}
                   {activeLocality.poisList.map((poi, idx) => (
@@ -510,7 +555,7 @@ export function Landing() {
                   ))}
 
                   {/* Epicenter Pin with Pulse */}
-                  <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center">
+                  <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center pointer-events-none">
                     <div className="relative flex h-8 w-8 items-center justify-center rounded-full bg-[#C8792C] text-white shadow-md shadow-amber-500/40">
                       <MapPin className="h-4 w-4" />
                       <span className="absolute -inset-1.5 animate-ping rounded-full bg-[#F4D9A0] opacity-60" />
@@ -522,39 +567,6 @@ export function Landing() {
                 <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between rounded-lg bg-white/85 px-3 py-1.5 text-[10px] shadow-xs backdrop-blur-sm border border-line/60">
                   <span className="font-semibold text-ink-mute">{activeLocality.zone}</span>
                   <span className="font-bold text-[#C8792C]">{activeLocality.footfall}</span>
-                </div>
-              </div>
-
-              {/* 3-Metric Executive Strip */}
-              <div className="mt-4 grid grid-cols-3 divide-x divide-line/70 rounded-xl border border-line/70 bg-[#FAF8F5] p-2.5">
-                <div className="px-2">
-                  <p className="text-[9px] font-bold uppercase tracking-[0.06em] text-ink-faint">
-                    Catchment Supply ({activeRadius})
-                  </p>
-                  <p className="tabular mt-0.5 font-display text-[17px] font-bold text-ink">
-                    <AnimatedNumber value={Math.round(activeLocality.pois * radiusMultiplier)} /> POIs
-                  </p>
-                  <p className="text-[9px] font-medium text-ink-faint truncate">{activeLocality.topCategory}</p>
-                </div>
-
-                <div className="px-2">
-                  <p className="text-[9px] font-bold uppercase tracking-[0.06em] text-ink-faint">
-                    Transit Access
-                  </p>
-                  <p className="tabular mt-0.5 font-display text-[17px] font-bold text-[#C8792C]">
-                    <AnimatedNumber value={activeLocality.transitScore} />/100
-                  </p>
-                  <p className="text-[9px] font-medium text-ink-faint truncate">{activeLocality.transitLabel}</p>
-                </div>
-
-                <div className="px-2">
-                  <p className="text-[9px] font-bold uppercase tracking-[0.06em] text-ink-faint">
-                    Filing Velocity
-                  </p>
-                  <p className="tabular mt-0.5 font-display text-[17px] font-bold text-jade-700">
-                    {activeLocality.velocity}
-                  </p>
-                  <p className="text-[9px] font-medium text-ink-faint">GHMC trade licenses</p>
                 </div>
               </div>
 
