@@ -33,7 +33,7 @@ import { ChartTooltip } from '../components/charts/ChartTooltip'
 import { EmptyBlock, InlineError } from '../components/domain/DataState'
 import { useMarket } from '../context/MarketContext'
 import { marketApi } from '../lib/api'
-import { cn, formatCompactINR, formatINR } from '../lib/utils'
+import { cn, formatCompactINR, formatINR, formatInputNumber, parseFormattedNumberInput } from '../lib/utils'
 
 const methodOptions = [
   { value: 'revenue', label: 'Revenue estimate' },
@@ -75,11 +75,10 @@ function MoneyInput({ label, value, onChange, hint, required = false }) {
           ₹
         </span>
         <input
-          type="number"
-          min="0"
-          step="1000"
-          value={value}
-          onChange={(event) => onChange(event.target.value)}
+          type="text"
+          inputMode="decimal"
+          value={formatInputNumber(value)}
+          onChange={(event) => onChange(parseFormattedNumberInput(event.target.value))}
           placeholder="Enter your assumption"
           className="field h-9 rounded-lg pl-6 text-[11.5px] font-bold"
           aria-label={label}
@@ -286,10 +285,10 @@ export function FinancialFeasibility() {
                   <div>
                     <label className="text-[10.5px] font-bold text-ink-soft">Daily customers</label>
                     <input
-                      type="number"
-                      min="1"
-                      value={form.dailyCustomers}
-                      onChange={(event) => updateInput('dailyCustomers', event.target.value)}
+                      type="text"
+                      inputMode="numeric"
+                      value={formatInputNumber(form.dailyCustomers)}
+                      onChange={(event) => updateInput('dailyCustomers', parseFormattedNumberInput(event.target.value))}
                       placeholder="e.g. 80"
                       className="field mt-1.5 h-9 rounded-lg text-[11.5px] font-bold"
                       aria-label="Daily customers"

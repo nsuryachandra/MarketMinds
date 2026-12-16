@@ -23,6 +23,22 @@ export function formatINR(value) {
   return `₹${formatNumber(value)}`
 }
 
+export function formatInputNumber(raw) {
+  if (raw === '' || raw === null || raw === undefined) return ''
+  const cleaned = String(raw).replace(/,/g, '')
+  if (!/^\d*(\.\d*)?$/.test(cleaned)) return String(raw)
+  const [intPart, decPart] = cleaned.split('.')
+  const formattedInt = intPart ? numberFormatter.format(Number(intPart)) : ''
+  return decPart !== undefined ? `${formattedInt}.${decPart}` : formattedInt
+}
+
+export function parseFormattedNumberInput(text) {
+  const stripped = String(text ?? '').replace(/,/g, '').replace(/[^\d.]/g, '')
+  const parts = stripped.split('.')
+  if (parts.length <= 1) return stripped
+  return `${parts[0]}.${parts.slice(1).join('')}`
+}
+
 export function formatCompactINR(value) {
   const abs = Math.abs(value)
   const sign = value < 0 ? '-' : ''

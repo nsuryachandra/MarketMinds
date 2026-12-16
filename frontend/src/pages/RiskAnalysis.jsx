@@ -37,7 +37,7 @@ import { RiskAnalysisSkeleton } from '../components/ui/Skeleton'
 import { useMarket } from '../context/MarketContext'
 import { useApiResource, usePageState } from '../hooks/useApiResource'
 import { marketApi } from '../lib/api'
-import { cn, formatNumber } from '../lib/utils'
+import { cn, formatInputNumber, formatNumber, parseFormattedNumberInput } from '../lib/utils'
 
 const factorIcons = {
   competition: UsersRound,
@@ -96,11 +96,10 @@ function MoneyField({ label, value, onChange, hint, required = false }) {
         </span>
         <input
           id={`risk-${label}`}
-          type="number"
-          min="0"
-          step="1000"
-          value={value}
-          onChange={(event) => onChange(event.target.value)}
+          type="text"
+          inputMode="decimal"
+          value={formatInputNumber(value)}
+          onChange={(event) => onChange(parseFormattedNumberInput(event.target.value))}
           placeholder="Enter your assumption"
           className="field h-9 rounded-lg pl-6 text-[11.5px] font-bold"
         />
