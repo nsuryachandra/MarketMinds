@@ -100,8 +100,8 @@ export function SearchConsole({ variant = 'hero', onComplete, className }) {
             <input
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder="Search category or locality (e.g. Bakery in Ameerpet)"
-              aria-label="Search a category, locality, or business name"
+              placeholder="Enter business and area (e.g. Bakery in Ameerpet)"
+              aria-label="Enter a business and area"
               className={cn(
                 'w-full rounded-xl border-0 bg-transparent pl-10 pr-3 font-semibold text-ink outline-none transition-colors placeholder:font-medium placeholder:text-ink-faint focus:bg-white',
                 isHero ? 'h-[50px] text-[14.5px]' : 'h-10 text-[12.5px]',
@@ -181,7 +181,7 @@ export function SearchConsole({ variant = 'hero', onComplete, className }) {
                 </div>
               </div>
               <span className="chip border-jade-200 bg-jade-50 text-jade-700">
-                {searchResult.search_type === 'business' ? 'Business analysis' : 'Category analysis'}
+                {searchResult.search_type === 'business' ? 'Business analysis' : 'Market analysis'}
               </span>
             </div>
           )}
@@ -193,7 +193,7 @@ export function SearchConsole({ variant = 'hero', onComplete, className }) {
                 to="/faqs"
                 className="inline-flex items-center gap-1 font-bold text-[#C8792C] hover:underline"
               >
-                <span>56 Locality FAQs</span>
+                <span>Market FAQs</span>
                 <ArrowRight className="h-3 w-3" />
               </Link>
             </div>
@@ -285,7 +285,7 @@ export function SearchConsole({ variant = 'hero', onComplete, className }) {
                   <p className="text-[12px] font-bold text-ink">No matching market found</p>
                   <p className="mt-0.5 max-w-xl text-[10.5px] leading-relaxed text-ink-mute">
                     {searchResult.message ||
-                      'Try a supported category, locality, or mapped business name.'}
+                      'Try entering a business type and Hyderabad area (e.g. Bakery in Ameerpet).'}
                   </p>
                   {searchResult.notes?.length > 0 && (
                     <p className="mt-1 text-[10px] text-ink-faint">{humanizeMarketText(searchResult.notes[0])}</p>

@@ -186,7 +186,7 @@ export function MarketExplorer() {
       <PageHeader
         eyebrow="Explore"
         title="Market explorer"
-        description="Compare every supported locality on the same catchment settings. See mapped supply, density, competition, and opportunity without invented footfall or rent."
+        description="Compare Hyderabad localities using the same business and radius settings. See mapped supply, density, competition, and opportunity without invented footfall or rent."
         location={`${selected?.name ?? 'Hyderabad'} · ${category?.shortName ?? category?.name ?? ''}`}
         actions={
           <>
@@ -229,13 +229,13 @@ export function MarketExplorer() {
             <p className="label">Current analysis</p>
             <div className="mt-1.5 space-y-1 text-[10.5px] font-medium text-ink-mute">
               <p className="flex items-center justify-between gap-2">
-                <span>Category</span>
+                <span>Business</span>
                 <span className="truncate font-semibold text-ink-soft">
                   {category?.shortName ?? category?.name ?? '—'}
                 </span>
               </p>
               <p className="flex items-center justify-between gap-2">
-                <span>Locality</span>
+                <span>Area</span>
                 <span className="truncate font-semibold text-ink-soft">{selected?.name ?? '—'}</span>
               </p>
               <p className="flex items-center justify-between gap-2">
@@ -244,7 +244,7 @@ export function MarketExplorer() {
               </p>
             </div>
             <p className="mt-2 border-t border-line pt-2 text-[9.5px] leading-relaxed text-ink-faint">
-              Change category, locality, or radius from the context switcher in the header.
+              Enter your business, area, or radius from the header bar.
             </p>
           </div>
 

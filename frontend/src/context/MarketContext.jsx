@@ -255,11 +255,11 @@ export function MarketProvider({ children }) {
   )
 
   const runSearch = useCallback(
-    async (query) => {
+    async (query, localityOverride = null) => {
       const trimmed = query?.trim()
       if (!trimmed) {
         setSearchStatus('error')
-        setSearchError(new Error('Enter a category, locality, or business name to search.'))
+        setSearchError(new Error('Enter a business and area to search.'))
         return null
       }
       setLastQuery(trimmed)
@@ -267,7 +267,10 @@ export function MarketProvider({ children }) {
       setSearchError(null)
       setSearchResult(null)
       try {
-        const result = await marketApi.interpretSearch({ query: trimmed })
+        const payload = localityOverride
+          ? { query: trimmed, locality_id: localityOverride }
+          : { query: trimmed }
+        const result = await marketApi.interpretSearch(payload)
         applyInterpretation(result)
         return result
       } catch (error) {

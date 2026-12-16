@@ -2,17 +2,14 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { ArrowRight, CornerDownLeft, MapPin, Search, Shapes, Sparkles } from 'lucide-react'
 import { Modal } from '../ui/Modal'
-import { CategoryGlyph } from '../ui/CategoryGlyph'
 import { allNavItems } from './navigation'
 import { useMarket } from '../../context/MarketContext'
-import { cn, formatNumber } from '../../lib/utils'
+import { cn } from '../../lib/utils'
 
 export function CommandPalette({ open, onClose }) {
   const navigate = useNavigate()
   const {
-    categories,
     localities,
-    setCategoryId,
     setLocalityId,
     runSearch,
   } = useMarket()
@@ -46,9 +43,9 @@ export function CommandPalette({ open, onClose }) {
         ? [
             {
               id: 'natural-search',
-              group: 'Search the market',
-              label: `Search “${query.trim()}”`,
-              hint: 'Find a category, locality, or mapped business',
+              group: 'Analyse business & area',
+              label: `Analyse “${query.trim()}”`,
+              hint: 'Enter any business type, shop name, and Hyderabad area',
               icon: <Sparkles className="h-4 w-4" />,
               action: () => {
                 runSearch(query)
@@ -58,38 +55,22 @@ export function CommandPalette({ open, onClose }) {
           ]
         : []
 
-    const localityItems = localities
-      .filter((locality) => !term || `${locality.name} ${locality.zone}`.toLowerCase().includes(term))
-      .slice(0, term ? 6 : 4)
-      .map((locality) => ({
-        id: `locality-${locality.id}`,
-        group: 'Switch locality',
-        label: locality.name,
-        hint: `${locality.zone} · approximate reference point`,
-        icon: <MapPin className="h-4 w-4" />,
-        action: () => setLocalityId(locality.id),
-      }))
+    const localityItems = term
+      ? localities
+          .filter((locality) => `${locality.name} ${locality.zone}`.toLowerCase().includes(term))
+          .slice(0, 5)
+          .map((locality) => ({
+            id: `locality-${locality.id}`,
+            group: 'Switch area',
+            label: locality.name,
+            hint: locality.zone,
+            icon: <MapPin className="h-4 w-4" />,
+            action: () => setLocalityId(locality.id),
+          }))
+      : []
 
-    const categoryItems = categories
-      .filter(
-        (category) =>
-          !term ||
-          `${category.name} ${(category.aliases ?? []).join(' ')}`
-            .toLowerCase()
-            .includes(term),
-      )
-      .slice(0, term ? 6 : 4)
-      .map((category) => ({
-        id: `category-${category.id}`,
-        group: 'Switch category',
-        label: category.name,
-        hint: `${formatNumber(category.mapped_poi_count ?? 0)} mapped businesses citywide`,
-        icon: <CategoryGlyph icon={category.icon} tint={category.tint} size="sm" />,
-        action: () => setCategoryId(category.id),
-      }))
-
-    return [...searchItem, ...pageItems, ...localityItems, ...categoryItems]
-  }, [categories, localities, navigate, query, runSearch, setCategoryId, setLocalityId])
+    return [...searchItem, ...pageItems, ...localityItems]
+  }, [localities, navigate, query, runSearch, setLocalityId])
 
   useEffect(() => {
     setActiveIndex(0)
@@ -129,7 +110,7 @@ export function CommandPalette({ open, onClose }) {
               apply(flattened[activeIndex])
             }
           }}
-          placeholder="Search pages, localities, categories, or a business…"
+          placeholder="Enter business & area (e.g. Bakery in Ameerpet), or jump to a page…"
           aria-label="Search MarketMinds"
           className="h-7 flex-1 bg-transparent text-[14px] font-medium text-ink outline-none placeholder:text-ink-faint"
         />
@@ -144,7 +125,7 @@ export function CommandPalette({ open, onClose }) {
             <Shapes className="h-7 w-7 text-ink-faint" />
             <p className="text-[12.5px] font-semibold text-ink">No matches for “{query}”</p>
             <p className="text-[11px] text-ink-faint">
-              Try a locality, supported category, workspace page, or mapped business name.
+              Try entering a business and area (e.g. Bakery in Ameerpet) or a page name.
             </p>
           </div>
         )}

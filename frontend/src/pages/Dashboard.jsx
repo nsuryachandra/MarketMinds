@@ -8,7 +8,6 @@ import {
   Building2,
   CircleAlert,
   Compass,
-  HelpCircle,
   MapPin,
   Search,
   ShieldAlert,
@@ -201,14 +200,6 @@ export function Dashboard() {
         }
         actions={
           <>
-            <button
-              type="button"
-              className="btn-secondary"
-              onClick={() => navigate('/faqs')}
-            >
-              <HelpCircle className="h-4 w-4 text-[#C8792C]" />
-              56 Locality FAQs
-            </button>
             <button
               type="button"
               className="btn-secondary"

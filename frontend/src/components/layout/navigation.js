@@ -10,15 +10,6 @@ import {
   UsersRound,
 } from 'lucide-react'
 
-
-
-
-
-
-
-
-
-
 export const navigation = [
   {
     title: 'Workspace',
@@ -85,7 +76,7 @@ export const navigation = [
         label: 'Market FAQs',
         to: '/faqs',
         icon: HelpCircle,
-        description: '56 Hyderabad localities & business guide',
+        description: 'Hyderabad localities & business guide',
       },
     ],
   },
