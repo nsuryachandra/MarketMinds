@@ -80,70 +80,83 @@ async function request(path, { method = 'GET', params, body, headers, signal } =
   return payload
 }
 
+const responseCache = new Map()
+
+async function cachedRequest(path, options = {}) {
+  const method = (options.method || 'GET').toUpperCase()
+  const key = JSON.stringify([method, path, options.params ?? null, options.body ?? null])
+  if (!options.force && responseCache.has(key)) {
+    return responseCache.get(key)
+  }
+  const payload = await request(path, options)
+  responseCache.set(key, payload)
+  return payload
+}
+
 export const marketApi = {
   getHealth(options = {}) {
     return request('/health', options)
   },
   getCategories(options = {}) {
-    return request('/meta/categories', options)
+    return cachedRequest('/meta/categories', options)
   },
   getLocalities(options = {}) {
-    return request('/meta/localities', options)
+    return cachedRequest('/meta/localities', options)
   },
   getDataSources(options = {}) {
-    return request('/meta/data-sources', options)
+    return cachedRequest('/meta/data-sources', options)
   },
   interpretSearch({ query, locality_id } = {}, options = {}) {
-    return request('/search/interpret', {
+    return cachedRequest('/search/interpret', {
       ...options,
       method: 'POST',
       body: { query, locality_id },
     })
   },
   getOverview({ category, radius_m } = {}, options = {}) {
-    return request('/market/overview', {
+    return cachedRequest('/market/overview', {
       ...options,
       params: { category, radius_m },
     })
   },
   getLocalityAnalysis({ locality, category, radius_m } = {}, options = {}) {
-    return request('/market/locality', {
+    return cachedRequest('/market/locality', {
       ...options,
       params: { locality, category, radius_m },
     })
   },
   getAllLocalityAnalysis({ category, radius_m } = {}, options = {}) {
-    return request('/market/localities', {
+    return cachedRequest('/market/localities', {
       ...options,
       params: { category, radius_m },
     })
   },
   getBusinessContext({ osm_id, category, radius_m } = {}, options = {}) {
-    return request('/market/business', {
+    return cachedRequest('/market/business', {
       ...options,
       params: { osm_id, category, radius_m },
     })
   },
   getBusinessCompetitors({ osm_id, category, radius_m, limit } = {}, options = {}) {
-    return request('/market/business/competitors', {
+    return cachedRequest('/market/business/competitors', {
       ...options,
       params: { osm_id, category, radius_m, limit },
     })
   },
   getCompetitors({ locality, category, radius_m, limit } = {}, options = {}) {
-    return request('/market/competitors', {
+    return cachedRequest('/market/competitors', {
       ...options,
       params: { locality, category, radius_m, limit },
     })
   },
   getTrends({ category, circle_no } = {}, options = {}) {
-    return request('/market/trends', {
+    return cachedRequest('/market/trends', {
       ...options,
       params: { category, circle_no },
     })
   },
   compareLocalities({ localities, category, radius_m } = {}, options = {}) {
-    return request('/market/location-comparison', {
+    return cachedRequest('/market/location-comparison', {
       ...options,
       params: {
         localities: Array.isArray(localities) ? localities.join(',') : localities,
@@ -153,14 +166,14 @@ export const marketApi = {
     })
   },
   estimateRisk(payload, options = {}) {
-    return request('/market/risk', {
+    return cachedRequest('/market/risk', {
       ...options,
       method: 'POST',
       body: payload,
     })
   },
   estimateBusinessRisk(payload, options = {}) {
-    return request('/market/business/risk', {
+    return cachedRequest('/market/business/risk', {
       ...options,
       method: 'POST',
       body: payload,

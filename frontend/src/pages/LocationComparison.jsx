@@ -173,7 +173,7 @@ export function LocationComparison() {
         { signal },
       ),
     [effectiveIds, categoryId, radius],
-    { enabled: dataReady && effectiveIds.length >= 2 },
+    { enabled: dataReady && effectiveIds.length >= 2, cacheKey: 'location-comparison' },
   )
 
   const entries = useMemo(() => comparison.data?.localities ?? [], [comparison.data])

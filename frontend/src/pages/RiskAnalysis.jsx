@@ -35,7 +35,7 @@ import { ChartTooltip } from '../components/charts/ChartTooltip'
 import { EmptyBlock, ErrorBlock, LoadingBlock, SourceNote } from '../components/domain/DataState'
 import { RiskAnalysisSkeleton } from '../components/ui/Skeleton'
 import { useMarket } from '../context/MarketContext'
-import { useApiResource } from '../hooks/useApiResource'
+import { useApiResource, usePageState } from '../hooks/useApiResource'
 import { marketApi } from '../lib/api'
 import { cn, formatNumber } from '../lib/utils'
 
@@ -127,13 +127,13 @@ export function RiskAnalysis() {
     clearBusiness,
   } = useMarket()
 
-  const [form, setForm] = useState({
+  const [form, setForm] = usePageState('risk:form', {
     monthlyRent: '',
     staffExpenses: '',
     otherMonthlyExpenses: '',
     expectedMonthlyRevenue: '',
   })
-  const [appliedInputs, setAppliedInputs] = useState({})
+  const [appliedInputs, setAppliedInputs] = usePageState('risk:applied', {})
   const [inputError, setInputError] = useState(null)
 
   const normalizeInputs = () => {
@@ -179,7 +179,7 @@ export function RiskAnalysis() {
             { signal },
           ),
     [isBusinessMode, business?.osm_id, localityId, categoryId, radius],
-    { enabled: dataReady },
+    { enabled: dataReady, cacheKey: 'risk:snapshot' },
   )
 
   const riskResult = useApiResource(
@@ -196,7 +196,7 @@ export function RiskAnalysis() {
       )
     },
     [isBusinessMode, business?.osm_id, localityId, categoryId, radius, appliedInputs],
-    { enabled: dataReady },
+    { enabled: dataReady, cacheKey: 'risk:estimate' },
   )
 
   const snapshot = snapshotResult.data

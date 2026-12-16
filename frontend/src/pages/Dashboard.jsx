@@ -2,7 +2,6 @@ import { useMemo } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import {
-  Activity,
   ArrowRight,
   BarChart3,
   Building2,
@@ -38,15 +37,13 @@ import { SearchConsole } from '../components/domain/SearchConsole'
 import {
   EmptyBlock,
   ErrorBlock,
-  LoadingBlock,
-  SourceNote,
 } from '../components/domain/DataState'
 import { DashboardSkeleton } from '../components/ui/Skeleton'
 import { ChartTooltip } from '../components/charts/ChartTooltip'
 import { useMarket } from '../context/MarketContext'
 import { useApiResource } from '../hooks/useApiResource'
 import { marketApi } from '../lib/api'
-import { cn, formatNumber, humanizeMarketText, signed } from '../lib/utils'
+import { cn, formatNumber, signed } from '../lib/utils'
 
 function riskDisplay(result) {
   if (!result || result.risk_score === null || result.risk_score === undefined) return null
@@ -127,7 +124,7 @@ export function Dashboard() {
       return { overview, snapshot, competitors, trends, risk }
     },
     [categoryId, localityId, radius, isBusinessMode, business?.osm_id],
-    { enabled: dataReady },
+    { enabled: dataReady, cacheKey: 'dashboard' },
   )
 
   const isLoading = metaLoading || dashboard.loading
@@ -163,7 +160,6 @@ export function Dashboard() {
   const cityCategory = overview?.selected_category
   const activity = snapshot?.activity_context
   const access = snapshot?.access_counts
-  const dataQuality = snapshot?.data_quality
   const yoy = trends?.ghmc_licence_activity?.yoy_change_2022_to_2023_pct
   const center = snapshot?.analysis_center
 
@@ -459,8 +455,8 @@ export function Dashboard() {
       <div className="grid gap-4 xl:grid-cols-[1.2fr_1fr]">
         <GlassPanel className="p-5">
           <PanelHeader
-            title="City category mix"
-            description="Mapped OpenStreetMap places across the 13 supported categories."
+            title="City business mix"
+            description="Mapped OpenStreetMap places across local business types."
             icon={BarChart3}
           />
           <div className="mt-3 h-[230px] w-full">
@@ -546,77 +542,6 @@ export function Dashboard() {
           footnote="reported circle-level licence applications"
         />
       </div>
-
-      <GlassPanel className="p-5">
-        <div className="grid gap-5 lg:grid-cols-[1.1fr_0.9fr]">
-          <div>
-            <PanelHeader
-              title="What the current snapshot is telling you"
-              description="The opportunity index is a relative comparison, not a forecast."
-              icon={Activity}
-            />
-            <div className="mt-3 space-y-2.5">
-              {[
-                {
-                  label: 'Supply and competition',
-                  value: `${formatNumber(snapshot?.mapped_poi_count ?? 0)} mapped places in the catchment; ${competitors?.competitor_count ?? 0} nearby same-category competitors.`,
-                  tone: 'brand',
-                },
-                {
-                  label: 'Access context',
-                  value: `${formatNumber(access?.bus_stops_within_radius ?? 0)} bus stops, ${formatNumber(access?.metro_stations_within_radius ?? 0)} metro stations, and ward-level school context.`,
-                  tone: 'sea',
-                },
-                {
-                  label: 'Data quality',
-                  value: dataQuality?.message || `Mapped-data completeness is ${scores?.data_completeness ?? '—'}/100.`,
-                  tone: dataQuality?.status === 'available' ? 'jade' : 'gold',
-                },
-              ].map((item) => (
-                <div
-                  key={item.label}
-                  className={cn(
-                    'rounded-xl border px-3 py-2.5',
-                    item.tone === 'jade'
-                      ? 'border-jade-200/60 bg-jade-50/40'
-                      : item.tone === 'gold'
-                        ? 'border-gold-200/60 bg-gold-50/40'
-                        : 'border-line/60 bg-white/45',
-                  )}
-                >
-                  <p className="text-[11px] font-bold text-ink">{item.label}</p>
-                  <p className="mt-0.5 text-[10.5px] leading-relaxed text-ink-mute">{item.value}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-          <div className="rounded-2xl border border-line/60 bg-white/45 p-4">
-            <p className="label">Read the limitations</p>
-            <ul className="mt-2 space-y-2">
-              {(snapshot?.data_notes ?? []).slice(0, 5).map((note) => (
-                <li key={note} className="flex gap-2 text-[10.5px] leading-relaxed text-ink-mute">
-                  <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-brand-400" />
-                  {humanizeMarketText(note)}
-                </li>
-              ))}
-            </ul>
-            <SourceNote className="mt-3 border-t border-line/60 pt-2">
-              {snapshot?.sources
-                ? `Sources: ${Object.values(snapshot.sources).join(' · ')}`
-                : 'Source attribution appears when analysis is available.'}
-            </SourceNote>
-          </div>
-        </div>
-      </GlassPanel>
-
-      {center && (
-        <p className="px-1 text-[9.5px] leading-relaxed text-ink-faint">
-          Analysis centre: {center.label} · {center.latitude}, {center.longitude}
-          {center.distance_to_nearest_locality_center_m
-            ? ` · ${formatNumber(center.distance_to_nearest_locality_center_m)} m from the nearest locality reference point`
-            : ''}
-        </p>
-      )}
     </div>
   )
 }

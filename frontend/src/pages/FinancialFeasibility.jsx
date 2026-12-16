@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { usePageState } from '../hooks/useApiResource'
 import {
   Calculator,
   Check,
@@ -97,12 +98,12 @@ function compactNumber(value) {
 export function FinancialFeasibility() {
   const navigate = useNavigate()
   const { locality } = useMarket()
-  const [method, setMethod] = useState('revenue')
-  const [scenario, setScenario] = useState('base')
-  const [form, setForm] = useState(emptyForm)
+  const [method, setMethod] = usePageState('financial:method', 'revenue')
+  const [scenario, setScenario] = usePageState('financial:scenario', 'base')
+  const [form, setForm] = usePageState('financial:form', emptyForm)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState(null)
-  const [result, setResult] = useState(null)
+  const [result, setResult] = usePageState('financial:result', null)
 
   const updateInput = (key, value) => {
     setForm((current) => ({ ...current, [key]: value }))

@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useMemo } from 'react'
 import { useNavigate } from 'react-router-dom'
 import {
   Activity,
@@ -39,7 +39,7 @@ import {
 } from '../components/domain/DataState'
 import { MarketExplorerSkeleton } from '../components/ui/Skeleton'
 import { useMarket } from '../context/MarketContext'
-import { useApiResource } from '../hooks/useApiResource'
+import { useApiResource, usePageState } from '../hooks/useApiResource'
 import { marketApi } from '../lib/api'
 import { cn, formatNumber, humanizeMarketText } from '../lib/utils'
 
@@ -77,10 +77,10 @@ export function MarketExplorer() {
     reloadMeta,
     isBusinessMode,
   } = useMarket()
-  const [query, setQuery] = useState('')
-  const [sort, setSort] = useState('opportunity')
-  const [mapMode, setMapMode] = useState('opportunity')
-  const [shortlist, setShortlist] = useState(null)
+  const [query, setQuery] = usePageState('explorer:query', '')
+  const [sort, setSort] = usePageState('explorer:sort', 'opportunity')
+  const [mapMode, setMapMode] = usePageState('explorer:mapMode', 'opportunity')
+  const [shortlist, setShortlist] = usePageState('explorer:shortlist', null)
   const effectiveShortlist = shortlist ?? (localityId ? [localityId] : [])
 
   const category = categories.find((item) => item.id === categoryId)
@@ -92,7 +92,7 @@ export function MarketExplorer() {
         { signal },
       ),
     [categoryId, radius],
-    { enabled: dataReady },
+    { enabled: dataReady, cacheKey: 'market-explorer' },
   )
 
   const rows = useMemo(

@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react'
+import { useMemo } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
@@ -11,6 +11,7 @@ import {
   X,
 } from 'lucide-react'
 import { useMarket } from '../context/MarketContext'
+import { usePageState } from '../hooks/useApiResource'
 import { cn } from '../lib/utils'
 
 // Exactly 56 Hyderabad Localities
@@ -280,6 +281,19 @@ const FAQS = [
 - **Customer Profile**: Established multi-generational families with high brand loyalty and low demographic turnover.
 - **Growth Opportunity**: Modernizing legacy spaces, premium bakery brands, and organized diagnostic clinics.`,
   },
+  {
+    id: 'data-sources-and-limitations',
+    category: 'Data & Limitations',
+    locality: 'All Localities',
+    relatedLocalities: [],
+    question: 'What data sources does MarketMinds use, and what are the important limitations?',
+    answer: `MarketMinds combines verified public datasets rather than inventing estimates. Keep these practical boundaries in mind when evaluating a location:
+
+- **OpenStreetMap Business Places**: Mapped businesses come from OpenStreetMap (Hyderabad extract) and are community-maintained rather than an official business register. A low count may reflect unmapped businesses rather than zero competition.
+- **Area Boundaries & Radius Overlap**: Locality centres and circular search radii are approximate; nearby areas overlap, so counts should not be summed across localities into unique city totals.
+- **Opportunity & Risk Scores**: Scores are relative model comparisons built from mapped supply, access, and historical context — not guaranteed market forecasts or sales predictions.
+- **GHMC & Education Data**: GHMC figures represent circle-level trade licence applications from 2022–2023 (not current locality openings), and UDISE+ 2024–25 schools are mapped at ward level alongside TSRTC bus stops and Hyderabad Metro stations.`,
+  },
 ]
 
 // Curated quick filter localities
@@ -331,10 +345,11 @@ export function MarketFAQs() {
   const navigate = useNavigate()
   const { setLocalityId } = useMarket()
 
-  const [searchQuery, setSearchQuery] = useState('')
-  const [selectedLocality, setSelectedLocality] = useState('All Localities')
-  const [openFaqIds, setOpenFaqIds] = useState(
-    new Set(['moti-nagar-vs-srinagar-colony', 'ameerpet-high-density']),
+  const [searchQuery, setSearchQuery] = usePageState('faqs:search', '')
+  const [selectedLocality, setSelectedLocality] = usePageState('faqs:locality', 'All Localities')
+  const [openFaqIds, setOpenFaqIds] = usePageState(
+    'faqs:openIds',
+    () => new Set(['moti-nagar-vs-srinagar-colony', 'ameerpet-high-density']),
   )
 
   const toggleFaq = (id) => {

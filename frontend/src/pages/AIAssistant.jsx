@@ -19,7 +19,7 @@ import { PanelHeader } from '../components/ui/PanelHeader'
 import { Meter } from '../components/ui/Meter'
 import { ErrorBlock, InlineError, LoadingBlock, SourceNote } from '../components/domain/DataState'
 import { useMarket } from '../context/MarketContext'
-import { useApiResource } from '../hooks/useApiResource'
+import { useApiResource, usePageState } from '../hooks/useApiResource'
 import { marketApi } from '../lib/api'
 import { cn, formatNumber, humanizeMarketText } from '../lib/utils'
 
@@ -89,7 +89,7 @@ function AssistantWorkspace() {
   } = useMarket()
 
   const [input, setInput] = useState('')
-  const [messages, setMessages] = useState([])
+  const [messages, setMessages] = usePageState('assistant:messages', [])
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState(null)
   const [copyStatus, setCopyStatus] = useState('')
@@ -136,7 +136,7 @@ function AssistantWorkspace() {
       return { snapshot, competitors, risk, allLocalities, trends }
     },
     [isBusinessMode, business?.osm_id, localityId, categoryId, radius],
-    { enabled: dataReady },
+    { enabled: dataReady, cacheKey: 'assistant:context' },
   )
 
   const context = contextResult.data

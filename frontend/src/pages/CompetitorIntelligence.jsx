@@ -150,7 +150,7 @@ export function CompetitorIntelligence() {
             { signal },
           ),
     [isBusinessMode, business?.osm_id, localityId, categoryId, radius],
-    { enabled: dataReady },
+    { enabled: dataReady, cacheKey: 'competitors:list' },
   )
 
   const snapshotResult = useApiResource(
@@ -165,14 +165,14 @@ export function CompetitorIntelligence() {
             { signal },
           ),
     [isBusinessMode, business?.osm_id, localityId, categoryId, radius],
-    { enabled: dataReady },
+    { enabled: dataReady, cacheKey: 'competitors:snapshot' },
   )
 
   const pressureResult = useApiResource(
     ({ signal }) =>
       marketApi.getAllLocalityAnalysis({ category: categoryId, radius_m: radius }, { signal }),
     [categoryId, radius],
-    { enabled: dataReady },
+    { enabled: dataReady, cacheKey: 'competitors:pressure' },
   )
 
   const data = competitorResult.data

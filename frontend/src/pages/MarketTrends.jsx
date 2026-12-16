@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useMemo } from 'react'
 import { useNavigate } from 'react-router-dom'
 import {
   Activity,
@@ -40,7 +40,7 @@ import { ChartTooltip } from '../components/charts/ChartTooltip'
 import { EmptyBlock, ErrorBlock, LoadingBlock, SourceNote } from '../components/domain/DataState'
 import { TrendsSkeleton } from '../components/ui/Skeleton'
 import { useMarket } from '../context/MarketContext'
-import { useApiResource } from '../hooks/useApiResource'
+import { useApiResource, usePageState } from '../hooks/useApiResource'
 import { marketApi } from '../lib/api'
 import { cn, formatNumber } from '../lib/utils'
 
@@ -59,7 +59,7 @@ function signedPct(value) {
 export function MarketTrends() {
   const navigate = useNavigate()
   const { category, categoryId, dataReady, metaLoading, metaError, reloadMeta } = useMarket()
-  const [circleNo, setCircleNo] = useState(null)
+  const [circleNo, setCircleNo] = usePageState('trends:circleNo', null)
   const result = useApiResource(
     ({ signal }) =>
       marketApi.getTrends(
@@ -67,7 +67,7 @@ export function MarketTrends() {
         { signal },
       ),
     [categoryId, circleNo],
-    { enabled: dataReady },
+    { enabled: dataReady, cacheKey: 'market-trends' },
   )
 
   const data = result.data
