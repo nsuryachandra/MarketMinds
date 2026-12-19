@@ -196,8 +196,8 @@ export function FinancialFeasibility() {
       <PageHeader
         eyebrow="Scenario workspace"
         title="Financial feasibility"
-        description="Build the economics from your own assumptions. The calculator starts blank and never infers rent, sales, or demand from market averages."
-        location={`${locality?.name ?? 'Hyderabad'} context · user-supplied numbers`}
+        description="Calculate break-even revenue, profit margin, and payback from your own cost and revenue inputs. Market averages are never prefilled."
+        location={`${locality?.name ?? 'Hyderabad'} context · user-supplied inputs`}
         actions={
           <>
             <button
@@ -225,7 +225,7 @@ export function FinancialFeasibility() {
           <PanelHeader
             eyebrow="01 · Inputs"
             title="Your cost assumptions"
-            description="Every amount is user-supplied. No market value is prefilled."
+            description="Enter your expected setup, operating costs, and revenue."
             icon={Calculator}
           />
 

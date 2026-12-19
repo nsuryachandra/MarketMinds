@@ -9,43 +9,43 @@ MarketMinds is an evidence-first market intelligence and commercial risk evaluat
 ## 1. Key Features
 
 - **Natural-Language Market Search**: Deterministic search parsing for natural-language queries (e.g. *"Bakery in Ameerpet"*, *"Pharmacy in Kukatpally"*), exact business name matching, and alias normalization.
-- **Nine Connected Decision Views**:
-  1. **Landing**: Overview of Hyderabad retail footprint, public dataset provenance, and data boundary disclosures.
-  2. **Dashboard**: High-level supply metrics, category distribution charts, and direct navigation actions.
-  3. **Market Explorer**: Interactive catchment mapping (500m, 1000m, 2000m), competition scores, transit access scores, and locality similarity clusters.
-  4. **Competitor Intelligence**: Distance-sorted competitor POIs using vectorized NumPy Haversine computing.
-  5. **Market Trends**: Historical GHMC trade licence filing activity, Google Trends relative search interest, and supervised regression model evaluations.
-  6. **Risk Analysis**: Category-weighted directional risk index, cost structure sensitivity, and break-even vulnerability analysis.
-  7. **Location Comparison**: Multi-locality side-by-side benchmarking across infrastructure access, retail density, and similarity clusters.
-  8. **Financial Feasibility**: Interactive financial simulator supporting both Revenue-driven and Customer-driven cash flow projections.
-  9. **MarketMinds Assistant**: Context-grounded conversational agent powered by NVIDIA NIM API with deterministic offline fallback.
+- **Ten Connected Application Views**:
+  1. **Landing**: Overview of Hyderabad retail coverage, dataset provenance, and data limitations.
+  2. **Overview (`/dashboard`)**: Market summary metrics, category distribution, top localities, and directional business risk score.
+  3. **Market Explorer (`/market-explorer`)**: Interactive locality map (500 m, 1,000 m, 2,000 m radii), competition and accessibility scores, locality rankings, and similarity profiles.
+  4. **Competitor Intelligence (`/competitor-intelligence`)**: Distance-sorted nearby competitor table using vectorized NumPy Haversine calculation, category mix (HHI), and CSV export.
+  5. **Market Trends (`/market-trends`)**: Historical GHMC trade licence application aggregates, Google Trends relative search interest, and chronological holdout regression evaluations.
+  6. **Risk Analysis (`/risk-analysis`)**: Category-weighted directional business risk estimate, optional cost sensitivity inputs, and recommended next steps.
+  7. **Location Comparison (`/location-comparison`)**: Side-by-side comparison of 2–4 localities across supply, competition, accessibility, and profile charts.
+  8. **Financial Feasibility (`/financial-feasibility`)**: Revenue-based or customer-based 12-month cash flow simulator across Conservative (-15%), Base, and Optimistic (+15%) revenue scenarios.
+  9. **Market Assistant (`/market-assistant`)**: Context-grounded conversational assistant powered by NVIDIA NIM API (`qwen/qwen4-35b-a3b`, online-only; no offline deterministic fallback).
+  10. **Market FAQs (`/faqs`)**: Searchable FAQ reference covering supported localities, scoring boundaries, financials, and data limitations.
 - **Genuine Foundation of Data Science Pipeline**:
   - **Exploratory Data Analysis (EDA)** across all 12 SQLite tables.
   - **Vectorized Spatial Computing** in NumPy.
   - **Diagnostic Correlation Analysis** ($\rho, r, p$-values) in SciPy.
-  - **Chronological Time-Series Holdout Regression** (OLS, Ridge, Lasso vs Persistence Baseline) in Scikit-Learn.
-  - **K-Means Clustering** with silhouette optimization and singleton cluster rejection.
-  - **Ward Hierarchical Clustering** linkage validation.
-  - **Principal Component Analysis (PCA)** 2D projection explaining up to 64.16% of variance.
-  - **Decision Tree Classification** on real POI name status with class imbalance analysis.
+  - **Chronological Time-Series Holdout Regression** (OLS, Ridge, Lasso vs Persistence Baseline) in Scikit-Learn on Google Trends (predicting relative search interest, not revenue) and GHMC applications (where candidate models fail to beat persistence).
+  - **K-Means Clustering** (`k=2`, Silhouette `0.237` at 2 km) with singleton cluster rejection and **Ward Hierarchical Clustering** agreement (`ARI = 0.591` at 2 km). Clustering groups localities with similar market profiles and does not directly compute opportunity or risk scores.
+  - **Principal Component Analysis (PCA)** 2D projection of 8 locality features explaining `57.84%` of variance at 2,000 m (`50.98%` at 1,000 m). PCA does not compute opportunity or risk scores.
+  - **Decision Tree Classification** on real OpenStreetMap POI `name_status` (`88.63%` test accuracy vs `87.15%` majority baseline; `27.34%` unnamed-record minority recall) with explicit class-imbalance analysis.
 
 ---
 
 ## 2. Technology Stack
 
 - **Frontend**:
-  - React 18 / Vite 8 / Tailwind CSS
+  - React 19 / Vite 8 / Tailwind CSS
   - Recharts for data visualization
   - Lucide React for UI iconography
-  - Framer Motion for smooth transitions
+  - Framer Motion for UI transitions
 - **Backend**:
-  - Python 3.14 / FastAPI / Uvicorn
-  - SQLite 3 (`backend/marketminds.db`)
+  - Python 3.11+ / FastAPI / Uvicorn (20 `/api/v1` endpoints across 15 Python files)
+  - SQLite 3 (`backend/marketminds.db`, 12 tables)
   - Pandas & NumPy (data transformation and vectorization)
   - SciPy (statistical hypothesis testing and hierarchical clustering)
   - Scikit-Learn (regression, clustering, PCA, decision trees)
 - **AI Integration**:
-  - NVIDIA NIM API (`minimaxai/minimax-m3.1-flash`) with deterministic rule-based fallback
+  - NVIDIA NIM API (`qwen/qwen4-35b-a3b`, online-only; requires valid `NVIDIA_API_KEY`; no offline deterministic chat fallback exists)
 
 ---
 
@@ -54,14 +54,14 @@ MarketMinds is an evidence-first market intelligence and commercial risk evaluat
 ```
 MarketMinds/
 │
-├── frontend/                     # React 18 / Vite application
+├── frontend/                     # React 19 / Vite application
 │   ├── public/                   # Static assets and favicons
 │   ├── src/                      # Source components, pages, context, and lib
 │   │   ├── components/           # UI cards, charts, layout, search console
 │   │   ├── context/              # MarketContext shared state provider
 │   │   ├── hooks/                # useApiResource custom hook
 │   │   ├── lib/                  # api.js client, formatting utilities
-│   │   ├── pages/                # All 9 application view pages
+│   │   ├── pages/                # All 10 application view pages
 │   │   ├── App.jsx               # React Router configuration
 │   │   └── main.jsx              # Entry point
 │   ├── index.html                # HTML template
@@ -86,10 +86,10 @@ MarketMinds/
 │   ├── assistant.py              # NVIDIA NIM conversational assistant integration
 │   ├── database.py               # SQLite connection management and table schema
 │   ├── main.py                   # FastAPI route dispatching and dependency injection
-│   ├── marketminds.db            # Persistent SQLite database (10,193 businesses, 16 localities)
+│   ├── marketminds.db            # Active SQLite database (10,193 businesses, 5,409 mapped, 54 localities, 155 wards)
 │   ├── requirements.txt          # Python dependencies (FastAPI, Scikit-learn, SciPy, Pandas)
-│   ├── test_fds_backend.py       # Automated backend test suite (7/7 suites passed)
-│   └── test_browser_all_pages.py # Automated Selenium headless verification script
+│   ├── test_fds_backend.py       # Automated backend test suite (7 suites)
+│   └── test_browser_all_pages.py # Automated Selenium verification script
 │
 ├── datasets/                     # Real Hyderabad datasets
 │   ├── raw/                      # Original OpenStreetMap, GHMC, UDISE, TSRTC, Metro files
@@ -181,7 +181,7 @@ MarketMinds includes comprehensive automated test suites verifying database inte
 # 1. Run Backend & FDS Algorithms Test Suite:
 python backend/test_fds_backend.py
 
-# 2. Run Headless Browser Responsive Audit across all 9 pages and 6 viewports:
+# 2. Run Headless Browser Audit across application pages:
 python backend/test_browser_all_pages.py
 
 # 3. Verify Frontend Code Style and Production Build:
@@ -194,20 +194,20 @@ npm run build
 
 ## 6. Public Datasets & Data Boundaries
 
-MarketMinds operates exclusively on real, publicly available datasets:
-- **OpenStreetMap (OSM)**: 10,193 commercial points of interest across Hyderabad.
-- **GHMC Trade Licences**: 720 circle-level monthly trade licence filings (2022–2023).
-- **GHMC Activity Time Series**: 52 monthly citywide trade licence approval records.
-- **TSRTC Bus Stops**: 5,028 mapped public bus stops in Hyderabad.
-- **Hyderabad Metro GTFS**: 57 rapid transit stations.
-- **UDISE+ 2024–2025**: 3,181 educational institutions aggregated to ward level.
-- **Google Trends**: 1,310 weekly search-interest observations across 5 commercial categories.
+MarketMinds integrates **10 external datasets** (plus 1 internal `locality_reference_points` table of **54 Hyderabad localities**, forming **11 source metadata records** across **5 public source families**) inside **12 SQLite tables**:
+- **OpenStreetMap (OSM)**: 10,193 valid points of interest across Hyderabad (`5,409` mapped to 13 business categories).
+- **GHMC Wards & Trade Licences**: 155 administrative wards, 720 circle-level monthly trade licence records (2022–2023), and 52 monthly citywide approval records (`237,279` underlying records).
+- **Hyderabad Transit (TSRTC & HMRL GTFS)**: 5,028 mapped bus stops and 57 rapid-transit parent stations.
+- **UDISE+ 2024–2025**: 3,181 school profile records aggregated at ward level.
+- **Google Trends**: 1,310 weekly search-interest observations across 5 supported categories (`restaurants`, `grocery`, `fashion`, `pharmacy`, `fitness`).
+- **Census 2011 (Archived Context)**: 108 historical ward rows stored for administrative reference; not joined into locality population metrics because ward numbering changed.
 
 ### Scientific Honesty Disclosures
-1. **OpenStreetMap Incompleteness**: Mapped POIs represent community mapping contributions; low counts do not guarantee low commercial activity.
+1. **OpenStreetMap Incompleteness**: Mapped POIs represent community contributions; low counts do not guarantee low commercial activity.
 2. **Circular Catchment Overlap**: Locality catchments overlap; counts cannot be summed to unique municipal totals.
-3. **No Ground-Truth Commercial Failure Records**: OpenStreetMap tracks active POIs, not closures or bankruptcies. Predicting business failure is documented as structurally unsupported to prevent data fabrication.
-4. **Administrative Non-Stationarity**: GHMC municipal licence applications represent administrative volume, not consumer footfall or revenue. Linear models fail to outperform naive persistence ($R^2 < 0$), which is reported transparently as `baseline_not_beaten`.
+3. **Weighted Scoring vs. Machine Learning**: Opportunity and risk indices use deterministic weighted formulas; risk scores indicate directional pressure and are NOT probabilities of business failure. Prescriptive advice is rule-based, and financial estimates reflect user-entered assumptions only.
+4. **No Ground-Truth Commercial Failure Records**: OpenStreetMap tracks active POIs, not closures or bankruptcies. Predicting business failure is unsupported.
+5. **Administrative & Search Signals**: GHMC licence applications represent administrative volume rather than confirmed openings (`baseline_not_beaten` in regression, $R^2 < 0$), and Google Trends measures relative search interest (0–100) rather than customer demand.
 
 ---
 

@@ -36,7 +36,7 @@ import { CompetitorSkeleton } from '../components/ui/Skeleton'
 import { useMarket } from '../context/MarketContext'
 import { useApiResource } from '../hooks/useApiResource'
 import { marketApi } from '../lib/api'
-import { cn, formatNumber } from '../lib/utils'
+import { cn, formatNumber, humanizeMarketText } from '../lib/utils'
 
 function hhiLabel(value) {
   if (value === null || value === undefined) return { label: 'Unavailable', tone: 'neutral', color: '#667085' }
@@ -375,17 +375,17 @@ export function CompetitorIntelligence() {
           value={density !== null ? `${density}/km²` : '—'}
           icon={MapPin}
           tone="gold"
-          footnote={`Circular area ${formatNumber(catchment?.area_km2 ?? 0)} km²`}
+          footnote={`Search area ${formatNumber(catchment?.area_km2 ?? 0)} km²`}
         />
         <MetricCard
           label="Category share"
           value={categoryShare !== undefined ? `${categoryShare}%` : '—'}
           icon={Store}
           tone="brand"
-          footnote="Selected category among all mapped places in catchment"
+          footnote="Selected category share in search area"
         />
         <MetricCard
-          label="Competition index"
+          label="Competition score"
           value={snapshot?.scores?.competition_index ?? '—'}
           icon={ShieldAlert}
           tone="sea"
@@ -397,8 +397,8 @@ export function CompetitorIntelligence() {
         <GlassPanel className="p-5">
           <PanelHeader
             eyebrow="Distribution"
-            title="Catchment category mix"
-            description={`All mapped business categories inside the ${radius / 1000} km catchment, ranked by count.`}
+            title="Business category distribution"
+            description={`All mapped business categories within ${radius / 1000} km, ranked by count.`}
             icon={Store}
             action={
               <span className="chip">
@@ -454,16 +454,19 @@ export function CompetitorIntelligence() {
             <p className="text-[10px] font-medium text-ink-mute">
               <span className="font-bold text-ink">{category.name}</span> accounts for{' '}
               <span className="font-bold text-ink">{categoryShare ?? '—'}%</span> of{' '}
-              {formatNumber(snapshot?.all_mapped_poi_count_in_catchment ?? 0)} mapped places in this catchment.
+              {formatNumber(snapshot?.all_mapped_poi_count_in_catchment ?? 0)} mapped places in this area.
             </p>
             <SourceNote>Counts overlap across localities and are not additive.</SourceNote>
           </div>
         </GlassPanel>
 
-        <GlassPanel className="flex flex-col p-5">
+        <GlassPanel
+          className="flex flex-col p-5"
+          title="Market concentration (HHI, 0–10,000 scale): higher values mean fewer business categories make up most mapped outlets."
+        >
           <PanelHeader
             eyebrow="Concentration"
-            title="Category-mix concentration"
+            title="Market concentration"
             description="Concentration across mapped business categories, not revenue or market share."
             icon={Info}
           />
@@ -500,12 +503,12 @@ export function CompetitorIntelligence() {
         </GlassPanel>
       </div>
 
-      <div className="grid gap-4 xl:grid-cols-[0.9fr_1.5fr]">
+      <div className="grid gap-4 xl:grid-cols-[0.9fr_1.5fr] items-start">
         <GlassPanel className="min-w-0 p-5">
           <PanelHeader
-            eyebrow="Intensity"
-            title="Locality pressure"
-            description="Competition index for the same category and radius."
+            eyebrow="Local comparison"
+            title="Competition by locality"
+            description="Competition score for the same category and radius."
             icon={ShieldAlert}
           />
           <div className="mt-3.5 grid grid-cols-2 gap-2">
@@ -551,7 +554,7 @@ export function CompetitorIntelligence() {
             })}
           </div>
           {!pressureRows.length && (
-            <EmptyBlock className="mt-3" title="No locality pressure data" description="Try another category." />
+            <EmptyBlock className="mt-3" title="No competition data" description="Try another category." />
           )}
           <div className="mt-3 flex items-center gap-2 rounded-xl border border-line/60 bg-white/40 p-2.5">
             <Info className="h-3.5 w-3.5 shrink-0 text-brand-600" />
@@ -598,44 +601,44 @@ export function CompetitorIntelligence() {
           <div className="mt-2.5 flex items-start gap-2 rounded-lg border border-gold-100 bg-gold-50/60 px-2.5 py-2">
             <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-gold-700" />
             <p className="text-[9px] leading-relaxed text-gold-700">
-              {formatNumber(data?.unnamed_competitor_count ?? 0)} unnamed mapped outlets
+              {formatNumber(data?.unnamed_competitor_count ?? 0)} unnamed businesses
               {data?.unnamed_competitor_share_pct !== null && data?.unnamed_competitor_share_pct !== undefined
                 ? ` (${data.unnamed_competitor_share_pct}% of rows)`
                 : ''}
-              . Missing names are shown explicitly; no ratings or sales are inferred.
+              . Missing names are marked clearly; no ratings, reviews, or sales are assumed.
             </p>
           </div>
 
-          <div className="mt-2.5 min-w-0 flex-1 overflow-auto scroll-slim">
-            <table className="w-full min-w-[620px] border-collapse text-left">
+          <div className="mt-2.5 max-h-[430px] min-w-0 flex-1 overflow-auto scroll-slim">
+            <table className="w-full min-w-[600px] border-collapse text-left">
               <thead className="sticky top-0 z-10 bg-[#F8FAFC]">
                 <tr className="border-b border-line">
-                  <th className="pb-2 pl-1.5 pr-2 text-[8.5px] font-bold uppercase tracking-[0.1em] text-ink-faint">
+                  <th className="py-2 pl-2 pr-2 text-[9px] font-bold uppercase tracking-[0.08em] text-ink-faint">
                     <button
                       type="button"
                       onClick={() => setSort('name')}
                       className="flex items-center gap-1 hover:text-ink"
                     >
-                      Mapped outlet {sortIcon('name')}
+                      Business {sortIcon('name')}
                     </button>
                   </th>
-                  <th className="px-2 pb-2 text-[8.5px] font-bold uppercase tracking-[0.1em] text-ink-faint">
+                  <th className="px-2 py-2 text-[9px] font-bold uppercase tracking-[0.08em] text-ink-faint">
                     Type
                   </th>
-                  <th className="px-2 pb-2">
+                  <th className="px-2 py-2">
                     <button
                       type="button"
                       onClick={() => setSort('distance')}
-                      className="flex items-center gap-1 text-[8.5px] font-bold uppercase tracking-[0.1em] text-ink-faint hover:text-ink"
+                      className="flex items-center gap-1 text-[9px] font-bold uppercase tracking-[0.08em] text-ink-faint hover:text-ink"
                     >
                       Distance {sortIcon('distance')}
                     </button>
                   </th>
-                  <th className="px-2 pb-2 text-[8.5px] font-bold uppercase tracking-[0.1em] text-ink-faint">
+                  <th className="px-2 py-2 text-[9px] font-bold uppercase tracking-[0.08em] text-ink-faint">
                     Ward / scope
                   </th>
-                  <th className="px-2 pb-2 text-right text-[8.5px] font-bold uppercase tracking-[0.1em] text-ink-faint">
-                    Name data
+                  <th className="px-2 py-2 text-right text-[9px] font-bold uppercase tracking-[0.08em] text-ink-faint">
+                    Record
                   </th>
                 </tr>
               </thead>
@@ -645,26 +648,28 @@ export function CompetitorIntelligence() {
                     key={record.osm_id}
                     className="border-b border-line/50 transition-colors last:border-0 hover:bg-white/55"
                   >
-                    <td className="max-w-[230px] py-2.5 pl-1.5 pr-2">
+                    <td className="max-w-[230px] py-2 pl-2 pr-2">
                       <p className={cn('truncate text-[11px] font-bold', record.name_status === 'named' ? 'text-ink' : 'text-ink-mute italic')}>
-                        {record.display_name || record.name || 'Unnamed mapped outlet'}
+                        {record.display_name || record.name || 'Unnamed business'}
                       </p>
-                      <p className="truncate text-[9px] font-medium text-ink-faint">
-                        {record.name_status === 'named' ? 'Community-mapped record' : 'Name missing in source'}
-                      </p>
+                      {record.name_status !== 'named' && (
+                        <p className="truncate text-[9px] font-medium text-ink-faint">
+                          Name missing in source
+                        </p>
+                      )}
                     </td>
-                    <td className="px-2 py-2.5">
+                    <td className="px-2 py-2">
                       <span className="text-[10px] font-semibold text-ink-soft">
-                        {record.subtype || record.osm_value || 'Mapped outlet'}
+                        {record.subtype || record.osm_value || 'Mapped business'}
                       </span>
                     </td>
-                    <td className="tabular px-2 py-2.5 text-[10.5px] font-semibold text-ink-soft">
+                    <td className="tabular px-2 py-2 text-[10.5px] font-semibold text-ink-soft">
                       {distanceText(record.distance_m)}
                     </td>
-                    <td className="px-2 py-2.5 text-[10px] font-medium text-ink-mute">
+                    <td className="px-2 py-2 text-[10px] font-medium text-ink-mute">
                       {record.ward_id ?? 'Not assigned'} · {record.inside_ghmc ? 'GHMC' : 'Outside GHMC'}
                     </td>
-                    <td className="px-2 py-2.5 text-right">
+                    <td className="px-2 py-2 text-right">
                       <Badge tone={record.name_status === 'named' ? 'jade' : 'neutral'} className="text-[8.5px]">
                         {record.name_status === 'named' ? 'Named' : 'Unnamed'}
                       </Badge>
@@ -676,11 +681,11 @@ export function CompetitorIntelligence() {
             {!filteredRecords.length && (
               <EmptyBlock
                 className="m-3"
-                title={records.length ? 'No rows match this filter' : 'No mapped competitors in this catchment'}
+                title={records.length ? 'No rows match this filter' : 'No mapped competitors in this area'}
                 description={
                   records.length
                     ? 'Clear the filter or choose a different category.'
-                    : 'Try a larger radius or another locality. Absence of mapped outlets is not proof of low competition.'
+                    : 'Try a larger radius or another locality. Fewer mapped businesses are not proof of low competition.'
                 }
               />
             )}
@@ -689,7 +694,7 @@ export function CompetitorIntelligence() {
           <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-line/60 pt-2.5">
             <p className="text-[9px] font-medium text-ink-faint">
               Straight-line distances from{' '}
-              {data?.analysis_center?.label ?? 'the analysis centre'} · up to {data?.limit ?? 100} closest mapped outlets
+              {data?.analysis_center?.label ?? 'the selected centre'} · up to {data?.limit ?? 100} closest records
             </p>
             <button
               type="button"
@@ -704,7 +709,7 @@ export function CompetitorIntelligence() {
 
       <div className="grid gap-2 px-1 md:grid-cols-3">
         {(data?.data_notes ?? []).slice(0, 3).map((note) => (
-          <SourceNote key={note}>{note}</SourceNote>
+          <SourceNote key={note}>{humanizeMarketText(note)}</SourceNote>
         ))}
       </div>
 

@@ -71,7 +71,11 @@ function factorTone(points) {
 }
 
 function displayFactorLabel(label) {
-  if (label === 'User-supplied operating cost pressure') return 'Operating cost pressure'
+  if (label === 'User-supplied operating cost pressure') return 'Operating costs'
+  if (label === 'Mapped competitive supply') return 'Local competition'
+  if (label === 'GHMC circle activity') return 'GHMC licence activity'
+  if (label === 'Accessibility context') return 'Transit accessibility'
+  if (label === 'Mapped data completeness') return 'Data completeness'
   return label
 }
 
@@ -302,7 +306,7 @@ export function RiskAnalysis() {
               </div>
             </div>
             <p className="mt-2 text-[8.5px] leading-relaxed text-ink-faint">
-              Change the category, locality, or radius from the workspace header.
+              Update business, area, or radius from the header bar.
             </p>
           </div>
 
@@ -329,7 +333,7 @@ export function RiskAnalysis() {
               label="Expected monthly revenue"
               value={form.expectedMonthlyRevenue}
               onChange={(value) => setForm((current) => ({ ...current, expectedMonthlyRevenue: value }))}
-              hint="Required to apply user-supplied operating cost pressure. Must be greater than zero."
+              hint="Required to apply operating cost ratio. Must be greater than zero."
               required
             />
           </div>
@@ -349,8 +353,7 @@ export function RiskAnalysis() {
             <div className="flex items-start gap-2 rounded-xl border border-line/60 bg-white/40 p-2.5">
               <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand-600" />
               <p className="text-[9px] leading-relaxed text-ink-mute">
-                The financial factor is applied only when expected revenue is supplied. The risk score is a
-                directional estimate, not a prediction of failure or profit.
+                The operating cost factor is included only when expected revenue is entered. Estimated risk is not a probability of business failure.
               </p>
             </div>
           </div>
@@ -375,7 +378,6 @@ export function RiskAnalysis() {
                 icon={Gauge}
               />
               <div className="flex items-center gap-2">
-                <Badge tone="gold">Directional estimate</Badge>
                 <span
                   className="inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[10px] font-bold"
                   style={{
@@ -385,7 +387,7 @@ export function RiskAnalysis() {
                   }}
                 >
                   <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: riskAccent }} />
-                  {bandLabels[riskBand] ?? riskBand}
+                  {bandLabels[riskBand] ?? riskBand} risk
                 </span>
               </div>
             </div>
@@ -396,68 +398,49 @@ export function RiskAnalysis() {
               <EmptyBlock
                 className="m-5"
                 title="Insufficient data for a risk score"
-                description={risk?.message || 'Mapped catchment or category coverage is too low for a reliable estimate.'}
+                description={risk?.message || 'Mapped business or category coverage is too low for a reliable estimate.'}
               />
             ) : (
               <>
-                <div className="grid items-center gap-4 px-5 py-4 md:grid-cols-[250px_1fr]">
+                <div className="grid items-center gap-5 px-5 py-4 md:grid-cols-[240px_1fr]">
                   <RiskGauge
                     result={{ score: riskScore, band: bandLabels[riskBand] ?? riskBand }}
-                    size={244}
-                    subtitle="Directional estimate · not a guarantee"
+                    size={236}
+                    subtitle="Not a probability of failure"
                     className="mx-auto"
                   />
-                  <div className="min-w-0">
-                    <p className="text-[9px] font-bold uppercase tracking-[0.13em] text-ink-faint">
-                      Estimated classification
-                    </p>
-                    <h2
-                      className="mt-1 font-display text-[23px] font-extrabold leading-tight tracking-[-0.03em]"
-                      style={{ color: riskAccent }}
-                    >
-                      {bandLabels[riskBand] ?? riskBand} pressure profile
-                    </h2>
-                    <p className="mt-1.5 max-w-lg text-[11.5px] leading-relaxed text-ink-mute">
-                      {risk?.message}
-                    </p>
-
-                    <div className="mt-3 grid grid-cols-2 gap-2">
-                      {factors.slice(0, 4).map((factor) => (
-                        <div key={factor.key} className="rounded-xl border border-line/60 bg-white/45 p-2.5">
-                          <p className="truncate text-[8.5px] font-bold uppercase tracking-[0.08em] text-ink-faint">
-                            {displayFactorLabel(factor.label)}
-                          </p>
-                          <p className="tabular mt-1 text-[17px] font-extrabold leading-none text-ink">
-                            {factor.risk_points ?? '—'}
-                            <span className="ml-0.5 text-[9px] font-semibold text-ink-faint">/100</span>
-                          </p>
-                          <Meter
-                            value={factor.risk_points ?? 0}
-                            tone={factorTone(factor.risk_points)}
-                            height="xs"
-                            className="mt-1.5"
-                          />
-                          <p className="mt-1 truncate text-[8.5px] font-medium text-ink-faint">
-                            {factor.applied_weight !== null
-                              ? `${Math.round(factor.applied_weight * 100)}% applied weight`
-                              : 'Not applied'}
-                          </p>
-                        </div>
-                      ))}
+                  <div className="min-w-0 space-y-3">
+                    <div>
+                      <p className="text-[9px] font-bold uppercase tracking-[0.13em] text-ink-faint">
+                        Estimated classification
+                      </p>
+                      <h2
+                        className="mt-1 font-display text-[23px] font-extrabold leading-tight tracking-[-0.03em]"
+                        style={{ color: riskAccent }}
+                      >
+                        {bandLabels[riskBand] ?? riskBand} business risk
+                      </h2>
+                      <p className="mt-1.5 max-w-lg text-[11.5px] leading-relaxed text-ink-mute">
+                        {risk?.message}
+                      </p>
                     </div>
 
                     {primaryFactor && (
-                      <div className="mt-2.5 flex items-center gap-2 rounded-xl border border-line/60 bg-white/45 px-2.5 py-2">
-                        <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-coral-50 text-coral-600">
-                          <ShieldAlert className="h-3 w-3" />
+                      <div className="flex items-center gap-2.5 rounded-xl border border-line/70 bg-white/55 px-3 py-2.5">
+                        <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-coral-50 text-coral-600">
+                          <ShieldAlert className="h-3.5 w-3.5" />
                         </div>
-                        <p className="text-[9.5px] font-medium text-ink-mute">
-                          Largest applied contribution ·{' '}
+                        <p className="text-[10.5px] font-medium text-ink-mute">
+                          Largest risk driver:{' '}
                           <span className="font-bold text-ink">{displayFactorLabel(primaryFactor.label)}</span>{' '}
-                          <span className="text-ink-faint">({primaryFactor.risk_points}/100 signal)</span>
+                          <span className="text-ink-faint">({primaryFactor.risk_points}/100)</span>
                         </p>
                       </div>
                     )}
+
+                    <p className="text-[10px] leading-relaxed text-ink-faint">
+                      Reflects relative market and user-supplied cost signals. This risk score is not a probability of business failure.
+                    </p>
                   </div>
                 </div>
 
@@ -468,32 +451,32 @@ export function RiskAnalysis() {
                       {formatNumber(risk?.inputs_used?.mapped_poi_count ?? snapshot?.mapped_poi_count ?? 0)}
                     </p>
                     <p className="text-[8.5px] font-medium text-ink-faint">
-                      {isBusinessMode ? 'excluding selected business' : 'within catchment'}
+                      {isBusinessMode ? 'excluding selected business' : 'in selected area'}
                     </p>
                   </div>
                   <div className="bg-white/60 px-4 py-3">
-                    <p className="label">Competition signal</p>
+                    <p className="label">Competition score</p>
                     <p className="tabular mt-1 text-[16px] font-extrabold text-ink">
                       {scores.competition_index ?? '—'}
                     </p>
-                    <p className="text-[8.5px] font-medium text-ink-faint">relative mapped competition</p>
+                    <p className="text-[8.5px] font-medium text-ink-faint">relative local competition</p>
                   </div>
                   <div className="bg-white/60 px-4 py-3">
-                    <p className="label">Circle activity</p>
+                    <p className="label">GHMC circle</p>
                     <p className="tabular mt-1 text-[16px] font-extrabold text-ink">
                       {risk?.inputs_used?.circle_name ?? 'Not assigned'}
                     </p>
-                    <p className="text-[8.5px] font-medium text-ink-faint">GHMC 2022–23 applications context</p>
+                    <p className="text-[8.5px] font-medium text-ink-faint">2022–23 licence activity</p>
                   </div>
                   <div className="bg-white/60 px-4 py-3">
-                    <p className="label">Financial factor</p>
+                    <p className="label">Operating costs</p>
                     <p className="tabular mt-1 text-[16px] font-extrabold text-ink">
                       {financialFactor?.risk_points ?? 'Not applied'}
                     </p>
                     <p className="text-[8.5px] font-medium text-ink-faint">
                       {financialFactor?.risk_points !== null && financialFactor?.risk_points !== undefined
-                        ? 'operating cost / revenue'
-                        : 'enter expected revenue to apply'}
+                        ? 'user cost-to-revenue signal'
+                        : 'enter revenue to include'}
                     </p>
                   </div>
                 </div>
@@ -630,17 +613,16 @@ export function RiskAnalysis() {
           </div>
           <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-line/60 pt-3">
             <p className="text-[10px] font-medium text-ink-mute">
-              Applied weights sum to 100% across factors with available values.
+              Applied factor weights total 100% across available signals.
             </p>
-            <span className="chip">Directional estimate</span>
           </div>
         </GlassPanel>
 
         <GlassPanel className="p-5">
           <PanelHeader
-            eyebrow="What would reduce uncertainty"
-            title="Evidence checks"
-            description="Practical checks tied to the returned factor explanations."
+            eyebrow="Practical checks"
+            title="Recommended next steps"
+            description="Verification steps before committing to a location."
             icon={Info}
           />
           <div className="mt-3.5 space-y-2">
@@ -648,25 +630,25 @@ export function RiskAnalysis() {
               {
                 icon: UsersRound,
                 title: 'Verify the competitor list',
-                body: `Review the ${formatNumber(risk?.inputs_used?.mapped_poi_count ?? snapshot?.mapped_poi_count ?? 0)} mapped outlets in the catchment. OpenStreetMap may omit unrecorded or newly opened businesses.`,
+                body: `Review the ${formatNumber(risk?.inputs_used?.mapped_poi_count ?? snapshot?.mapped_poi_count ?? 0)} mapped businesses in the selected area. OpenStreetMap may omit unrecorded or newly opened businesses.`,
               },
               {
                 icon: Database,
-                title: 'Check mapped-data completeness',
-                body: `The mapped-data completeness signal is ${scores.data_completeness ?? '—'}/100. Lower completeness increases uncertainty in the other factors.`,
+                title: 'Check data completeness',
+                body: `Data completeness in this area is ${scores.data_completeness ?? '—'}/100. Lower coverage increases uncertainty in competition and risk scores.`,
               },
               {
                 icon: Wallet,
                 title: 'Replace assumptions with quotes',
                 body:
                   financialFactor?.risk_points !== null && financialFactor?.risk_points !== undefined
-                    ? 'Your operating cost pressure is included in this estimate. Replace the scenario inputs with actual rent, staffing, and revenue quotes where possible.'
-                    : 'No expected revenue was supplied, so the financial factor was not applied. Enter your own revenue and cost assumptions to include it.',
+                    ? 'Your operating cost assumptions are included in this score. Replace estimates with real landlord, staffing, and supplier quotes.'
+                    : 'No expected revenue was supplied, so operating cost pressure is excluded. Enter expected revenue to include financial risk.',
               },
               {
                 icon: Store,
                 title: 'Run a site-level check',
-                body: 'Mapped counts and circular catchments cannot confirm visibility, footfall, access restrictions, or trading conditions at a specific unit.',
+                body: 'Mapped counts and radius buffers cannot confirm street visibility, footfall, parking, or lease terms at a specific unit.',
               },
             ].map((item, index) => (
               <div key={item.title} className="flex items-start gap-2.5 rounded-xl border border-line/60 bg-white/40 p-2.5">

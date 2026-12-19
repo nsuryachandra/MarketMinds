@@ -14,7 +14,7 @@ import { useMarket } from '../context/MarketContext'
 import { usePageState } from '../hooks/useApiResource'
 import { cn } from '../lib/utils'
 
-// Exactly 56 Hyderabad Localities
+// Exact 54 Hyderabad Localities matching the MarketMinds workspace dataset
 export const ALL_HYDERABAD_LOCALITIES = [
   'Abids',
   'Alwal',
@@ -65,234 +65,159 @@ export const ALL_HYDERABAD_LOCALITIES = [
   'Sanath Nagar',
   'Santoshnagar',
   'Secunderabad',
-  'Shamshabad',
   'Somajiguda',
   'Srinagar Colony',
   'Tarnaka',
-  'Tellapur',
   'Tolichowki',
   'Uppal',
 ]
 
-// Key Locality Profiles for Quick Insights
+// Concise verified quick-navigation context (no rent or footfall estimates)
 const LOCALITY_PROFILES = {
   'Moti Nagar': {
-    zoneType: 'High-Density Residential',
-    footfallTier: '84/100 Footfall',
-    rentBenchmark: '₹45 – ₹85 / sq.ft',
-    highlight: 'Dense middle-class residential catchment with steady neighborhood demand and low commercial vacancy.',
+    highlight: 'Compare local competitors, transit access, and opportunity score in this residential-commercial area.',
   },
   'Srinagar Colony': {
-    zoneType: 'Affluent Commercial Enclave',
-    footfallTier: '82/100 Footfall',
-    rentBenchmark: '₹90 – ₹160 / sq.ft',
-    highlight: 'High purchasing capacity near Banjara Hills, ideal for specialty cafes, boutique wellness, and organic retail.',
+    highlight: 'Review business category distribution and nearby competition around Srinagar Colony.',
   },
   Ameerpet: {
-    zoneType: 'Student & Commercial Transit Hub',
-    footfallTier: '98/100 Footfall',
-    rentBenchmark: '₹85 – ₹145 / sq.ft',
-    highlight: 'Over 120,000 daily students and dual-line metro transfer; rapid turnover for QSRs and bakeries.',
+    highlight: 'Central transit hub near Ameerpet station; inspect competitor density and category mix by radius.',
   },
   Gachibowli: {
-    zoneType: 'IT & Financial Corridor',
-    footfallTier: '89/100 Footfall',
-    rentBenchmark: '₹120 – ₹210 / sq.ft',
-    highlight: 'High white-collar disposable income driving corporate lunch demand and high-ticket weekend dining.',
+    highlight: 'Western commercial corridor; compare competition and opportunity across 0.5 km, 1 km, and 2 km radii.',
   },
   Kukatpally: {
-    zoneType: 'High-Street Retail Spine',
-    footfallTier: '94/100 Footfall',
-    rentBenchmark: '₹95 – ₹175 / sq.ft',
-    highlight: 'Massive residential hinterland (KPHB) with heavy family retail traffic for apparel and dining.',
+    highlight: 'High-density retail area; inspect mapped competitors and locality rankings side by side.',
   },
   'Banjara Hills': {
-    zoneType: 'Luxury & Lifestyle District',
-    footfallTier: '91/100 Footfall',
-    rentBenchmark: '₹150 – ₹280 / sq.ft',
-    highlight: 'Premier high-ticket shopping and dining destination with established brand prestige.',
+    highlight: 'Established central commercial corridor; compare category concentration and access scores.',
   },
   'Financial District': {
-    zoneType: 'Enterprise Campus Hub',
-    footfallTier: '86/100 Footfall',
-    rentBenchmark: '₹130 – ₹220 / sq.ft',
-    highlight: 'High-density corporate towers with rapid residential expansion in Kokapet and Tellapur.',
+    highlight: 'Western office corridor; inspect mapped supply and data completeness before deciding.',
   },
 }
 
-// Master FAQ Database - Clean and Authoritative
+// Product & Methodology FAQs — grounded strictly in verified MarketMinds behavior and data
 const FAQS = [
   {
-    id: 'moti-nagar-vs-srinagar-colony',
+    id: 'comparing-localities',
     category: 'Locality Comparison',
     locality: 'Moti Nagar',
-    relatedLocalities: ['Moti Nagar', 'Srinagar Colony', 'Erragadda', 'Sanath Nagar'],
-    question: 'How do Moti Nagar and Srinagar Colony compare for opening a retail store or boutique food outlet?',
-    answer: `While geographically close, Moti Nagar and Srinagar Colony cater to two distinct customer profiles:
+    relatedLocalities: ['Moti Nagar', 'Srinagar Colony', 'Ameerpet', 'Gachibowli'],
+    question: 'How should I compare Hyderabad localities like Moti Nagar and Srinagar Colony?',
+    answer: `Open **Location Comparison** (or shortlist 2 to 4 areas in **Market Explorer**) while keeping your business category and search radius constant.
 
-1. **Moti Nagar (Volume & Daily Essentials)**:
-   - **Demographics**: Dense middle-class families, young working couples, and established local trade communities.
-   - **Rentals**: Typically **₹45 – ₹85 / sq.ft**, enabling a rapid, low-risk break-even point.
-   - **Best Fit**: Daily neighborhood bakeries, pharmacies, fresh produce, casual family dining, and budget apparel.
-
-2. **Srinagar Colony (High AOV & Lifestyle)**:
-   - **Demographics**: High-net-worth residents, doctors, creative directors, and senior executives.
-   - **Rentals**: Typically **₹90 – ₹160 / sq.ft** with higher interior design expectations.
-   - **Best Fit**: Specialty coffee roasters, organic gourmet grocers, bespoke salons, aesthetic clinics, and pet boutiques.
-
-**Verdict**: Choose **Moti Nagar** for reliable daily volume at lower operating overhead. Choose **Srinagar Colony** if your concept depends on high Average Order Value (AOV > ₹600) and premium ambiance.`,
+- **Relative Opportunity vs. Competition**: Check whether a higher opportunity score is accompanied by heavy local competition in your chosen category.
+- **Radius Check**: Switch between **0.5 km**, **1 km**, and **2 km** in the workspace header, because nearby localities have overlapping search radii and counts should not be added together.
+- **Your Own Quotes**: Because MarketMinds does not invent local rents or customer spending, collect landlord rent quotes separately and compare them inside **Financial Feasibility**.`,
   },
   {
-    id: 'ameerpet-high-density',
-    category: 'Footfall & Transit',
-    locality: 'Ameerpet',
-    relatedLocalities: ['Ameerpet', 'SR Nagar', 'Panjagutta'],
-    question: 'Why is Ameerpet considered one of Hyderabad’s highest footfall catchments for QSRs and bakeries?',
-    answer: `Ameerpet is Telangana’s primary training and coaching epicenter, with over **120,000 daily students** enrolled across institutes.
+    id: 'understanding-competition',
+    category: 'Competition Analysis',
+    locality: 'All Localities',
+    relatedLocalities: ['All 54 Localities'],
+    question: 'How does MarketMinds measure competition and market concentration?',
+    answer: `**Competitor Intelligence** counts businesses in your selected category from OpenStreetMap within **0.5 km**, **1 km**, or **2 km** of the selected locality centre (or around a specific business you searched).
 
-- **Dual-Line Metro Interchange**: Commuters transfer between Red and Blue lines, driving over 80,000 transit passengers daily.
-- **Continuous Velocity**: High-demand windows run from 7:00 AM to 11:30 PM with zero mid-day lull.
-- **Operational Requirement**: Fast turnaround times (under 3 minutes) and affordable price points are essential to capture student volume.`,
+- **Competition Score (0–100)**: Compares how many same-category businesses are mapped in the selected radius relative to the highest-density locality at that radius.
+- **Market Concentration (HHI, 0–10,000)**: Measures whether mapped businesses across all 13 categories are spread evenly across many types (lower score) or dominated by a few categories (higher score).
+- **Important Check**: OpenStreetMap is community-maintained and incomplete, so a low mapped count can indicate missing records rather than an empty market. Always verify key streets on the ground.`,
   },
   {
-    id: 'gachibowli-hitec-ticket-sizes',
-    category: 'Commercial Demographics',
-    locality: 'Gachibowli',
-    relatedLocalities: ['Gachibowli', 'HITEC City', 'Financial District', 'Madhapur', 'Kondapur'],
-    question: 'Why do Gachibowli and HITEC City command significantly higher transaction sizes despite high commercial rents?',
-    answer: `The Western IT corridor has India's highest tech white-collar concentration:
-- **Disposable Income**: Household purchasing power is 2.8x the city median.
-- **Weekday & Weekend Split**: Weekdays generate corporate lunch and coffee traffic; weekends drive destination dining and family retail.
-- **Unit Economics**: Despite rents of ₹120–₹210/sq.ft, healthy margins are sustainable when Average Order Value (AOV) is structured above ₹450 per customer.`,
-  },
-  {
-    id: 'kukatpally-kphb-saturation',
-    category: 'Market Saturation',
+    id: 'business-density',
+    category: 'Business Density',
     locality: 'Kukatpally',
-    relatedLocalities: ['Kukatpally', 'KPHB Colony', 'Miyapur', 'Nizampet', 'Chandanagar'],
-    question: 'Is Kukatpally (KPHB Colony) saturated for retail, or is there still expansion headroom?',
-    answer: `While the main arterial road has high density in traditional fashion and jewelry, significant opportunity exists in:
-- **Under-served Segments**: Experiential family cafes, children’s activity centers, premium fitness, and specialty dessert parlors.
-- **Internal Phase Growth**: KPHB 3rd to 7th phases offer dense residential populations with easier street parking than the main highway.
-- **Regional Magnet**: Serves as the primary commercial hub for over 600,000 residents across Nizampet, Pragathi Nagar, and Bachupally.`,
-  },
-  {
-    id: 'tellapur-kokapet-emerging',
-    category: 'Emerging Localities',
-    locality: 'Tellapur',
-    relatedLocalities: ['Tellapur', 'Kokapet', 'Nallagandla', 'Financial District'],
-    question: 'What are the commercial opportunities in emerging corridors like Tellapur, Kokapet, and Nallagandla?',
-    answer: `Tellapur and Kokapet represent the fastest-growing residential handover corridors in Hyderabad:
-- **Residential Handover**: 35,000+ luxury villas and gated apartments recently delivered or completing.
-- **Commercial Supply Gap**: Daily convenience and dining infrastructure lag residential growth, with residents currently traveling 5km+ to Gachibowli.
-- **First-Mover Edge**: Lower entry rents and strong neighborhood loyalty for supermarkets, pharmacies, preschools, and casual dining.`,
-  },
-  {
-    id: 'ghmc-filing-velocity',
-    category: 'GHMC Civic Data',
-    locality: 'All Localities',
-    relatedLocalities: ['All 56 Localities'],
-    question: 'What does GHMC trade license filing velocity (+14.2% YoY) indicate, and how should I use it?',
-    answer: `**GHMC Filing Velocity** tracks the annual rate of new commercial trade licenses issued per municipal ward:
-- **Leading Indicator**: Trade license applications precede physical store openings and footfall by 3 to 6 months.
-- **Expansion Signal**: A filing velocity >10% YoY indicates growing merchant confidence and infrastructure development in that ward.
-- **Saturation Risk**: If filings in a single sub-category (e.g. coffee kiosks) spike above +35% YoY, it signals upcoming margin pressure.`,
-  },
-  {
-    id: 'ghmc-trade-license-requirements',
-    category: 'GHMC Civic Data',
-    locality: 'All Localities',
-    relatedLocalities: ['All 56 Localities'],
-    question: 'What civic permits and licenses are required to legally operate a business in Hyderabad?',
-    answer: `Statutory requirements for retail and commercial establishments in GHMC limits:
-1. **GHMC Trade License**: Applied online via citizen portal with property tax index number (PTIN), lease deed, and layout plan.
-2. **Fire Safety NOC**: Mandatory for buildings over 15 meters or high-occupancy venues.
-3. **FSSAI Food License**: Required for all food, beverage, grocery, and bakery outlets.
-4. **Shops & Establishments Registration**: Labor department compliance within 30 days of opening.
-5. **Signboard Fascia Tax**: GHMC advertisement wing permit for illuminated exterior boards.`,
-  },
-  {
-    id: 'metro-transit-footfall-impact',
-    category: 'Footfall & Transit',
-    locality: 'All Localities',
-    relatedLocalities: ['Ameerpet', 'Kukatpally', 'Dilsukhnagar', 'SR Nagar', 'Habsiguda', 'HITEC City'],
-    question: 'How much footfall uplift does proximity to a Hyderabad Metro station generate?',
-    answer: `Spatial analysis of Hyderabad retail corridors demonstrates measurable transit benefits:
-- **0–250m from Station Gate**: Generates a **28% to 44% increase in pedestrian footfall** versus spots 800m away on the same road.
-- **Evening Commute Spike**: 5:30 PM to 8:30 PM creates high impulse purchases for bakeries, convenience groceries, and pharmacies.
-- **Interchange Terminals**: Ameerpet, Parade Ground, and MGBS sustain continuous trade throughout the day.`,
-  },
-  {
-    id: 'commercial-rental-benchmarks',
-    category: 'Financial Benchmarks',
-    locality: 'All Localities',
-    relatedLocalities: ['Banjara Hills', 'Jubilee Hills', 'HITEC City', 'Madhapur', 'Ameerpet', 'Moti Nagar'],
-    question: 'What are the current commercial rental benchmarks across Hyderabad’s top retail zones?',
-    answer: `Verified commercial lease rates per square foot (carpet area):
+    relatedLocalities: ['Kukatpally', 'Ameerpet', 'Banjara Hills'],
+    question: 'How should I interpret business density and mapped outlet counts?',
+    answer: `Business density is calculated as mapped outlets divided by the circular search area in square kilometres (**0.5 km**, **1 km**, or **2 km** radius).
 
-| Commercial Zone | Typical Rent Range (₹ / sq.ft / mo) | Security Deposit |
-| :--- | :--- | :--- |
-| **Jubilee Hills / Banjara Hills** | ₹140 – ₹280 | 6 – 10 months |
-| **HITEC City / Madhapur** | ₹110 – ₹210 | 6 – 9 months |
-| **Gachibowli / Financial District** | ₹120 – ₹220 | 6 – 9 months |
-| **Kukatpally / KPHB Colony** | ₹90 – ₹170 | 4 – 6 months |
-| **Ameerpet / SR Nagar** | ₹80 – ₹140 | 4 – 6 months |
-| **Srinagar Colony / Somajiguda** | ₹85 – ₹155 | 6 months |
-| **Moti Nagar / Sanath Nagar** | ₹45 – ₹85 | 3 – 5 months |
-| **Dilsukhnagar / LB Nagar** | ₹65 – ₹115 | 4 – 6 months |
-| **Uppal / Habsiguda** | ₹50 – ₹95 | 3 – 5 months |
-| **Tellapur / Kokapet** | ₹60 – ₹110 | 4 – 6 months |`,
+- **Check Both Density and Unnamed Rows**: MarketMinds explicitly labels businesses whose name is missing in OpenStreetMap so gaps stay visible.
+- **Use Density with Category Share**: A high total count across all categories indicates an active commercial cluster, whereas a high share in your exact category highlights direct competition.
+- **Do Not Sum Across Localities**: Circular search radii around nearby localities overlap, so totals cannot be added across neighbourhoods to get unique city counts.`,
   },
   {
-    id: 'calculate-break-even-footfall',
-    category: 'Financial Benchmarks',
+    id: 'opportunity-score',
+    category: 'Scoring Model',
     locality: 'All Localities',
-    relatedLocalities: ['All 56 Localities'],
-    question: 'How do I calculate break-even footfall for a retail store or food business in Hyderabad?',
-    answer: `Four-step formula to calculate required daily customer footfall:
+    relatedLocalities: ['All 54 Localities'],
+    question: 'What does the Opportunity Score represent, and is it a forecast of success?',
+    answer: `No — the **Opportunity Score (0–100)** is a relative comparison index across the 54 supported Hyderabad localities, not a prediction of revenue or business success.
 
-1. **Monthly Fixed Overhead**: Rent + Staff Wages + Power/Utilities + Maintenance.
-   *(Example: ₹80,000 rent + ₹50,000 staff + ₹15,000 utilities = ₹145,000 / month)*
-2. **Gross Margin**: (Selling Price - Direct Product Cost) / Selling Price. *(e.g. 65% for cafes/bakeries)*
-3. **Required Monthly Revenue**: Fixed Overhead ÷ Gross Margin = ₹145,000 ÷ 0.65 = **₹223,000 / month**.
-4. **Daily Customer Target**: ₹223,000 ÷ 30 days = **₹7,433 / day**.
-   - With an Average Order Value of ₹180: **42 paying customers / day**.
-   - Assuming a 25% retail browsing-to-purchase conversion: **~168 daily walk-in visitors needed**.`,
+- **What It Combines**: Relative mapped supply in your category, surrounding competition balance, transit and school accessibility, GHMC circle licence activity context, and data completeness.
+- **How to Use It**: Use it as a starting shortlist to identify areas worth field-checking, then validate customer demand, visibility, and unit economics independently.`,
   },
   {
-    id: 'charminar-koti-traditional',
-    category: 'Locality Comparison',
-    locality: 'Charminar',
-    relatedLocalities: ['Charminar', 'Koti', 'Abids', 'Malakpet'],
-    question: 'How do traditional heritage corridors like Charminar, Koti, and Abids perform in modern retail?',
-    answer: `Heritage commercial clusters operate on established trade dynamics:
-- **Charminar & Laad Bazaar**: World-renowned bridal, pearl, and culinary market. Festive seasons and weekends drive massive footfall density.
-- **Koti**: Telangana's primary wholesale medical, optical, and academic bookstore market, driven by steady institutional purchasing.
-- **Abids**: Established retail destination with deep multi-generational brand trust and high conversion rates.`,
+    id: 'business-risk-score',
+    category: 'Risk Analysis',
+    locality: 'All Localities',
+    relatedLocalities: ['All 54 Localities'],
+    question: 'How is estimated business risk calculated, and what factors affect it?',
+    answer: `The **Business Risk Score (0–100)** combines available local market signals with optional operating cost inputs that you enter yourself.
+
+- **Market Factors**: Local competition score, GHMC circle-level licence application activity (2022–2023), transit accessibility context, and mapped-data completeness.
+- **Optional Operating Costs**: If you enter expected monthly revenue along with rent, staff, and other expenses, MarketMinds applies your cost-to-revenue pressure as an extra factor.
+- **Crucial Distinction**: An estimated risk score is **not a probability of business failure**. If data completeness is lower, treat the score more cautiously.`,
   },
   {
-    id: 'secunderabad-begumpet-profile',
-    category: 'Locality Comparison',
-    locality: 'Secunderabad',
-    relatedLocalities: ['Secunderabad', 'Begumpet', 'Malkajgiri', 'Bowenpally'],
-    question: 'What is the commercial potential in mature hubs like Secunderabad and Begumpet?',
-    answer: `Secunderabad and Begumpet provide stable, predictable demand:
-- **Transit & Institutional Anchor**: Major railway terminus, defense presence, and hospital clusters.
-- **Customer Profile**: Established multi-generational families with high brand loyalty and low demographic turnover.
-- **Growth Opportunity**: Modernizing legacy spaces, premium bakery brands, and organized diagnostic clinics.`,
+    id: 'ghmc-licence-applications',
+    category: 'Historical Trends',
+    locality: 'All Localities',
+    relatedLocalities: ['All 54 Localities'],
+    question: 'How should I use GHMC trade licence application data and Google Trends?',
+    answer: `**Market Trends** displays two historical series for context only — neither measures today's footfall or actual revenue.
+
+- **GHMC Licence Applications (2022–2023)**: Across all recorded GHMC circles, total reported applications grew by **+31.7%** from 2022 to 2023. These are circle-level administrative filings, not confirmed store openings, and circles do not map one-to-one onto individual localities.
+- **Google Trends**: Relative search interest (0–100 in Telangana) is available for five supported categories (**Restaurants**, **Grocery**, **Fashion**, **Pharmacy**, and **Fitness**).
+- **No Long-Term Administrative Forecast**: Because historical GHMC records do not outperform a simple baseline in holdout testing, MarketMinds does not extrapolate future municipal filings.`,
+  },
+  {
+    id: 'financial-feasibility-calc',
+    category: 'Financial Feasibility',
+    locality: 'All Localities',
+    relatedLocalities: ['All 54 Localities'],
+    question: 'How does the Financial Feasibility calculator work without prefilled market rents?',
+    answer: `MarketMinds never guesses local rents, customer footfall, or ticket sizes because no verified commercial lease or sales dataset is included. Instead, **Financial Feasibility** models your own numbers transparently:
+
+1. **Monthly Operating Costs**: Adds your entered monthly rent, staff wages, and other operating expenses.
+2. **Monthly Profit & Margin**: Subtracts your total entered monthly operating expenses from your entered monthly revenue (entered directly or estimated from daily customers × average order value × working days). Net feasibility depends on including all relevant costs in your expense inputs.
+3. **Break-Even & Payback**: Computes the monthly revenue needed to cover fixed operating costs and estimates payback months on your upfront investment across **Conservative (-15%)**, **Base**, and **Optimistic (+15%)** revenue scenarios.`,
+  },
+  {
+    id: 'accessibility-signals',
+    category: 'Accessibility',
+    locality: 'Ameerpet',
+    relatedLocalities: ['Ameerpet', 'Gachibowli', 'Banjara Hills', 'Kukatpally'],
+    question: 'What does the Accessibility score measure across Hyderabad localities?',
+    answer: `The **Access Index (0–100)** summarizes nearby public transport stops and educational context within your selected radius:
+
+- **Transit Stops**: Counts mapped bus stops and Hyderabad Metro stations within **0.5 km**, **1 km**, or **2 km** of the selected locality centre.
+- **School Context**: Incorporates ward-level UDISE+ 2024–25 school counts (mapped at ward level where exact school coordinates are unavailable).
+- **What It Does Not Show**: Transit counts describe physical proximity to stops, not passenger volume, parking availability, or street-level walking ease.`,
+  },
+  {
+    id: 'using-market-explorer',
+    category: 'Using MarketMinds',
+    locality: 'All Localities',
+    relatedLocalities: ['All 54 Localities'],
+    question: 'How do I use Market Explorer to find and compare localities?',
+    answer: `**Market Explorer** lets you screen all **54** covered Hyderabad localities for any of the **13** supported business categories:
+
+- **Map Modes**: Switch between **Opportunity** (higher is stronger) and **Competition** (lower is lighter). Map positions use approximate locality reference points, not exact neighbourhood boundary polygons.
+- **Filters & Rankings**: Search by locality or zone name, sort rankings by opportunity, competition, mapped count, or density, and click any row to inspect its summary card.
+- **Shortlist to Compare**: Select **2 to 4 localities** using the shortlist toggle and click **Compare shortlist** in the top header to open a side-by-side scorecard.`,
   },
   {
     id: 'data-sources-and-limitations',
     category: 'Data & Limitations',
     locality: 'All Localities',
-    relatedLocalities: [],
+    relatedLocalities: ['All 54 Localities'],
     question: 'What data sources does MarketMinds use, and what are the important limitations?',
-    answer: `MarketMinds combines verified public datasets rather than inventing estimates. Keep these practical boundaries in mind when evaluating a location:
+    answer: `MarketMinds combines five public data foundations rather than inventing estimates. Keep these practical boundaries in mind when evaluating a location:
 
-- **OpenStreetMap Business Places**: Mapped businesses come from OpenStreetMap (Hyderabad extract) and are community-maintained rather than an official business register. A low count may reflect unmapped businesses rather than zero competition.
-- **Area Boundaries & Radius Overlap**: Locality centres and circular search radii are approximate; nearby areas overlap, so counts should not be summed across localities into unique city totals.
-- **Opportunity & Risk Scores**: Scores are relative model comparisons built from mapped supply, access, and historical context — not guaranteed market forecasts or sales predictions.
-- **GHMC & Education Data**: GHMC figures represent circle-level trade licence applications from 2022–2023 (not current locality openings), and UDISE+ 2024–25 schools are mapped at ward level alongside TSRTC bus stops and Hyderabad Metro stations.`,
+- **OpenStreetMap Business Places**: Mapped businesses come from an OpenStreetMap Hyderabad extract and are community-maintained rather than a complete official register. A low count is not proof of zero competition.
+- **Overlapping Search Areas**: Locality centres and circular search radii are approximate; nearby search areas overlap, so locality counts cannot be added into city totals.
+- **Missing Commercial Datasets**: Rental prices, store revenues, footfall counts, and business closures are unavailable and are never fabricated — enter your own quotes in **Financial Feasibility** and **Risk Analysis**.
+- **Civic, Transit & Search Records**: GHMC records reflect 2022–2023 circle-level licence applications, UDISE+ 2024–25 schools are mapped at ward level, and Google Trends shows relative search interest for five categories.`,
   },
 ]
 
@@ -343,13 +268,13 @@ function FormattedText({ text }) {
 
 export function MarketFAQs() {
   const navigate = useNavigate()
-  const { setLocalityId } = useMarket()
+  const { localities, setLocalityId } = useMarket()
 
   const [searchQuery, setSearchQuery] = usePageState('faqs:search', '')
   const [selectedLocality, setSelectedLocality] = usePageState('faqs:locality', 'All Localities')
   const [openFaqIds, setOpenFaqIds] = usePageState(
     'faqs:openIds',
-    () => new Set(['moti-nagar-vs-srinagar-colony', 'ameerpet-high-density']),
+    () => new Set(['comparing-localities', 'understanding-competition']),
   )
 
   const toggleFaq = (id) => {
@@ -397,9 +322,18 @@ export function MarketFAQs() {
   }, [searchQuery, selectedLocality])
 
   const handleAnalyzeLocality = (localityName) => {
-    setLocalityId(localityName.toLowerCase().replace(/\s+/g, '-'))
+    const matched = localities.find((item) => item.name.toLowerCase() === localityName.toLowerCase())
+    setLocalityId(matched?.id ?? localityName.toLowerCase().replace(/\s+/g, '-'))
     navigate('/dashboard')
   }
+
+  const localityOptions = useMemo(
+    () =>
+      localities.length
+        ? localities.map((item) => item.name).sort((a, b) => a.localeCompare(b))
+        : ALL_HYDERABAD_LOCALITIES,
+    [localities],
+  )
 
   const activeProfile = LOCALITY_PROFILES[selectedLocality]
 
@@ -413,13 +347,13 @@ export function MarketFAQs() {
               Frequently Asked Questions
             </h1>
             <p className="mt-1 text-[13.5px] text-ink-mute">
-              Objective market answers and commercial benchmarks across 56 Hyderabad localities.
+              Product guidance and data methodology across all {localityOptions.length} covered Hyderabad localities.
             </p>
           </div>
 
           <div className="mt-2 sm:mt-0 flex items-center gap-2">
             <span className="text-[11.5px] font-semibold text-ink-faint">
-              56 Localities Covered
+              {localityOptions.length} Localities Covered
             </span>
           </div>
         </div>
@@ -432,7 +366,7 @@ export function MarketFAQs() {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search by topic, keyword, or locality (e.g. 'Moti Nagar', 'Rentals', 'Metro')..."
+              placeholder="Search by topic or locality (e.g. 'Competition', 'GHMC', 'Break-even')..."
               className="h-10 w-full rounded-xl border border-line bg-white pl-9 pr-8 text-[13px] font-medium text-ink placeholder:text-ink-faint focus:border-[#C8792C] focus:outline-none focus:ring-2 focus:ring-amber-400/20 transition-all shadow-xs"
             />
             {searchQuery && (
@@ -446,7 +380,7 @@ export function MarketFAQs() {
             )}
           </div>
 
-          {/* Clean 56-Locality Dropdown Picker */}
+          {/* Clean 54-Locality Dropdown Picker */}
           <div className="shrink-0">
             <select
               value={selectedLocality}
@@ -454,8 +388,8 @@ export function MarketFAQs() {
               aria-label="Filter by locality"
               className="h-10 rounded-xl border border-line bg-white px-3 text-[12px] font-semibold text-ink shadow-xs focus:border-[#C8792C] focus:outline-none focus:ring-2 focus:ring-amber-400/20 cursor-pointer"
             >
-              <option value="All Localities">All 56 Hyderabad Localities</option>
-              {ALL_HYDERABAD_LOCALITIES.map((loc) => (
+              <option value="All Localities">All {localityOptions.length} Hyderabad Localities</option>
+              {localityOptions.map((loc) => (
                 <option key={loc} value={loc}>
                   {loc}
                 </option>
@@ -502,8 +436,6 @@ export function MarketFAQs() {
               <span className="font-bold text-ink">{selectedLocality}</span>
               <span className="text-ink-faint">·</span>
               <span className="text-ink-mute">{activeProfile.highlight}</span>
-              <span className="text-ink-faint hidden sm:inline">·</span>
-              <span className="font-bold text-[#C8792C] hidden sm:inline">{activeProfile.rentBenchmark}</span>
             </div>
 
             <button

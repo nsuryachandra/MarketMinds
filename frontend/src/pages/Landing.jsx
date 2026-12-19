@@ -61,97 +61,57 @@ const HERO_LOCALITIES = [
   {
     id: 'ameerpet',
     name: 'Ameerpet',
-    zone: 'Central Commercial & Transit Corridor',
-    pois: 762,
-    footfall: 'High Footfall Density',
-    transitScore: 98,
-    transitLabel: 'Red & Blue Interchange',
-    velocity: '+14.2% YoY',
-    topCategory: 'Cafes & Bakeries',
-    catchment: '1,000m',
+    zone: 'Central Commercial & Transit Hub',
+    pois2km: 411,
+    accessScore: '62.6',
+    highlight: 'Interchange Corridor',
     poisList: [
-      { id: 'am-1', label: 'Coaching Hubs', x: -2, y: 44, color: '#C8792C', count: 184, footfall: 'Peak Daytime', trend: '+18% YoY' },
-      { id: 'am-2', label: 'Irani Cafés', x: 74, y: 44, color: '#0A0D12', count: 112, footfall: 'Evening Prime', trend: '+12% YoY' },
-      { id: 'am-3', label: 'Metro Bakeries', x: 15, y: 80, color: '#D97706', count: 74, footfall: 'Transit Corridor', trend: '+14% YoY' },
-      { id: 'am-4', label: 'Hardware Marts', x: 68, y: 80, color: '#059669', count: 96, footfall: 'Consistent Day', trend: '+6% YoY' },
-    ],
-    segments: [
-      { name: 'Cafes & Bakeries', share: 36, color: '#0A0D12' },
-      { name: 'Education & Coaching', share: 28, color: '#059669' },
-      { name: 'Retail & Grocery', share: 22, color: '#D97706' },
-      { name: 'Services', share: 14, color: '#475467' },
+      { id: 'am-1', label: 'Coaching Hubs', x: -2, y: 44, color: '#C8792C', note: 'Active cluster', detail: 'Education & training corridor' },
+      { id: 'am-2', label: 'Cafes & Dining', x: 74, y: 44, color: '#0A0D12', note: '2 km area', detail: 'Mapped hospitality outlets' },
+      { id: 'am-3', label: 'Bakeries', x: 15, y: 80, color: '#D97706', note: 'Transit corridor', detail: 'Mapped neighbourhood bakeries' },
+      { id: 'am-4', label: 'Retail Stores', x: 68, y: 80, color: '#059669', note: 'Commercial', detail: 'General & specialty retail' },
     ],
   },
   {
     id: 'gachibowli',
     name: 'Gachibowli',
-    zone: 'Tech Spine & Financial District',
-    pois: 894,
-    footfall: 'Corporate Footfall',
-    transitScore: 91,
-    transitLabel: 'ORR & Metro Feeder',
-    velocity: '+22.5% YoY',
-    topCategory: 'Dining & Wellness',
-    catchment: '2,000m',
+    zone: 'Tech Corridor & Financial Hub',
+    pois2km: 163,
+    accessScore: '10.4',
+    highlight: 'Corporate Spine',
     poisList: [
-      { id: 'gb-1', label: 'Tech Campuses', x: -2, y: 44, color: '#0A0D12', count: 240, footfall: 'Tech Workforce', trend: '+28% YoY' },
-      { id: 'gb-2', label: 'Third-Wave Coffee', x: 74, y: 44, color: '#C8792C', count: 88, footfall: 'Remote Work', trend: '+34% YoY' },
-      { id: 'gb-3', label: 'CrossFit Studios', x: 15, y: 80, color: '#059669', count: 52, footfall: 'Early/Late Peak', trend: '+22% YoY' },
-      { id: 'gb-4', label: 'Executive Dining', x: 68, y: 80, color: '#D97706', count: 135, footfall: 'Night Life', trend: '+19% YoY' },
-    ],
-    segments: [
-      { name: 'Dining & Food Courts', share: 42, color: '#0A0D12' },
-      { name: 'Fitness & Wellness', share: 24, color: '#059669' },
-      { name: 'Corporate Retail', share: 20, color: '#D97706' },
-      { name: 'Commercial Hubs', share: 14, color: '#475467' },
+      { id: 'gb-1', label: 'Tech Campuses', x: -2, y: 44, color: '#0A0D12', note: 'Workforce hub', detail: 'IT & office corridor' },
+      { id: 'gb-2', label: 'Specialty Coffee', x: 74, y: 44, color: '#C8792C', note: '2 km area', detail: 'Mapped cafes & lounges' },
+      { id: 'gb-3', label: 'Fitness Studios', x: 15, y: 80, color: '#059669', note: 'Wellness', detail: 'Mapped fitness & wellness' },
+      { id: 'gb-4', label: 'Dining & QSR', x: 68, y: 80, color: '#D97706', note: 'Commercial', detail: 'Mapped restaurants & food courts' },
     ],
   },
   {
     id: 'banjara-hills',
     name: 'Banjara Hills',
-    zone: 'Prime Luxury & High Street',
-    pois: 648,
-    footfall: 'High Purchasing Power',
-    transitScore: 88,
-    transitLabel: 'Road No. 1–12 Arteries',
-    velocity: '+9.8% YoY',
-    topCategory: 'Boutiques & Specialty',
-    catchment: '1,500m',
+    zone: 'Prime Commercial & High Street',
+    pois2km: 262,
+    accessScore: '37.0',
+    highlight: 'High Street Core',
     poisList: [
-      { id: 'bh-1', label: 'Couture Boutiques', x: -2, y: 44, color: '#0A0D12', count: 142, footfall: 'High Net Worth', trend: '+11% YoY' },
-      { id: 'bh-2', label: 'Artisan Eateries', x: 74, y: 44, color: '#C8792C', count: 98, footfall: 'Bespoke Dining', trend: '+15% YoY' },
-      { id: 'bh-3', label: 'Wellness Spas', x: 15, y: 80, color: '#059669', count: 64, footfall: 'Appointment VIP', trend: '+8% YoY' },
-      { id: 'bh-4', label: 'Jewelry Salons', x: 68, y: 80, color: '#D97706', count: 76, footfall: 'High Cart Value', trend: '+9% YoY' },
-    ],
-    segments: [
-      { name: 'Fine Dining', share: 38, color: '#0A0D12' },
-      { name: 'Luxury Boutiques', share: 32, color: '#059669' },
-      { name: 'Healthcare & Spas', share: 18, color: '#D97706' },
-      { name: 'Specialty Retail', share: 12, color: '#475467' },
+      { id: 'bh-1', label: 'Fashion Retail', x: -2, y: 44, color: '#0A0D12', note: 'High street', detail: 'Mapped boutiques & apparel' },
+      { id: 'bh-2', label: 'Restaurants', x: 74, y: 44, color: '#C8792C', note: '2 km area', detail: 'Mapped dining & cafes' },
+      { id: 'bh-3', label: 'Wellness & Clinics', x: 15, y: 80, color: '#059669', note: 'Healthcare', detail: 'Mapped salons, clinics & spas' },
+      { id: 'bh-4', label: 'Specialty Stores', x: 68, y: 80, color: '#D97706', note: 'Commercial', detail: 'Mapped neighbourhood retail' },
     ],
   },
   {
     id: 'kukatpally',
     name: 'Kukatpally',
-    zone: 'High-Density Residential Hub',
-    pois: 815,
-    footfall: 'Family & Retail Traffic',
-    transitScore: 96,
-    transitLabel: 'KPHB Metro Corridor',
-    velocity: '+11.4% YoY',
-    topCategory: 'Supermarkets & FMCG',
-    catchment: '1,000m',
+    zone: 'High-Density Residential & Retail Hub',
+    pois2km: 414,
+    accessScore: '27.5',
+    highlight: 'KPHB Metro Corridor',
     poisList: [
-      { id: 'kp-1', label: 'Electronics Hubs', x: -2, y: 44, color: '#0A0D12', count: 165, footfall: 'Retail Crowds', trend: '+16% YoY' },
-      { id: 'kp-2', label: 'Sweet Houses', x: 74, y: 44, color: '#C8792C', count: 120, footfall: 'Family Footfall', trend: '+10% YoY' },
-      { id: 'kp-3', label: 'Pharmacies', x: 15, y: 80, color: '#059669', count: 95, footfall: 'Daily Footfall', trend: '+7% YoY' },
-      { id: 'kp-4', label: 'Hypermarkets', x: 68, y: 80, color: '#D97706', count: 140, footfall: 'Weekend Surge', trend: '+13% YoY' },
-    ],
-    segments: [
-      { name: 'Supermarkets & FMCG', share: 34, color: '#0A0D12' },
-      { name: 'Electronics & Apparel', share: 30, color: '#059669' },
-      { name: 'Bakeries & Sweets', share: 22, color: '#D97706' },
-      { name: 'Pharmacies', share: 14, color: '#475467' },
+      { id: 'kp-1', label: 'Retail & Tech', x: -2, y: 44, color: '#0A0D12', note: 'High density', detail: 'Mapped electronics & retail' },
+      { id: 'kp-2', label: 'Bakeries & Sweets', x: 74, y: 44, color: '#C8792C', note: '2 km area', detail: 'Mapped bakeries & cafes' },
+      { id: 'kp-3', label: 'Pharmacies', x: 15, y: 80, color: '#059669', note: 'Essential retail', detail: 'Mapped medical stores' },
+      { id: 'kp-4', label: 'Groceries', x: 68, y: 80, color: '#D97706', note: 'Residential', detail: 'Mapped supermarkets & daily needs' },
     ],
   },
 ]
@@ -291,17 +251,17 @@ export function Landing() {
                     />
                   ),
                   label: 'Active Localities',
-                  detail: '155 GHMC wards covered',
+                  detail: '155 GHMC wards',
                 },
                 {
-                  value: 11,
+                  value: sources.length,
                   renderValue: () => (
                     <span className="tabular font-display text-[22px] font-bold tracking-[-0.04em] text-ink sm:text-[25px]">
-                      11
+                      {sources.length}
                     </span>
                   ),
-                  label: 'Evidence Streams',
-                  detail: 'Civic, mobility, search',
+                  label: 'Data Sources',
+                  detail: 'OSM, GHMC, Trends, transit, schools',
                 },
               ].map((stat) => (
                 <div key={stat.label} className="px-3.5 py-3 sm:px-4">
@@ -403,11 +363,11 @@ export function Landing() {
                         <span className="h-2 w-2 rounded-full" style={{ backgroundColor: hoveredPoi.color }} />
                         <span className="text-[11px] font-bold text-ink">{hoveredPoi.label}</span>
                         <span className="rounded bg-amber-50 px-1.5 py-0.2 text-[9px] font-bold text-[#C8792C]">
-                          {hoveredPoi.trend}
+                          {hoveredPoi.note}
                         </span>
                       </div>
                       <p className="mt-0.5 text-[9.5px] font-medium text-ink-mute">
-                        <span className="font-bold text-ink">{hoveredPoi.count} verified locations</span> · {hoveredPoi.footfall}
+                        {hoveredPoi.detail} · Inspect live count in Workspace
                       </p>
                     </motion.div>
                   )}
@@ -571,39 +531,35 @@ export function Landing() {
                 {/* Catchment Info Badge */}
                 <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between rounded-lg bg-white/85 px-3 py-1.5 text-[10px] shadow-xs backdrop-blur-sm border border-line/60">
                   <span className="font-semibold text-ink-mute">{activeLocality.zone}</span>
-                  <span className="font-bold text-[#C8792C]">{activeLocality.footfall}</span>
+                  <span className="font-bold text-[#C8792C]">{activeLocality.highlight}</span>
                 </div>
               </div>
 
-              {/* Proportional Category Distribution Bar */}
+              {/* Verified 2 km Locality Snapshot */}
               <div className="mt-4">
                 <div className="flex items-center justify-between text-[10px]">
-                  <span className="font-bold text-ink-mute">Area Business Mix</span>
-                  <span className="text-[9px] text-ink-faint">OpenStreetMap Verified</span>
+                  <span className="font-bold text-ink-mute">Verified Market Snapshot (fixed 2 km radius)</span>
+                  <span className="text-[9px] text-ink-faint">OpenStreetMap + Transit</span>
                 </div>
-                {/* Segmented Bar */}
-                <div className="mt-1.5 flex h-2 w-full overflow-hidden rounded-full bg-line-soft">
-                  {activeLocality.segments.map((seg) => (
-                    <motion.div
-                      key={seg.name}
-                      initial={false}
-                      animate={{ width: `${seg.share}%` }}
-                      transition={{ type: 'spring', stiffness: 320, damping: 28 }}
-                      style={{ backgroundColor: seg.color }}
-                      className="h-full"
-                      title={`${seg.name}: ${seg.share}%`}
-                    />
-                  ))}
-                </div>
-                {/* Legend */}
-                <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
-                  {activeLocality.segments.map((seg) => (
-                    <div key={seg.name} className="flex items-center gap-1 text-[9.5px]">
-                      <span className="h-2 w-2 rounded-full" style={{ backgroundColor: seg.color }} />
-                      <span className="font-medium text-ink-mute">{seg.name}</span>
-                      <span className="tabular font-bold text-ink">{seg.share}%</span>
-                    </div>
-                  ))}
+                <div className="mt-2 grid grid-cols-3 gap-2">
+                  <div className="rounded-lg border border-line/60 bg-[#FAF8F5] px-2.5 py-2">
+                    <p className="text-[9px] font-medium text-ink-faint">Mapped Businesses</p>
+                    <p className="tabular mt-0.5 font-display text-[13px] font-bold text-ink">
+                      {formatNumber(activeLocality.pois2km)}
+                    </p>
+                  </div>
+                  <div className="rounded-lg border border-line/60 bg-[#FAF8F5] px-2.5 py-2">
+                    <p className="text-[9px] font-medium text-ink-faint">Access Score</p>
+                    <p className="tabular mt-0.5 font-display text-[13px] font-bold text-ink">
+                      {activeLocality.accessScore} / 100
+                    </p>
+                  </div>
+                  <div className="rounded-lg border border-line/60 bg-[#FAF8F5] px-2.5 py-2">
+                    <p className="text-[9px] font-medium text-ink-faint">Preview Radius</p>
+                    <p className="tabular mt-0.5 font-display text-[13px] font-bold text-[#C8792C]">
+                      {activeRadius}
+                    </p>
+                  </div>
                 </div>
               </div>
 
@@ -688,8 +644,8 @@ export function Landing() {
               </h2>
             </div>
             <p className="max-w-md text-[13px] leading-relaxed text-ink-mute">
-              Change the category, locality, or radius once. Every specialized analytical engine
-              recalculates instantly from the exact same spatial evidence.
+              Select a business, locality, and radius once. Every workspace view updates from the same
+              selected market data.
             </p>
           </div>
 
@@ -712,23 +668,25 @@ export function Landing() {
                     Market Explorer & Business Density
                   </h3>
                   <p className="mt-1.5 max-w-lg text-[12px] leading-relaxed text-ink-mute">
-                    Full spatial audit across commercial corridors, metro transit buffers, and micro-markets.
-                    Filter by search radius and compare density across Hyderabad.
+                    Explore mapped business density across Hyderabad localities, filter by opportunity and
+                    competition, and shortlist candidate markets.
                   </p>
                 </div>
 
                 {/* Interactive Mini Spatial Preview */}
                 <div className="mt-5 overflow-hidden rounded-xl border border-line/70 bg-[#FAF8F5] p-3.5">
                   <div className="flex items-center justify-between text-[11px] font-semibold text-ink-mute pb-2 border-b border-line/60">
-                    <span>Active Locality Overview</span>
-                    <span className="font-mono text-[10.5px] font-bold text-[#C8792C]">5,409 Outlets Verified</span>
+                    <span>Mapped Businesses (2 km radius)</span>
+                    <span className="font-mono text-[10.5px] font-bold text-[#C8792C]">
+                      {mappedTotal ? `${formatNumber(mappedTotal)} City Total` : '5,409 City Total'}
+                    </span>
                   </div>
                   <div className="mt-3 grid grid-cols-4 gap-2 text-center">
                     {[
-                      { name: 'Ameerpet', pois: 762, tag: 'Interchange' },
-                      { name: 'Gachibowli', pois: 894, tag: 'Tech Spine' },
-                      { name: 'Banjara Hills', pois: 648, tag: 'Luxury Core' },
-                      { name: 'Kukatpally', pois: 815, tag: 'High-Density' },
+                      { name: 'Ameerpet', pois: 411, tag: 'Transit Hub' },
+                      { name: 'Gachibowli', pois: 163, tag: 'Tech Spine' },
+                      { name: 'Banjara Hills', pois: 262, tag: 'Commercial' },
+                      { name: 'Kukatpally', pois: 414, tag: 'Residential' },
                     ].map((hub) => (
                       <div key={hub.name} className="rounded-lg border border-line/60 bg-white/80 p-2 shadow-2xs">
                         <p className="font-display text-[14px] font-bold text-ink">{hub.pois}</p>
@@ -740,13 +698,13 @@ export function Landing() {
                 </div>
 
                 <div className="mt-5 inline-flex items-center gap-1.5 text-[11px] font-bold text-[#C8792C]">
-                  <span>Launch Spatial Explorer</span>
+                  <span>Open Market Explorer</span>
                   <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
                 </div>
               </Link>
             </SpotlightCard>
 
-            {/* Cell 2: Directional Risk Engine */}
+            {/* Cell 2: Business Risk Analysis */}
             <SpotlightCard className="p-6">
               <Link to="/risk-analysis" className="flex h-full flex-col justify-between">
                 <div>
@@ -755,15 +713,15 @@ export function Landing() {
                       <ShieldAlert className="h-5 w-5" />
                     </span>
                     <span className="rounded-full border border-amber-200/80 bg-amber-50 px-2.5 py-0.5 text-[10px] font-bold text-[#C8792C]">
-                      Risk Index
+                      Risk Score
                     </span>
                   </div>
 
                   <h3 className="mt-5 font-display text-[18px] font-bold tracking-[-0.025em] text-ink">
-                    Directional Risk Gauge
+                    Business Risk Analysis
                   </h3>
                   <p className="mt-1.5 text-[12px] leading-relaxed text-ink-mute">
-                    Calibrated index based on category saturation, licence filing velocity, and transit friction.
+                    Evaluate estimated business risk from local competition, licence activity, access, and data completeness.
                   </p>
                 </div>
 
@@ -796,8 +754,8 @@ export function Landing() {
                       </defs>
                     </svg>
                     <div className="absolute bottom-0 text-center">
-                      <span className="font-display text-[22px] font-extrabold text-ink">41</span>
-                      <p className="text-[9px] font-bold uppercase text-amber-700">Moderate Risk</p>
+                      <span className="font-display text-[22px] font-extrabold text-ink">0–100</span>
+                      <p className="text-[9px] font-bold uppercase text-amber-700">Relative Score</p>
                     </div>
                   </div>
                 </div>
@@ -818,7 +776,7 @@ export function Landing() {
                       <UsersRound className="h-5 w-5" />
                     </span>
                     <span className="rounded-full border border-sky-200 bg-sky-50 px-2 py-0.5 text-[9.5px] font-bold text-sky-700">
-                      Whitespace
+                      Local Supply
                     </span>
                   </div>
 
@@ -826,15 +784,15 @@ export function Landing() {
                     Competitor Intelligence
                   </h3>
                   <p className="mt-1.5 text-[12px] leading-relaxed text-ink-mute">
-                    Map named competitors and detect underserved market gaps within walking radius.
+                    Browse nearby mapped competitors, business concentration, and category mix within your search radius.
                   </p>
                 </div>
 
-                {/* Mini Whitespace Bar */}
+                {/* Mini Concentration Bar */}
                 <div className="my-4 rounded-xl border border-line/60 bg-[#FAF8F5] p-3">
                   <div className="flex justify-between text-[10px] font-semibold text-ink-mute">
-                    <span>Category Mix Saturation</span>
-                    <span className="font-bold text-ink">HHI 1921</span>
+                    <span>Business Category Distribution</span>
+                    <span className="font-bold text-ink">Market Share</span>
                   </div>
                   <div className="mt-2 flex h-2 w-full overflow-hidden rounded-full bg-line-soft">
                     <div style={{ width: '42%' }} className="bg-[#141416]" />
@@ -845,13 +803,13 @@ export function Landing() {
                 </div>
 
                 <div className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#C8792C]">
-                  <span>Audit Competitors</span>
+                  <span>View Competitors</span>
                   <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
                 </div>
               </Link>
             </SpotlightCard>
 
-            {/* Cell 4: Market Trends & Historical Filings */}
+            {/* Cell 4: Market Trends */}
             <SpotlightCard className="p-6">
               <Link to="/market-trends" className="flex h-full flex-col justify-between">
                 <div>
@@ -860,15 +818,15 @@ export function Landing() {
                       <TrendingUp className="h-5 w-5" />
                     </span>
                     <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[9.5px] font-bold text-emerald-700">
-                      +14.2% YoY
+                      2022–2023 Series
                     </span>
                   </div>
 
                   <h3 className="mt-5 font-display text-[18px] font-bold tracking-[-0.025em] text-ink">
-                    Historical Filing Velocity
+                    Market Trends
                   </h3>
                   <p className="mt-1.5 text-[12px] leading-relaxed text-ink-mute">
-                    Read GHMC trade licence momentum alongside relative Google search curves over 4 years.
+                    Compare historical GHMC licence applications alongside relative Google search interest.
                   </p>
                 </div>
 
@@ -903,7 +861,7 @@ export function Landing() {
                       <Calculator className="h-5 w-5" />
                     </span>
                     <span className="rounded-full border border-line bg-white px-2 py-0.5 text-[9.5px] font-bold text-ink">
-                      Breakeven
+                      Break-even
                     </span>
                   </div>
 
@@ -911,19 +869,19 @@ export function Landing() {
                     Financial Feasibility
                   </h3>
                   <p className="mt-1.5 text-[12px] leading-relaxed text-ink-mute">
-                    Stress-test commercial rent ceilings, staffing overheads, and investment payback horizons.
+                    Model break-even revenue, monthly profit, and payback period from your own cost assumptions.
                   </p>
                 </div>
 
                 {/* Mini Financial Assumptions Preview */}
                 <div className="my-4 grid grid-cols-2 gap-2 text-center">
                   <div className="rounded-lg border border-line/60 bg-[#FAF8F5] p-2">
-                    <p className="font-display text-[14px] font-bold text-ink">₹65k/mo</p>
-                    <p className="text-[9px] font-medium text-ink-faint">Rent Ceiling</p>
+                    <p className="font-display text-[13px] font-bold text-ink">Your Inputs</p>
+                    <p className="text-[9px] font-medium text-ink-faint">Rent & Operating Costs</p>
                   </div>
                   <div className="rounded-lg border border-line/60 bg-[#FAF8F5] p-2">
-                    <p className="font-display text-[14px] font-bold text-emerald-700">14.2 mo</p>
-                    <p className="text-[9px] font-medium text-ink-faint">Payback Target</p>
+                    <p className="font-display text-[13px] font-bold text-emerald-700">-15% / Base / +15%</p>
+                    <p className="text-[9px] font-medium text-ink-faint">Stress Scenarios</p>
                   </div>
                 </div>
 
@@ -934,7 +892,7 @@ export function Landing() {
               </Link>
             </SpotlightCard>
 
-            {/* Cell 6 (Spans 2 cols on lg): Evidence-Grounded AI Assistant */}
+            {/* Cell 6 (Spans 2 cols on lg): Market Assistant */}
             <SpotlightCard className="p-6 lg:col-span-2">
               <Link to="/market-assistant" className="flex h-full flex-col justify-between">
                 <div>
@@ -944,16 +902,16 @@ export function Landing() {
                     </span>
                     <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[10px] font-bold text-emerald-800">
                       <span className="h-1.5 w-1.5 rounded-full bg-emerald-600 animate-pulse" />
-                      Grounded in Civic Evidence
+                      Selected Market Context
                     </span>
                   </div>
 
                   <h3 className="mt-5 font-display text-[20px] font-bold tracking-[-0.03em] text-ink">
-                    Market Intelligence Assistant
+                    Market Assistant
                   </h3>
                   <p className="mt-1.5 max-w-xl text-[12px] leading-relaxed text-ink-mute">
-                    Ask grounded cross-sectional questions without AI hallucination. Every response is synthesized
-                    strictly from audited OSM supply, GHMC licences, and mobility access.
+                    Ask practical questions about your selected Hyderabad market using mapped business counts,
+                    GHMC licence applications, and transit access metrics.
                   </p>
                 </div>
 
@@ -964,12 +922,12 @@ export function Landing() {
                       Q
                     </span>
                     <p className="text-[11.5px] font-semibold text-ink">
-                      "Is Jubilee Hills saturated for specialty bakeries compared to Srinagar Colony?"
+                      "How does competition in Jubilee Hills compare to Srinagar Colony?"
                     </p>
                   </div>
                   <div className="mt-2.5 flex items-center gap-2 text-[10px] font-medium text-ink-mute pl-7">
                     <span className="h-1.5 w-1.5 rounded-full bg-amber-500" />
-                    <span>Cross-referencing 54 localities · 1,339 cafes & bakeries mapped</span>
+                    <span>54 localities · {mappedTotal ? `${formatNumber(mappedTotal)} mapped businesses` : '5,409 mapped businesses'} across 13 categories</span>
                   </div>
                 </div>
 
@@ -980,7 +938,7 @@ export function Landing() {
               </Link>
             </SpotlightCard>
 
-            {/* Cell 7: Multi-Location Comparison Matrix */}
+            {/* Cell 7: Location Comparison */}
             <SpotlightCard className="p-6">
               <Link to="/location-comparison" className="flex h-full flex-col justify-between">
                 <div>
@@ -989,15 +947,15 @@ export function Landing() {
                       <GitCompareArrows className="h-5 w-5" />
                     </span>
                     <span className="rounded-full border border-purple-200 bg-purple-50 px-2 py-0.5 text-[9.5px] font-bold text-purple-700">
-                      Multi-area
+                      Side-by-Side
                     </span>
                   </div>
 
                   <h3 className="mt-5 font-display text-[18px] font-bold tracking-[-0.025em] text-ink">
-                    Location Comparison Matrix
+                    Location Comparison
                   </h3>
                   <p className="mt-1.5 text-[12px] leading-relaxed text-ink-mute">
-                    Compare up to 4 Hyderabad localities side-by-side on identical supply and transit access metrics.
+                    Compare up to 4 Hyderabad localities side-by-side on local competition, opportunity, and transit access.
                   </p>
                 </div>
 
@@ -1005,15 +963,15 @@ export function Landing() {
                 <div className="my-4 space-y-1.5 rounded-xl border border-line/60 bg-[#FAF8F5] p-3 text-[10px]">
                   <div className="flex justify-between font-bold text-ink">
                     <span>Ameerpet</span>
-                    <span className="text-[#C8792C]">98/100 Transit</span>
-                  </div>
-                  <div className="flex justify-between font-bold text-ink">
-                    <span>Gachibowli</span>
-                    <span className="text-[#C8792C]">91/100 Transit</span>
+                    <span className="text-[#C8792C]">62.6 / 100 Access</span>
                   </div>
                   <div className="flex justify-between font-bold text-ink">
                     <span>Banjara Hills</span>
-                    <span className="text-[#C8792C]">88/100 Transit</span>
+                    <span className="text-[#C8792C]">37.0 / 100 Access</span>
+                  </div>
+                  <div className="flex justify-between font-bold text-ink">
+                    <span>Gachibowli</span>
+                    <span className="text-[#C8792C]">10.4 / 100 Access</span>
                   </div>
                 </div>
 
@@ -1033,7 +991,7 @@ export function Landing() {
               className="overflow-hidden rounded-2xl bg-[linear-gradient(135deg,#141416_0%,#2A1B0E_60%,#C8792C_125%)] p-6 text-white shadow-lift sm:p-8"
             >
               <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-amber-200/90">
-                Evidence, not theater
+                Transparent methodology
               </p>
               <h2 className="mt-2 max-w-lg font-display text-[28px] font-bold leading-[1.18] tracking-[-0.04em] sm:text-[34px]">
                 Every number has a source.

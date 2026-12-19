@@ -1703,6 +1703,7 @@ def run_imports(force: bool = False) -> list[dict[str, Any]]:
         else:
             with connection:
                 seed_localities(connection)
+            update_source_loaded(connection, locality_source_id, len(LOCALITY_REFERENCE_POINTS))
             results.append(
                 {
                     "source_id": locality_source_id,

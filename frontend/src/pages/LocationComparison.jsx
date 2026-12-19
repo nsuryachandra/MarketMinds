@@ -309,7 +309,7 @@ export function LocationComparison() {
           <div className="flex items-center gap-2.5 rounded-xl border border-line bg-surface-subtle py-1.5 pl-1.5 pr-3">
             <CategoryGlyph icon={category.icon} tint={category.tint} size="md" />
             <div className="leading-tight">
-              <p className="text-[9px] font-bold uppercase tracking-[0.1em] text-ink-faint">Category held constant</p>
+              <p className="text-[9px] font-bold uppercase tracking-[0.1em] text-ink-faint">Selected business</p>
               <p className="text-[11.5px] font-extrabold text-ink">{category.name}</p>
             </div>
           </div>
@@ -573,7 +573,7 @@ export function LocationComparison() {
             <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-line/60 pt-3">
               <p className="flex items-center gap-1.5 text-[9px] font-medium text-ink-faint">
                 <Info className="h-3 w-3" />
-                Catchments overlap. Counts are not additive and are not city totals.
+                Search areas overlap. Locality counts cannot be summed into a city total.
               </p>
               <button
                 type="button"
@@ -589,8 +589,8 @@ export function LocationComparison() {
             <GlassPanel className="p-5">
               <PanelHeader
                 eyebrow="Trade-offs"
-                title="Normalised profile comparison"
-                description="Five comparison dimensions. Larger coverage indicates a relatively stronger position."
+                title="Locality profile comparison"
+                description="Five market dimensions scored 0–100 across selected localities."
                 icon={TrendingUp}
                 action={
                   <div className="flex items-center gap-2">

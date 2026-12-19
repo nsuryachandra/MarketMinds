@@ -6,16 +6,16 @@
 
 ## 1. Backend Architecture & API Specification
 
-All backend endpoints are served under `/api/v1` via FastAPI (`backend/main.py`). The persistent storage layer is SQLite 3 (`backend/marketminds.db`).
+All 20 backend API endpoints are served under `/api/v1` via FastAPI (`backend/main.py`). The active persistent storage layer is SQLite 3 (`backend/marketminds.db`, 12 tables).
 
 ### A. System & Metadata Endpoints
 
 | Endpoint | Method | Parameters | Response Summary |
 |---|---|---|---|
-| `/api/v1/health` | GET | None | Database status, table counts for all 12 tables. |
+| `/api/v1/health` | GET | None | Database status, table counts for all 12 tables, assistant configuration status. |
 | `/api/v1/meta/categories` | GET | None | 13 business categories with risk weights and query aliases. |
-| `/api/v1/meta/localities` | GET | None | 16 curated Hyderabad localities, coordinates, ward/circle assignments. |
-| `/api/v1/meta/data-sources` | GET | None | 11 public data sources with licensing, attribution, and limitation disclosures. |
+| `/api/v1/meta/localities` | GET | None | 54 supported Hyderabad localities, coordinates, ward/circle assignments. |
+| `/api/v1/meta/data-sources` | GET | None | 11 source metadata records (10 external datasets + 1 internal locality reference list across 5 public source families) with licensing, attribution, and limitations. |
 
 ### B. Natural-Language Search Endpoint
 
@@ -29,7 +29,7 @@ All backend endpoints are served under `/api/v1` via FastAPI (`backend/main.py`)
 |---|---|---|---|
 | `/api/v1/market/overview` | GET | `category` (str), `radius_m` (int: 500, 1000, 2000) | Citywide supply totals, top supply localities, category mix breakdown. |
 | `/api/v1/market/locality` | GET | `locality` (str), `category` (str), `radius_m` (int) | Catchment business counts, competition score, access score, data completeness, and `similarity_cluster`. |
-| `/api/v1/market/localities` | GET | `category` (str), `radius_m` (int) | Ranked locality comparison table across all 16 Hyderabad markets with cluster profiles. |
+| `/api/v1/market/localities` | GET | `category` (str), `radius_m` (int) | Ranked locality comparison table across all 54 Hyderabad localities with cluster profiles. |
 | `/api/v1/market/business` | GET | `osm_id` (str), `category` (str), `radius_m` (int) | Business-centered catchment metrics using exact mapped point coordinates. |
 | `/api/v1/market/competitors` | GET | `locality` (str), `category` (str), `radius_m` (int), `limit` (int) | Nearest competitor POIs sorted ascending by Haversine distance. |
 | `/api/v1/market/business/competitors` | GET | `osm_id` (str), `category` (str), `radius_m` (int), `limit` (int) | Nearest competitor POIs relative to selected business coordinates. |
@@ -42,14 +42,14 @@ All backend endpoints are served under `/api/v1` via FastAPI (`backend/main.py`)
 |---|---|---|---|
 | `/api/v1/market/risk` | POST | `locality`, `category`, `radius_m`, `monthly_rent`, `staff_expenses`, `other_monthly_expenses`, `expected_monthly_revenue` | Directional risk score (0–100), risk band, and breakdown of competitive, cost, and completeness factors. |
 | `/api/v1/market/business/risk` | POST | `osm_id`, `category`, `radius_m`, expenses, revenue | Business-focused risk evaluation from exact business coordinates. |
-| `/api/v1/financial/estimate` | POST | Method (`revenue` or `customers`), cost inputs, revenue / customer inputs, `working_days` | 12-month cash flow projections across Base, Conservative, and Optimistic scenarios; break-even analysis. |
-| `/api/v1/assistant/chat` | POST | `messages` (list), `context` (dict) | Context-grounded conversational responses using NVIDIA NIM API with deterministic fallback. |
+| `/api/v1/financial/estimate` | POST | Method (`revenue` or `customers`), cost inputs, revenue / customer inputs, `working_days` | 12-month cash flow projections across Conservative (-15%), Base, and Optimistic (+15%) revenue scenarios; break-even and payback analysis from user-entered costs. |
+| `/api/v1/assistant/chat` | POST | `messages` (list), `context` (dict) | Context-grounded conversational responses using NVIDIA NIM API (`qwen/qwen4-35b-a3b`). Depends on external NVIDIA availability; no offline deterministic fallback exists. |
 
 ### E. Foundation of Data Science (FDS) Endpoints
 
 | Endpoint | Method | Query Parameters | Response Summary |
 |---|---|---|---|
-| `/api/v1/analytics/eda` | GET | None | Automated profiling across 9 tables: dimensions, missingness, duplicate rows, and IQR outlier counts. |
+| `/api/v1/analytics/eda` | GET | None | Automated profiling across all 12 SQLite tables: dimensions, missingness, duplicate rows, and IQR outlier counts. |
 | `/api/v1/analytics/models` | GET | `category` (str), `radius_m` (int) | Regression model comparisons (OLS, Ridge, Lasso vs Persistence), K-Means cluster evaluations, PCA coordinates, Decision Tree metrics. |
 | `/api/v1/analytics/market-insights` | GET | `locality` (str), `category` (str), `radius_m` (int) | Comprehensive locality intelligence bundle combining descriptive, diagnostic, predictive, and prescriptive analytics. |
 
@@ -60,10 +60,11 @@ All backend endpoints are served under `/api/v1` via FastAPI (`backend/main.py`)
 | Dataset Name | Source & Provenance | Record Count | Attributes | Academic Usage & Caveats |
 |---|---|---|---|---|
 | **OSM Business POIs** | OpenStreetMap Hyderabad extract | 10,193 records (5,409 mapped with category) | `osm_id`, `name`, `category_id`, `latitude`, `longitude`, `inside_ghmc` | Catchment competition and density. Incomplete community mapping; not a commercial tax registry. |
-| **Hyderabad Localities** | Curated urban commercial centers | 16 localities | `id`, `name`, `latitude`, `longitude`, `ward_no`, `circle_no`, `zone` | Analysis anchors. Centroids are approximate neighborhood centers; circular catchments overlap. |
+| **Hyderabad Localities** | Internal approximate neighborhood centres (`LOCALITY_REFERENCE_POINTS`) | 54 localities | `id`, `name`, `latitude`, `longitude`, `ward_no`, `circle_no`, `zone` | Analysis anchors. Centroids are approximate neighborhood centers; circular catchments overlap. |
 | **GHMC Wards** | Official GHMC administrative boundary shapefile | 155 wards | `ward_id`, `ward_no`, `ward_name`, `circle_no`, `zone` | Spatial administrative assignment for municipal data joining. |
-| **GHMC Trade Licences** | GHMC Open Data portal (2022–2023) | 720 monthly circle aggregates | `circle_no`, `month_year`, `applications`, `issued` | Circle-level commercial licensing volume; does not track operational business health. |
-| **GHMC Activity Time Series** | Citywide monthly licence application totals | 52 monthly observations (2022–2026) | `period_start`, `approval_count` | Administrative activity time-series regression benchmarking. |
+| **GHMC Trade Licences** | GHMC Open Data portal (2022–2023) | 720 monthly circle aggregates | `circle_no`, `month_year`, `applications`, `issued` | Circle-level commercial licensing volume; applications do not prove confirmed business openings. |
+| **GHMC Activity Time Series** | Citywide monthly licence application totals | 237,279 raw records aggregated to 52 months (2022–2026) | `period_start`, `approval_count` | Administrative activity time-series regression benchmarking (`baseline_not_beaten`). |
+| **Census 2011 (Archived)** | Historical Hyderabad ward census table | 108 historical ward rows | `ward_no`, `population_total` | Retained for historical context; not joined to locality population due to ward boundary realignment. |
 | **UDISE+ Schools** | Department of School Education (2024–2025) | 3,181 institutions | `school_id`, `ward_no`, `category`, `enrolment` | Ward-level educational density indicator. Coordinated at ward level due to absent lat/lon coordinates. |
 | **TSRTC Bus Stops** | Hyderabad public bus network | 5,028 mapped stops | `stop_id`, `name`, `latitude`, `longitude` | Multi-modal transit accessibility index. Does not measure commuter passenger boardings. |
 | **Hyderabad Metro GTFS** | Hyderabad Metro Rail GTFS specification | 57 stations | `station_id`, `name`, `latitude`, `longitude` | Rapid transit accessibility index. Does not measure passenger turnstile counts. |
@@ -83,10 +84,10 @@ $$\text{HHI} = \sum_{i=1}^{C} \left(\frac{n_i}{N}\right)^2 \times 10000$$
 Where $n_i$ is the count of mapped POIs in category $i$, $N$ is total mapped POIs in the catchment, and $C$ is the number of distinct categories.
 
 ### C. Principal Component Analysis (PCA)
-Given standardized locality feature matrix $X \in \mathbb{R}^{15 \times 8}$ with zero mean and unit variance:
+Given standardized locality feature matrix $X \in \mathbb{R}^{N \times 8}$ ($N=53$ eligible at 2,000m; $N=52$ at 1,000m) with zero mean and unit variance:
 $$\Sigma = \frac{1}{N-1} X^T X, \quad \Sigma v_i = \lambda_i v_i$$
 Principal component coordinates: $Z = X V_2$ where $V_2 = [v_1, v_2]$ are the top 2 eigenvectors.
-$$\text{Explained Variance Ratio } = \frac{\lambda_1 + \lambda_2}{\sum_{j=1}^{8} \lambda_j} = 64.16\% \text{ (at 2000m)}, \quad 59.14\% \text{ (at 1000m)}$$
+$$\text{Explained Variance Ratio } = \frac{\lambda_1 + \lambda_2}{\sum_{j=1}^{8} \lambda_j} = 57.84\% \text{ (at 2000m)}, \quad 50.98\% \text{ (at 1000m)}$$
 
 ### D. Time-Series Persistence Baseline & Error Metrics
 $$\hat{y}_t^{\text{persistence}} = y_{t-1}$$

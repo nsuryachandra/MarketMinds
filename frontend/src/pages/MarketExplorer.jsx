@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import {
   Activity,
@@ -218,10 +218,10 @@ export function MarketExplorer() {
       )}
 
       <div className="grid gap-4 xl:grid-cols-[268px_minmax(0,1fr)]">
-        <GlassPanel className="flex flex-col p-4">
+        <GlassPanel className="self-start p-4">
           <PanelHeader
-            title="Refine view"
-            description="Live filters across every locality."
+            title="Filters"
+            description="Filter and sort every locality."
             icon={SlidersHorizontal}
           />
 
@@ -301,18 +301,9 @@ export function MarketExplorer() {
             </div>
           </div>
 
-          <div className="mt-auto pt-4">
-            <button
-              type="button"
-              className={cn('btn-primary w-full', effectiveShortlist.length < 2 && 'opacity-60')}
-              disabled={effectiveShortlist.length < 2}
-              onClick={compare}
-            >
-              <GitCompareArrows className="h-4 w-4" />
-              Compare {effectiveShortlist.length || 'selected'}
-            </button>
-            <SourceNote className="mt-2">
-              Locality points are approximate reference centres. Circular catchments overlap.
+          <div className="mt-4 pt-1">
+            <SourceNote>
+              Locality points are approximate reference centres, not exact boundaries. Search areas overlap.
             </SourceNote>
           </div>
         </GlassPanel>
@@ -386,8 +377,20 @@ export function MarketExplorer() {
                       </button>
                     )
                   })}
-                <div className="absolute bottom-2 left-2 rounded-md border border-line bg-white/90 px-2 py-1 text-[8.5px] font-semibold text-ink-faint">
-                  {mapMode === 'opportunity' ? 'Green = higher opportunity index' : 'Red = higher mapped competition'}
+                <div className="absolute bottom-2 left-2 flex flex-wrap items-center gap-2 rounded-md border border-line bg-white/95 px-2.5 py-1 text-[8.5px] font-semibold text-ink-mute shadow-2xs">
+                  {mapMode === 'opportunity' ? (
+                    <>
+                      <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-[#079455]" />70+ High</span>
+                      <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-[#DC6803]" />45–69 Mid</span>
+                      <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-[#D92D20]" />&lt;45 Low</span>
+                    </>
+                  ) : (
+                    <>
+                      <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-[#079455]" />&lt;45 Low</span>
+                      <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-[#DC6803]" />45–69 Mid</span>
+                      <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-[#D92D20]" />70+ High</span>
+                    </>
+                  )}
                 </div>
               </div>
             </GlassPanel>
@@ -404,13 +407,13 @@ export function MarketExplorer() {
                     <CartesianGrid vertical={false} stroke="#E5EAF1" strokeDasharray="3 5" />
                     <XAxis
                       dataKey="name"
-                      tick={{ fontSize: 8.5, fill: '#475467', fontWeight: 700 }}
+                      tick={{ fontSize: 9, fill: '#475467', fontWeight: 700 }}
                       axisLine={false}
                       tickLine={false}
                       interval={0}
-                      angle={-32}
+                      angle={-30}
                       textAnchor="end"
-                      height={46}
+                      height={54}
                     />
                     <YAxis domain={[0, 100]} tick={{ fontSize: 9, fill: '#667085' }} axisLine={false} tickLine={false} />
                     <Tooltip content={<ChartTooltip formatter={(value) => `${value}/100`} />} />
@@ -425,7 +428,7 @@ export function MarketExplorer() {
             <GlassPanel className="overflow-hidden">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line/60 px-4 py-3.5">
                 <div>
-                  <p className="font-display text-[14px] font-extrabold text-ink">Locality ledger</p>
+                  <p className="font-display text-[14px] font-extrabold text-ink">Locality rankings</p>
                   <p className="text-[10.5px] text-ink-faint">
                     {filtered.length} of {rows.length} localities shown
                   </p>
@@ -522,15 +525,12 @@ export function MarketExplorer() {
                       </h2>
                       <p className="flex items-center gap-1 text-[10.5px] font-medium text-ink-mute">
                         <MapPin className="h-3 w-3 text-brand-500" />
-                        {selected.zone} · approximate reference point
+                        {selected.zone} · approximate centre
                       </p>
                       {selectedSnapshot?.similarity_cluster?.label && (
-                        <div className="mt-1.5">
-                          <span className="inline-flex items-center gap-1 rounded-md border border-brand-200/60 bg-brand-50 px-2 py-0.5 text-[9.5px] font-bold text-brand-800">
-                            <Sparkles className="h-3 w-3 text-brand-600" />
-                            {selectedSnapshot.similarity_cluster.label}
-                          </span>
-                        </div>
+                        <p className="mt-1 text-[10px] font-semibold text-brand-700">
+                          Profile: {selectedSnapshot.similarity_cluster.label}
+                        </p>
                       )}
                     </div>
                     <CategoryGlyph icon={category?.icon} tint={category?.tint} size="md" />

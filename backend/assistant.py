@@ -12,7 +12,7 @@ from typing import Any
 
 BACKEND_DIR = Path(__file__).resolve().parent
 ENV_FILE = BACKEND_DIR / ".env"
-DEFAULT_MODEL = "minimaxai/minimax-m3.1-flash"
+DEFAULT_MODEL = "qwen/qwen4-35b-a3b"
 DEFAULT_BASE_URL = "https://integrate.api.nvidia.com/v1"
 REQUEST_TIMEOUT_SECONDS = 45
 MAX_CONTEXT_CHARACTERS = 24_000
@@ -187,7 +187,7 @@ def chat(
         "messages": provider_messages,
         "temperature": 0.2,
         "top_p": 0.7,
-        "max_tokens": 900,
+        "max_tokens": 1600,
         "stream": False,
     }
     request = urllib.request.Request(

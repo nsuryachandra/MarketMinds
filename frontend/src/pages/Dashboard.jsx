@@ -10,7 +10,6 @@ import {
   MapPin,
   Search,
   ShieldAlert,
-  Sparkles,
   Store,
   TrendingUp,
 } from 'lucide-react'
@@ -43,7 +42,7 @@ import { ChartTooltip } from '../components/charts/ChartTooltip'
 import { useMarket } from '../context/MarketContext'
 import { useApiResource } from '../hooks/useApiResource'
 import { marketApi } from '../lib/api'
-import { cn, formatNumber, signed } from '../lib/utils'
+import { formatNumber, signed } from '../lib/utils'
 
 function riskDisplay(result) {
   if (!result || result.risk_score === null || result.risk_score === undefined) return null
@@ -188,7 +187,7 @@ export function Dashboard() {
       <PageHeader
         eyebrow="Market overview"
         title="Market overview"
-        description="A clear view of mapped supply, nearby competition, accessibility, historical licence activity, and directional risk for the market you selected."
+        description="Overview of local competition, accessibility, licence application trends, and estimated business risk for your selected market."
         location={
           isBusinessMode
             ? `${business?.name} · ${category?.shortName ?? category?.name}`
@@ -267,7 +266,11 @@ export function Dashboard() {
                 </div>
               </div>
             </div>
-            <Badge tone="neutral">Market data</Badge>
+            <span className="text-[10.5px] font-semibold text-ink-faint">
+              {snapshot?.catchment?.radius_m
+                ? `${snapshot.catchment.radius_m / 1000} km search radius`
+                : ''}
+            </span>
           </div>
 
           <div className="relative mt-6 grid gap-4 sm:grid-cols-[280px_1fr] lg:grid-cols-[290px_1fr] items-stretch">
@@ -278,19 +281,11 @@ export function Dashboard() {
                   <div className="flex items-center gap-1.5">
                     <span className="h-1.5 w-1.5 rounded-full bg-brand-500" />
                     <span className="text-[11px] font-bold uppercase tracking-[0.05em] text-ink-mute">
-                      Opportunity index
+                      Opportunity score
                     </span>
                   </div>
-                  <span
-                    className={cn(
-                      'inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[9.5px] font-bold tracking-tight',
-                      (scores?.opportunity_index ?? 0) >= 60
-                        ? 'bg-jade-50 text-jade-700 border border-jade-200/80'
-                        : 'bg-amber-50 text-amber-700 border border-amber-200/80',
-                    )}
-                  >
-                    <Sparkles className="h-2.5 w-2.5 text-amber-600" />
-                    benchmark
+                  <span className="text-[10px] font-semibold text-ink-faint">
+                    Relative index
                   </span>
                 </div>
 
@@ -298,7 +293,7 @@ export function Dashboard() {
                   {scores?.opportunity_index !== undefined && scores?.opportunity_index !== null ? (
                     <AnimatedNumber
                       value={scores.opportunity_index}
-                      decimals={2}
+                      decimals={1}
                       className="tabular font-display text-[44px] font-extrabold leading-none tracking-[-0.04em] text-ink"
                     />
                   ) : (
@@ -317,31 +312,33 @@ export function Dashboard() {
                   className="w-full"
                 />
                 <div className="mt-2 flex items-center justify-between text-[10.5px] font-medium text-ink-faint">
-                  <span>Market potential</span>
+                  <span>Relative potential</span>
                   <span className="font-bold text-ink-mute">
                     {(scores?.opportunity_index ?? 0) >= 60
-                      ? 'High expansion'
+                      ? 'High relative score'
                       : (scores?.opportunity_index ?? 0) >= 40
-                        ? 'Moderate viability'
-                        : 'Emerging market'}
+                        ? 'Moderate potential'
+                        : 'Developing area'}
                   </span>
                 </div>
               </div>
             </div>
 
-            {/* De-cluttered 4-Metric Unified Strip with Spring Hover Physics */}
+            {/* 4-Metric Unified Strip */}
             <div className="grid grid-cols-2 gap-3">
               <motion.div
                 whileHover={{ y: -3, scale: 1.015 }}
                 transition={{ type: 'spring', stiffness: 380, damping: 25 }}
                 className="rounded-xl border border-line/70 bg-[#FBFCFE] p-3 transition-all duration-200 hover:border-amber-300 hover:shadow-soft cursor-default"
               >
-                <p className="label">Nearby Businesses</p>
+                <p className="label">Local Competitors</p>
                 <p className="tabular mt-1 font-display text-[19px] font-bold text-ink">
-                  <AnimatedNumber value={snapshot?.mapped_poi_count ?? 0} /> Places
+                  <AnimatedNumber value={competitors?.competitor_count ?? snapshot?.mapped_poi_count ?? 0} /> Mapped
                 </p>
                 <p className="mt-0.5 text-[10px] font-medium text-ink-faint">
-                  {cityCategory?.share_of_mapped_pct ?? '—'}% of city mapped supply
+                  {isBusinessMode && snapshot?.mapped_poi_count !== undefined
+                    ? `${formatNumber(snapshot.mapped_poi_count)} total incl. selected`
+                    : `${cityCategory?.share_of_mapped_pct ?? '—'}% of city mapped supply`}
                 </p>
               </motion.div>
 
@@ -350,14 +347,17 @@ export function Dashboard() {
                 transition={{ type: 'spring', stiffness: 380, damping: 25 }}
                 className="rounded-xl border border-line/70 bg-[#FBFCFE] p-3 transition-all duration-200 hover:border-amber-300 hover:shadow-soft cursor-default"
               >
-                <p className="label">Direct Competitors</p>
+                <p className="label">Competition Score</p>
                 <p className="tabular mt-1 font-display text-[19px] font-bold text-ink">
-                  <AnimatedNumber value={competitors?.competitor_count ?? 0} /> Mapped
+                  {scores?.competition_index !== undefined && scores?.competition_index !== null
+                    ? Number(scores.competition_index).toFixed(1)
+                    : '—'}{' '}
+                  <span className="text-[12px] font-semibold text-ink-faint">/ 100</span>
                 </p>
                 <p className="mt-0.5 text-[10px] font-medium text-ink-faint">
                   {competitors?.unnamed_competitor_count
-                    ? `${formatNumber(competitors.unnamed_competitor_count)} unnamed in set`
-                    : 'All named outlets'}
+                    ? `${formatNumber(competitors.unnamed_competitor_count)} unnamed records`
+                    : 'All mapped records named'}
                 </p>
               </motion.div>
 
@@ -371,7 +371,7 @@ export function Dashboard() {
                   <AnimatedNumber value={access?.bus_stops_within_radius ?? 0} /> Bus · <AnimatedNumber value={access?.metro_stations_within_radius ?? 0} /> Metro
                 </p>
                 <p className="mt-0.5 text-[10px] font-medium text-ink-faint">
-                  Access score {scores?.access_index ?? '—'}/100
+                  Access score {scores?.access_index != null ? Number(scores.access_index).toFixed(1) : '—'}/100
                 </p>
               </motion.div>
 
@@ -379,13 +379,17 @@ export function Dashboard() {
                 whileHover={{ y: -3, scale: 1.015 }}
                 transition={{ type: 'spring', stiffness: 380, damping: 25 }}
                 className="rounded-xl border border-line/70 bg-[#FBFCFE] p-3 transition-all duration-200 hover:border-amber-300 hover:shadow-soft cursor-default"
+                title="Measured via Herfindahl-Hirschman Index (HHI, 0–10,000 scale). Higher values mean fewer business categories dominate this area."
               >
-                <p className="label">Concentration</p>
+                <p className="label flex items-center gap-1">
+                  <span>Market Concentration</span>
+                </p>
                 <p className="tabular mt-1 font-display text-[19px] font-bold text-ink">
-                  HHI {snapshot?.category_mix_hhi ?? '—'}
+                  {snapshot?.category_mix_hhi != null ? formatNumber(Math.round(snapshot.category_mix_hhi)) : '—'}{' '}
+                  <span className="text-[11px] font-semibold text-ink-faint">HHI</span>
                 </p>
                 <p className="mt-0.5 text-[10px] font-medium text-ink-faint">
-                  Competition idx {scores?.competition_index ?? '—'}/100
+                  Category diversity (0–10,000)
                 </p>
               </motion.div>
             </div>
@@ -394,8 +398,8 @@ export function Dashboard() {
 
         <GlassPanel className="p-5">
           <PanelHeader
-            title="Directional risk"
-            description="Directional estimate based on mapped supply, historical activity, access, and data quality."
+            title="Business risk score"
+            description="Estimated risk based on local competition, licence activity, access, and data quality."
             icon={ShieldAlert}
             action={
               riskResult ? (
@@ -436,17 +440,17 @@ export function Dashboard() {
             <div className="rounded-xl border border-line/60 bg-white/50 p-2.5">
               <p className="label">Data completeness</p>
               <p className="tabular mt-1 text-[15px] font-extrabold text-ink">
-                {scores?.data_completeness ?? '—'}/100
+                {scores?.data_completeness != null ? `${Number(scores.data_completeness).toFixed(1)}/100` : '—'}
               </p>
             </div>
             <div className="rounded-xl border border-line/60 bg-white/50 p-2.5">
-              <p className="label">GHMC activity</p>
+              <p className="label">GHMC applications</p>
               <p className="tabular mt-1 text-[15px] font-extrabold text-ink">
                 {activity?.circle_application_total_2022_2023
                   ? formatNumber(activity.circle_application_total_2022_2023)
                   : '—'}
               </p>
-              <p className="text-[9px] text-ink-faint">circle applications 2022–23</p>
+              <p className="text-[9px] text-ink-faint">circle total 2022–23</p>
             </div>
           </div>
         </GlassPanel>
@@ -455,8 +459,8 @@ export function Dashboard() {
       <div className="grid gap-4 xl:grid-cols-[1.2fr_1fr]">
         <GlassPanel className="p-5">
           <PanelHeader
-            title="City business mix"
-            description="Mapped OpenStreetMap places across local business types."
+            title="City business distribution"
+            description="Mapped OpenStreetMap places across local business categories."
             icon={BarChart3}
           />
           <div className="mt-3 h-[230px] w-full">
@@ -515,28 +519,28 @@ export function Dashboard() {
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
         <MetricCard
           label="Business density"
-          value={snapshot?.density_per_sq_km ?? '—'}
+          value={snapshot?.density_per_sq_km != null ? Number(snapshot.density_per_sq_km).toFixed(1) : '—'}
           icon={Building2}
           tone="brand"
-          footnote={`per sq km at ${radius / 1000} km radius`}
+          footnote={`per sq km within ${radius / 1000} km radius`}
         />
         <MetricCard
           label="Named share"
-          value={`${snapshot?.named_share_pct ?? '—'}%`}
+          value={snapshot?.named_share_pct != null ? `${Number(snapshot.named_share_pct).toFixed(1)}%` : '—'}
           icon={Store}
           tone="sea"
-          footnote="named mapped outlets in catchment"
+          footnote="named businesses in selected area"
         />
         <MetricCard
           label="Access index"
-          value={scores?.access_index ?? '—'}
+          value={scores?.access_index != null ? Number(scores.access_index).toFixed(1) : '—'}
           icon={MapPin}
           tone="jade"
-          footnote="relative bus, metro, and ward-school context"
+          footnote="bus, metro, and ward-school context"
         />
         <MetricCard
           label="GHMC 2022→2023"
-          value={yoy === null || yoy === undefined ? '—' : signed(yoy)}
+          value={yoy === null || yoy === undefined ? '—' : signed(Number(yoy), 1)}
           icon={TrendingUp}
           tone="gold"
           footnote="reported circle-level licence applications"

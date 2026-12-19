@@ -1,8 +1,8 @@
 # MarketMinds Backend
 
-FastAPI + SQLite backend for the MarketMinds Hyderabad market-intelligence application. It imports the supplied Hyderabad datasets, exposes real-data analysis under `/api/v1`, and powers all nine frontend routes.
+FastAPI + SQLite backend for the MarketMinds Hyderabad market-intelligence application. It imports the supplied Hyderabad datasets, exposes 20 endpoints under `/api/v1`, and powers all 10 frontend routes.
 
-The API never substitutes mock records when a dataset is missing. The optional market assistant uses a server-side NVIDIA model, while every deterministic metric and recommendation boundary remains available without AI.
+The API never substitutes mock records when a dataset is missing. The online market assistant uses a server-side NVIDIA NIM model (`qwen/qwen4-35b-a3b`, with no offline deterministic chat fallback), while every deterministic metric and recommendation boundary remains available without AI.
 
 ## Requirements
 
@@ -36,7 +36,7 @@ The API is available at:
 - `http://127.0.0.1:8000/api/v1`
 - Swagger: `http://127.0.0.1:8000/docs`
 
-The first startup creates `backend/marketminds.db` and imports the datasets. The GHMC workbook import can take roughly 15-30 seconds. Later startups skip sources that already have a successful import, but always refresh the 16 locality reference points.
+The first startup creates `backend/marketminds.db` and imports the datasets. The GHMC workbook import can take roughly 15-30 seconds. Later startups skip sources that already have a successful import, but always refresh the 54 locality reference points and their metadata count.
 
 ## Environment
 
@@ -44,7 +44,7 @@ Create `backend/.env` from `backend/.env.example` and set the server-side NVIDIA
 
 ```text
 NVIDIA_API_KEY=your-key-here
-NVIDIA_MODEL=minimaxai/minimax-m3.1-flash
+NVIDIA_MODEL=qwen/qwen4-35b-a3b
 NVIDIA_BASE_URL=https://integrate.api.nvidia.com/v1
 ```
 
@@ -66,12 +66,12 @@ The default API URL in `src/lib/api.js` is the same address. CORS allows `http:/
 |---|---|---|
 | GET | `/api/v1/health` | Database, source, table-count, and assistant configuration status |
 | GET | `/api/v1/meta/categories` | 13 categories, aliases, mapped counts, and risk weights |
-| GET | `/api/v1/meta/localities` | 16 approximate locality reference points |
-| GET | `/api/v1/meta/data-sources` | Source attribution, dates, status, and limitations |
+| GET | `/api/v1/meta/localities` | 54 approximate locality reference points |
+| GET | `/api/v1/meta/data-sources` | Source attribution, dates, status, and limitations (11 records) |
 | POST | `/api/v1/search/interpret` | Deterministic category, locality, and business search |
 | GET | `/api/v1/market/overview` | Citywide category overview |
 | GET | `/api/v1/market/locality` | Snapshot metrics for one locality and category |
-| GET | `/api/v1/market/localities` | Ranked snapshot metrics for all 16 localities |
+| GET | `/api/v1/market/localities` | Ranked snapshot metrics for all 54 localities |
 | GET | `/api/v1/market/business` | Snapshot centered on a specific mapped business |
 | GET | `/api/v1/market/business/competitors` | Nearby competitors around a specific mapped business |
 | GET | `/api/v1/market/competitors` | Nearby mapped competitors around a locality |
@@ -162,8 +162,8 @@ The latest message must be a non-empty user message. The backend accepts up to 2
 
 ## Assistant behavior
 
-- Model: `minimaxai/minimax-m3.1-flash` by default.
-- Temperature: `0.2`; `top_p`: `0.7`; maximum output: `900` tokens.
+- Model: `qwen/qwen4-35b-a3b` by default.
+- Temperature: `0.2`; `top_p`: `0.7`; maximum output: `1600` tokens.
 - The system prompt treats the supplied analysis context as authoritative data and forbids invented businesses, ratings, rent, footfall, sales, population, or operation status.
 - The assistant must distinguish mapped OSM counts from verified facts and must preserve the application's documented limitations.
 - Provider failures return structured `ai_unavailable`, `ai_rate_limited`, `ai_timeout`, or `ai_provider_error` responses.
@@ -198,7 +198,7 @@ To rebuild from scratch, stop the API, delete `backend/marketminds.db`, and star
 | `bus_stops` | `bus_stops` | 5,028 mapped stops |
 | `metro_gtfs` | `metro_stations` | 57 parent stations |
 | `google_trends` | `search_trends` | 1,310 weekly values across 5 terms |
-| `locality_reference_points` | `localities` | 16 approximate centres |
+| `locality_reference_points` | `localities` | 54 approximate centres |
 
 Cleaned outputs are written to `datasets/processed/`. Raw files are never modified.
 
@@ -255,7 +255,7 @@ npm run build
 npm run lint
 ```
 
-The production build passes. Lint currently has no errors and retains nine pre-existing fast-refresh or set-state warnings outside the Stage 4 page rewrites. All nine routes, deterministic search, explorer-to-comparison navigation, and a live assistant response were also browser-verified against the built frontend and real backend.
+Lint passes with zero errors (pre-existing non-blocking warnings only), the production build succeeds, `backend/test_fds_backend.py` passes across all 7 suites, and all 10 routes, clipboard exports, and the live NVIDIA assistant are verified against the active SQLite database.
 
 ## Files
 
@@ -264,6 +264,8 @@ backend/
 ├── main.py
 ├── database.py
 ├── assistant.py
+├── test_fds_backend.py
+├── test_browser_all_pages.py
 ├── .env.example
 ├── data/
 │   ├── data_loader.py
@@ -275,7 +277,8 @@ backend/
 │   ├── trends.py
 │   ├── risk.py
 │   ├── location.py
-│   └── financial.py
+│   ├── financial.py
+│   └── machine_learning.py
 ├── requirements.txt
 └── README.md
 ```

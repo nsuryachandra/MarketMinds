@@ -1,10 +1,12 @@
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import {
   Activity,
   ArrowDownRight,
   ArrowUpRight,
   BarChart3,
+  ChevronDown,
+  ChevronUp,
   Info,
   LineChart as LineChartIcon,
   MapPin,
@@ -60,6 +62,7 @@ export function MarketTrends() {
   const navigate = useNavigate()
   const { category, categoryId, dataReady, metaLoading, metaError, reloadMeta } = useMarket()
   const [circleNo, setCircleNo] = usePageState('trends:circleNo', null)
+  const [showModelDetails, setShowModelDetails] = useState(false)
   const result = useApiResource(
     ({ signal }) =>
       marketApi.getTrends(
@@ -146,9 +149,9 @@ export function MarketTrends() {
   return (
     <div className="space-y-5">
       <PageHeader
-        eyebrow="Historical intelligence"
+        eyebrow="Historical trends"
         title="Market trends"
-        description="Read the supplied historical activity without pretending it is current category demand. GHMC values are reported licence applications by circle; Google Trends values are relative search interest."
+        description="Explore historical GHMC trade licence applications across circles alongside relative Google search interest where available."
         location={circleNo ? `${circleOptions.find((item) => String(circleNo) === item.value)?.label ?? 'Selected circle'} · GHMC` : 'Hyderabad · GHMC 2022–2023'}
         actions={
           <>
@@ -407,20 +410,35 @@ export function MarketTrends() {
               </p>
             </>
           ) : (
-            <div className="mt-4">
-              <EmptyBlock
-                title="No Google Trends series for this category"
-                description={
-                  data?.google_trends_note ||
-                  'The approved trend categories are restaurants, grocery, fashion, pharmacy, and fitness.'
-                }
-                icon={Search}
-              />
-              <div className="mt-3 rounded-xl border border-brand-100/70 bg-brand-50/40 p-3">
-                <p className="text-[10px] font-bold text-brand-900">What is still available</p>
-                <p className="mt-0.5 text-[9px] leading-relaxed text-ink-mute">
-                  The GHMC application activity is not category-specific. It remains visible for historical
-                  context, but it must not be presented as demand for {category.name}.
+            <div className="mt-4 space-y-3">
+              <div className="rounded-xl border border-line bg-[#FBFCFE] p-4">
+                <div className="flex items-start gap-2.5">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-line bg-white text-ink-mute">
+                    <Search className="h-4 w-4" />
+                  </span>
+                  <div>
+                    <p className="text-[12px] font-bold text-ink">
+                      No search trend series for {category.name}
+                    </p>
+                    <p className="mt-1 text-[10.5px] leading-relaxed text-ink-mute">
+                      {data?.google_trends_note ||
+                        'Google Trends tracking is only mapped for five categories.'}
+                    </p>
+                  </div>
+                </div>
+                <div className="mt-3 flex flex-wrap gap-1.5 border-t border-line/60 pt-2.5">
+                  <span className="text-[9.5px] font-semibold text-ink-faint">Supported categories:</span>
+                  {['Restaurants', 'Grocery', 'Fashion', 'Pharmacy', 'Fitness'].map((item) => (
+                    <span key={item} className="rounded-md border border-line bg-white px-2 py-0.5 text-[9.5px] font-semibold text-ink-soft">
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              </div>
+              <div className="rounded-xl border border-brand-100/70 bg-brand-50/40 p-3">
+                <p className="text-[10px] font-bold text-brand-900">Historical GHMC context remains active</p>
+                <p className="mt-0.5 text-[9.5px] leading-relaxed text-ink-mute">
+                  GHMC licence application trends reflect overall commercial activity across circles rather than category-specific customer demand.
                 </p>
               </div>
             </div>
@@ -532,11 +550,11 @@ export function MarketTrends() {
           <div className="mt-3 rounded-xl border border-gold-100 bg-gold-50/60 p-3">
             <p className="flex items-center gap-1.5 text-[9.5px] font-bold text-gold-800">
               <Info className="h-3 w-3" />
-              Interpretation boundary
+              Data limitations
             </p>
             <p className="mt-1 text-[9px] leading-relaxed text-gold-800/80">
-              A licence application is not a confirmed opening, and GHMC data is aggregated by circle. Use it as
-              historical context, not as proof of current demand or category momentum.
+              A licence application is not a confirmed business opening, and GHMC data is grouped by circle. Use it
+              as historical context rather than a measure of current demand.
             </p>
           </div>
           <button
@@ -544,145 +562,181 @@ export function MarketTrends() {
             onClick={() => navigate('/market-assistant')}
             className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-xl border border-line/70 bg-white/50 py-2 text-[10.5px] font-bold text-brand-700 transition-colors hover:bg-white"
           >
-            Discuss this series with the assistant
+            Ask the assistant about these trends
           </button>
         </GlassPanel>
       </div>
 
       {(searchModels?.candidate_models?.length > 0 || ghmcModels?.candidate_models?.length > 0) && (
-        <div className="grid gap-4 xl:grid-cols-2">
-          {searchModels?.candidate_models?.length > 0 && (
-            <GlassPanel className="p-5">
-              <PanelHeader
-                eyebrow="Predictive analytics"
-                title={`${searchModels.term_label || category.name} search-interest regression`}
-                description="Evaluating Linear, Ridge, and Lasso regression against a persistence baseline on 52-week chronological holdout."
-                icon={TrendingUp}
-                action={
-                  searchModels.status === 'validated' ? (
-                    <Badge tone="jade">Holdout validated</Badge>
-                  ) : searchModels.status === 'mixed_performance' ? (
-                    <Badge tone="brand">Mixed performance (RMSE lead)</Badge>
-                  ) : (
-                    <Badge tone="gold">Baseline reference</Badge>
-                  )
-                }
-              />
-              {searchModels.forecast && (
-                <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-jade-100 bg-jade-50/50 p-3">
-                  <div>
-                    <p className="text-[9px] font-bold uppercase tracking-[0.08em] text-jade-800">
-                      Next week forecast ({searchModels.forecast.target_week})
-                    </p>
-                    <p className="tabular mt-0.5 text-[15px] font-extrabold text-jade-900">
-                      {searchModels.forecast.predicted_interest} / 100
-                      <span className="ml-2 text-[10px] font-medium text-jade-700">
-                        (±1.96 s_e range: {searchModels.forecast.confidence_interval_95.lower} – {searchModels.forecast.confidence_interval_95.upper})
-                      </span>
-                    </p>
-                  </div>
-                  <span className="chip text-[9px] text-jade-800">{searchModels.forecast.model_used}</span>
-                </div>
-              )}
-              <div className="mt-3 overflow-hidden rounded-xl border border-line/60">
-                <table className="w-full text-left">
-                  <thead className="bg-white/55 text-[8.5px] font-bold uppercase tracking-[0.1em] text-ink-faint">
-                    <tr>
-                      <th className="px-3 py-2">Model</th>
-                      <th className="px-3 py-2 text-right">MAE</th>
-                      <th className="px-3 py-2 text-right">RMSE</th>
-                      <th className="px-3 py-2 text-right">R²</th>
-                      <th className="px-3 py-2 text-right">Evaluation</th>
-                    </tr>
-                  </thead>
-                  <tbody className="text-[10.5px]">
-                    <tr className="border-t border-line/40 bg-ink-faint/5 font-medium text-ink-mute">
-                      <td className="px-3 py-2 font-semibold">Persistence (Lag-1 baseline)</td>
-                      <td className="tabular px-3 py-2 text-right">{searchModels.baseline_persistence?.mae ?? '—'}</td>
-                      <td className="tabular px-3 py-2 text-right">{searchModels.baseline_persistence?.rmse ?? '—'}</td>
-                      <td className="tabular px-3 py-2 text-right">{searchModels.baseline_persistence?.r2 ?? '—'}</td>
-                      <td className="px-3 py-2 text-right text-[9.5px] text-ink-faint">Benchmark</td>
-                    </tr>
-                    {searchModels.candidate_models.map((row) => (
-                      <tr key={row.model_name} className="border-t border-line/40">
-                        <td className="px-3 py-2 font-bold text-ink">{row.model_name}</td>
-                        <td className="tabular px-3 py-2 text-right font-semibold text-ink-soft">{row.mae}</td>
-                        <td className="tabular px-3 py-2 text-right font-semibold text-ink-soft">{row.rmse}</td>
-                        <td className="tabular px-3 py-2 text-right font-semibold text-ink-soft">{row.r2}</td>
-                        <td className="px-3 py-2 text-right">
-                          {row.performance_summary === 'improves_both' ? (
-                            <span className="text-[9.5px] font-bold text-jade-700">Improves RMSE & MAE</span>
-                          ) : row.beats_baseline_rmse ? (
-                            <span className="text-[9.5px] font-bold text-brand-700">Improves RMSE ({row.rmse_improvement_pct}%)</span>
-                          ) : (
-                            <span className="text-[9.5px] font-semibold text-ink-faint">Inferior to baseline</span>
-                          )}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-              <p className="mt-2 text-[9px] leading-relaxed text-ink-mute">
-                Relative search interest on a 0–100 scale. Evaluated on a 52-week chronological test holdout with zero lookahead leakage.
+        <GlassPanel className="p-5">
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <p className="label">Forecasting & trend check</p>
+              <h2 className="mt-1 font-display text-[17px] font-bold tracking-[-0.025em] text-ink">
+                Historical trend outlook
+              </h2>
+              <p className="mt-1 max-w-2xl text-[11px] leading-relaxed text-ink-mute">
+                {ghmcModels?.candidate_models?.length > 0
+                  ? 'Available historical GHMC licence application data does not support a reliable forward forecast beyond recent baseline levels, so no long-term administrative projection is displayed.'
+                  : 'Historical trend checks compare short-term model estimates against recent baseline levels.'}
               </p>
-            </GlassPanel>
-          )}
+            </div>
+            <button
+              type="button"
+              onClick={() => setShowModelDetails((prev) => !prev)}
+              className="btn-secondary h-8 px-3 text-[10.5px]"
+              aria-expanded={showModelDetails}
+            >
+              {showModelDetails ? (
+                <>
+                  Hide model details
+                  <ChevronUp className="h-3.5 w-3.5" />
+                </>
+              ) : (
+                <>
+                  Technical model details
+                  <ChevronDown className="h-3.5 w-3.5" />
+                </>
+              )}
+            </button>
+          </div>
 
-          {ghmcModels?.candidate_models?.length > 0 && (
-            <GlassPanel className="p-5">
-              <PanelHeader
-                eyebrow="Administrative series evaluation"
-                title="GHMC licence approvals regression check"
-                description="Holdout evaluation of linear models against naive previous-month persistence on municipal records."
-                icon={BarChart3}
-                action={<Badge tone="gold">Baseline not beaten</Badge>}
-              />
-              <div className="mt-3 rounded-xl border border-gold-100 bg-gold-50/60 p-3">
-                <p className="text-[10px] font-bold text-gold-900">Academic Data Science finding</p>
-                <p className="mt-0.5 text-[9px] leading-relaxed text-gold-800/90">
-                  {ghmcModels.message}
+          {searchModels?.forecast && (
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-jade-100 bg-jade-50/50 p-3">
+              <div>
+                <p className="text-[9.5px] font-bold uppercase tracking-[0.06em] text-jade-800">
+                  Short-term search interest estimate ({searchModels.forecast.target_week})
+                </p>
+                <p className="tabular mt-0.5 text-[14px] font-extrabold text-jade-900">
+                  {searchModels.forecast.predicted_interest} / 100 relative interest
+                  <span className="ml-2 text-[10px] font-medium text-jade-700">
+                    (Expected range: {searchModels.forecast.confidence_interval_95.lower} – {searchModels.forecast.confidence_interval_95.upper})
+                  </span>
                 </p>
               </div>
-              <div className="mt-3 overflow-hidden rounded-xl border border-line/60">
-                <table className="w-full text-left">
-                  <thead className="bg-white/55 text-[8.5px] font-bold uppercase tracking-[0.1em] text-ink-faint">
-                    <tr>
-                      <th className="px-3 py-2">Model</th>
-                      <th className="px-3 py-2 text-right">MAE</th>
-                      <th className="px-3 py-2 text-right">RMSE</th>
-                      <th className="px-3 py-2 text-right">R²</th>
-                      <th className="px-3 py-2 text-right">Status</th>
-                    </tr>
-                  </thead>
-                  <tbody className="text-[10.5px]">
-                    <tr className="border-t border-line/40 bg-ink-faint/5 font-medium text-ink-mute">
-                      <td className="px-3 py-2 font-semibold">Persistence (Lag-1 baseline)</td>
-                      <td className="tabular px-3 py-2 text-right">{ghmcModels.baseline_persistence?.mae ?? '—'}</td>
-                      <td className="tabular px-3 py-2 text-right">{ghmcModels.baseline_persistence?.rmse ?? '—'}</td>
-                      <td className="tabular px-3 py-2 text-right">{ghmcModels.baseline_persistence?.r2 ?? '—'}</td>
-                      <td className="px-3 py-2 text-right text-[9.5px] font-bold text-jade-700">Best reference</td>
-                    </tr>
-                    {ghmcModels.candidate_models.map((row) => (
-                      <tr key={row.model_name} className="border-t border-line/40">
-                        <td className="px-3 py-2 font-bold text-ink">{row.model_name}</td>
-                        <td className="tabular px-3 py-2 text-right font-semibold text-ink-soft">{row.mae}</td>
-                        <td className="tabular px-3 py-2 text-right font-semibold text-ink-soft">{row.rmse}</td>
-                        <td className="tabular px-3 py-2 text-right font-semibold text-ink-soft">{row.r2}</td>
-                        <td className="px-3 py-2 text-right text-[9.5px] font-semibold text-coral-600">
-                          Inferior to baseline
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-              <p className="mt-2 text-[9px] leading-relaxed text-ink-mute">
-                Evaluated on 12-month holdout. Municipal licence filings are administrative records; no extrapolation is shown when models underperform naive persistence.
-              </p>
-            </GlassPanel>
+              <span className="chip text-[9px] text-jade-800">{searchModels.term_label || category.name}</span>
+            </div>
           )}
-        </div>
+
+          {showModelDetails && (
+            <div className="mt-4 grid gap-4 border-t border-line/60 pt-4 xl:grid-cols-2">
+              {searchModels?.candidate_models?.length > 0 && (
+                <div className="rounded-xl border border-line/70 bg-white/60 p-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <p className="text-[12px] font-bold text-ink">
+                        {searchModels.term_label || category.name} search-interest evaluation
+                      </p>
+                      <p className="text-[10px] text-ink-faint">
+                        Linear, Ridge, and Lasso vs. persistence baseline (52-week holdout)
+                      </p>
+                    </div>
+                    {searchModels.status === 'validated' ? (
+                      <Badge tone="jade">Holdout validated</Badge>
+                    ) : searchModels.status === 'mixed_performance' ? (
+                      <Badge tone="brand">Mixed performance (RMSE lead)</Badge>
+                    ) : (
+                      <Badge tone="gold">Baseline reference</Badge>
+                    )}
+                  </div>
+                  <div className="mt-3 overflow-hidden rounded-xl border border-line/60">
+                    <table className="w-full text-left">
+                      <thead className="bg-white/55 text-[8.5px] font-bold uppercase tracking-[0.1em] text-ink-faint">
+                        <tr>
+                          <th className="px-3 py-2">Model</th>
+                          <th className="px-3 py-2 text-right">MAE</th>
+                          <th className="px-3 py-2 text-right">RMSE</th>
+                          <th className="px-3 py-2 text-right">R²</th>
+                          <th className="px-3 py-2 text-right">Evaluation</th>
+                        </tr>
+                      </thead>
+                      <tbody className="text-[10.5px]">
+                        <tr className="border-t border-line/40 bg-ink-faint/5 font-medium text-ink-mute">
+                          <td className="px-3 py-2 font-semibold">Persistence (Lag-1 baseline)</td>
+                          <td className="tabular px-3 py-2 text-right">{searchModels.baseline_persistence?.mae ?? '—'}</td>
+                          <td className="tabular px-3 py-2 text-right">{searchModels.baseline_persistence?.rmse ?? '—'}</td>
+                          <td className="tabular px-3 py-2 text-right">{searchModels.baseline_persistence?.r2 ?? '—'}</td>
+                          <td className="px-3 py-2 text-right text-[9.5px] text-ink-faint">Benchmark</td>
+                        </tr>
+                        {searchModels.candidate_models.map((row) => (
+                          <tr key={row.model_name} className="border-t border-line/40">
+                            <td className="px-3 py-2 font-bold text-ink">{row.model_name}</td>
+                            <td className="tabular px-3 py-2 text-right font-semibold text-ink-soft">{row.mae}</td>
+                            <td className="tabular px-3 py-2 text-right font-semibold text-ink-soft">{row.rmse}</td>
+                            <td className="tabular px-3 py-2 text-right font-semibold text-ink-soft">{row.r2}</td>
+                            <td className="px-3 py-2 text-right">
+                              {row.performance_summary === 'improves_both' ? (
+                                <span className="text-[9.5px] font-bold text-jade-700">Improves RMSE & MAE</span>
+                              ) : row.beats_baseline_rmse ? (
+                                <span className="text-[9.5px] font-bold text-brand-700">Improves RMSE ({row.rmse_improvement_pct}%)</span>
+                              ) : (
+                                <span className="text-[9.5px] font-semibold text-ink-faint">Below baseline</span>
+                              )}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              )}
+
+              {ghmcModels?.candidate_models?.length > 0 && (
+                <div className="rounded-xl border border-line/70 bg-white/60 p-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <p className="text-[12px] font-bold text-ink">
+                        GHMC licence applications model check
+                      </p>
+                      <p className="text-[10px] text-ink-faint">
+                        12-month holdout against naive persistence baseline
+                      </p>
+                    </div>
+                    <Badge tone="gold">Baseline not beaten</Badge>
+                  </div>
+                  <div className="mt-2.5 rounded-lg border border-gold-100 bg-gold-50/60 p-2.5">
+                    <p className="text-[9.5px] leading-relaxed text-gold-800/90">
+                      {ghmcModels.message}
+                    </p>
+                  </div>
+                  <div className="mt-3 overflow-hidden rounded-xl border border-line/60">
+                    <table className="w-full text-left">
+                      <thead className="bg-white/55 text-[8.5px] font-bold uppercase tracking-[0.1em] text-ink-faint">
+                        <tr>
+                          <th className="px-3 py-2">Model</th>
+                          <th className="px-3 py-2 text-right">MAE</th>
+                          <th className="px-3 py-2 text-right">RMSE</th>
+                          <th className="px-3 py-2 text-right">R²</th>
+                          <th className="px-3 py-2 text-right">Status</th>
+                        </tr>
+                      </thead>
+                      <tbody className="text-[10.5px]">
+                        <tr className="border-t border-line/40 bg-ink-faint/5 font-medium text-ink-mute">
+                          <td className="px-3 py-2 font-semibold">Persistence (Lag-1 baseline)</td>
+                          <td className="tabular px-3 py-2 text-right">{ghmcModels.baseline_persistence?.mae ?? '—'}</td>
+                          <td className="tabular px-3 py-2 text-right">{ghmcModels.baseline_persistence?.rmse ?? '—'}</td>
+                          <td className="tabular px-3 py-2 text-right">{ghmcModels.baseline_persistence?.r2 ?? '—'}</td>
+                          <td className="px-3 py-2 text-right text-[9.5px] font-bold text-jade-700">Best reference</td>
+                        </tr>
+                        {ghmcModels.candidate_models.map((row) => (
+                          <tr key={row.model_name} className="border-t border-line/40">
+                            <td className="px-3 py-2 font-bold text-ink">{row.model_name}</td>
+                            <td className="tabular px-3 py-2 text-right font-semibold text-ink-soft">{row.mae}</td>
+                            <td className="tabular px-3 py-2 text-right font-semibold text-ink-soft">{row.rmse}</td>
+                            <td className="tabular px-3 py-2 text-right font-semibold text-ink-soft">{row.r2}</td>
+                            <td className="px-3 py-2 text-right text-[9.5px] font-semibold text-coral-600">
+                              Below baseline
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
+        </GlassPanel>
       )}
 
       <div className="grid gap-2 px-1 md:grid-cols-3">

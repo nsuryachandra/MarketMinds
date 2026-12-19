@@ -738,10 +738,10 @@ def evaluate_search_interest_regression(
 
         if m_rmse < best_rmse:
             best_rmse = m_rmse
-            best_candidate = (name, model, record)
+            best_candidate = (name, model, record, y_test - preds)
 
     # Final model selection based on primary metric: RMSE
-    best_name, best_model_obj, best_record = best_candidate
+    best_name, best_model_obj, best_record, best_holdout_residuals = best_candidate
     has_candidate_beating_rmse = any(r["beats_baseline_rmse"] for r in model_results)
     has_candidate_beating_both = any(r["beats_baseline_rmse"] and r["beats_baseline_mae"] for r in model_results)
 
@@ -754,7 +754,11 @@ def evaluate_search_interest_regression(
 
     forecast = None
     if has_candidate_beating_rmse:
-        full_X_scaled = scaler.fit_transform(complete.loc[:, TREND_FEATURES])
+        # Preserve genuine out-of-sample holdout residuals before refitting on full history
+        res_std = float(np.std(best_holdout_residuals, ddof=1)) if len(best_holdout_residuals) > 1 else 1.0
+
+        full_scaler = StandardScaler()
+        full_X_scaled = full_scaler.fit_transform(complete.loc[:, TREND_FEATURES])
         best_model_obj.fit(full_X_scaled, complete["interest"])
 
         latest = frame.iloc[-1]
@@ -769,11 +773,8 @@ def evaluate_search_interest_regression(
             "week_cos": float(np.cos(2.0 * np.pi * next_week_num / 52.0)),
         }
         next_df = pd.DataFrame([next_features], columns=list(TREND_FEATURES))
-        next_scaled = scaler.transform(next_df)
+        next_scaled = full_scaler.transform(next_df)
         pred_val = float(best_model_obj.predict(next_scaled)[0])
-
-        residuals = y_test - best_model_obj.predict(X_test_scaled)
-        res_std = float(np.std(residuals, ddof=1)) if len(residuals) > 1 else 1.0
 
         forecast = {
             "target_week": str((latest["week_start"] + timedelta(days=7)).date()),

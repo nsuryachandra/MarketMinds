@@ -364,9 +364,9 @@ function AssistantWorkspace() {
     <div className="space-y-5">
       <PageHeader
         eyebrow="Market briefing"
-        title="MarketMinds Assistant"
-        description="Ask about the selected market in plain language. Answers combine the live analysis with AI-generated explanation, while the underlying metrics remain the source of truth."
-        location={`${isBusinessMode ? business?.name : locality?.name} · ${category?.name}`}
+        title="Market Assistant"
+        description="Ask questions about the selected market. AI-generated explanations are grounded in the live analysis metrics shown alongside the chat."
+        location={`${isBusinessMode ? business?.name : locality?.name} · ${category?.name} · ${radius / 1000} km`}
         actions={
           <>
             <button type="button" className="btn-secondary" onClick={clearChat}>
@@ -380,35 +380,6 @@ function AssistantWorkspace() {
           </>
         }
       />
-
-      <div className="flex flex-col gap-3 rounded-2xl border border-line bg-white p-4 shadow-xs sm:flex-row sm:items-center">
-        <div className="flex min-w-0 items-center gap-3">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[linear-gradient(145deg,#141416,#C8792C)] text-white shadow-sm">
-            <Sparkles className="h-4.5 w-4.5" />
-          </span>
-          <div className="min-w-0">
-            <p className="text-[12.5px] font-bold text-ink">MarketMinds Assistant</p>
-            <p className="text-[10px] font-medium text-ink-mute">AI-powered market explanations</p>
-          </div>
-        </div>
-        <div className="flex flex-wrap items-center gap-2 sm:ml-auto sm:justify-end">
-          <span className="chip">{category.name}</span>
-          <span className="chip">{isBusinessMode ? business.name : locality?.name}</span>
-          <span className="chip">{radius / 1000} km</span>
-          <span className="chip">{formatNumber(snapshot?.mapped_poi_count ?? 0)} mapped businesses</span>
-          <span
-            className={cn(
-              'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[9.5px] font-bold',
-              configured
-                ? 'border-jade-200 bg-jade-50 text-jade-700'
-                : 'border-line bg-surface-subtle text-ink-mute',
-            )}
-          >
-            <span className={cn('h-1.5 w-1.5 rounded-full', configured ? 'bg-jade-500' : 'bg-ink-faint')} />
-            {configured ? 'Available' : 'Unavailable'}
-          </span>
-        </div>
-      </div>
 
       {!configured && (
         <div className="flex items-start gap-2.5 rounded-2xl border border-line bg-surface-subtle px-4 py-3.5">
@@ -438,17 +409,17 @@ function AssistantWorkspace() {
               </div>
               <div className="min-w-0">
                 <p className="font-display text-[13px] font-extrabold tracking-[-0.02em] text-ink">
-                  MarketMinds Assistant
+                  Conversation
                 </p>
                 <p className="truncate text-[9.5px] font-medium text-ink-faint">
-                  Grounded in {isBusinessMode ? business?.name : locality?.name} · {category?.name}
+                  Context: {isBusinessMode ? business?.name : locality?.name} · {category?.name} · {radius / 1000} km
                 </p>
               </div>
             </div>
             {configured ? (
-              <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-jade-200/60 bg-jade-50/70 px-2 py-0.5 text-[9px] font-bold text-jade-700">
+              <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-jade-200/60 bg-jade-50/70 px-2.5 py-0.5 text-[9.5px] font-bold text-jade-700">
                 <span className="h-1.5 w-1.5 rounded-full bg-jade-500" />
-                Ready
+                Online
               </span>
             ) : (
               <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-line bg-surface-subtle px-2 py-0.5 text-[9px] font-bold text-ink-mute">
@@ -547,18 +518,17 @@ function AssistantWorkspace() {
           </div>
 
           <div className="border-t border-line/60 bg-white/40 px-3 pb-3 pt-2.5">
-            <div className="scroll-slim mb-2 flex items-center gap-1.5 overflow-x-auto pb-0.5">
+            <div className="mb-2 flex flex-wrap items-center gap-1.5">
               {prompts.map((prompt) => (
                 <button
                   key={prompt}
                   type="button"
                   disabled={!canSend}
                   onClick={() => sendQuestion(prompt)}
-                  className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-line bg-white px-2.5 py-1 text-[9.5px] font-semibold text-ink-mute transition-colors hover:border-brand-200 hover:bg-brand-50/40 hover:text-brand-700 disabled:cursor-not-allowed disabled:opacity-50"
-                  title={prompt}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-2.5 py-1 text-left text-[9.5px] font-semibold text-ink-mute transition-colors hover:border-brand-200 hover:bg-brand-50/40 hover:text-brand-700 disabled:cursor-not-allowed disabled:opacity-50"
                 >
-                  <MessageSquare className="h-3 w-3 text-brand-500" />
-                  {prompt.length > 46 ? `${prompt.slice(0, 44)}…` : prompt}
+                  <MessageSquare className="h-3 w-3 shrink-0 text-brand-500" />
+                  <span>{prompt}</span>
                 </button>
               ))}
             </div>
@@ -610,23 +580,18 @@ function AssistantWorkspace() {
         <div className="space-y-4">
           <GlassPanel className="p-5">
             <PanelHeader
-              eyebrow="Grounded context"
-              title="What the assistant can see"
-              description="A compact snapshot of the selected real-data scope."
+              eyebrow="Selected market"
+              title="Market context"
+              description="Live metrics referenced by the assistant."
               icon={Store}
-              action={<span className="chip">Read-only</span>}
             />
             <div className="mt-3 grid grid-cols-2 gap-2">
               <div className="rounded-xl border border-line/60 bg-white/45 p-2.5">
-                <p className="text-[8px] font-bold uppercase tracking-[0.08em] text-ink-faint">Mapped businesses</p>
-                <p className="tabular mt-0.5 text-[16px] font-extrabold text-ink">
-                  {formatNumber(snapshot?.mapped_poi_count ?? 0)}
+                <p className="text-[8px] font-bold uppercase tracking-[0.08em] text-ink-faint">
+                  {isBusinessMode ? 'Nearby competitors' : 'Local businesses'}
                 </p>
-              </div>
-              <div className="rounded-xl border border-line/60 bg-white/45 p-2.5">
-                <p className="text-[8px] font-bold uppercase tracking-[0.08em] text-ink-faint">Nearby mapped</p>
                 <p className="tabular mt-0.5 text-[16px] font-extrabold text-ink">
-                  {formatNumber(competitors?.competitor_count ?? 0)}
+                  {formatNumber(isBusinessMode ? competitors?.competitor_count ?? 0 : snapshot?.mapped_poi_count ?? 0)}
                 </p>
               </div>
               <div className="rounded-xl border border-line/60 bg-white/45 p-2.5">
@@ -637,37 +602,35 @@ function AssistantWorkspace() {
                 </p>
               </div>
               <div className="rounded-xl border border-line/60 bg-white/45 p-2.5">
-                <p className="text-[8px] font-bold uppercase tracking-[0.08em] text-ink-faint">Risk</p>
+                <p className="text-[8px] font-bold uppercase tracking-[0.08em] text-ink-faint">Risk score</p>
                 <p className="tabular mt-0.5 text-[16px] font-extrabold text-ink">
                   {risk?.risk_score ?? '—'}
                   <span className="ml-0.5 text-[8px] text-ink-faint">/100</span>
                 </p>
               </div>
+              <div className="rounded-xl border border-line/60 bg-white/45 p-2.5">
+                <p className="text-[8px] font-bold uppercase tracking-[0.08em] text-ink-faint">Data completeness</p>
+                <p className="tabular mt-0.5 text-[16px] font-extrabold text-ink">
+                  {scores.data_completeness ?? '—'}
+                  <span className="ml-0.5 text-[8px] text-ink-faint">/100</span>
+                </p>
+              </div>
             </div>
-            <div className="mt-2.5 space-y-2">
-              <div>
-                <div className="flex justify-between text-[9.5px] font-semibold text-ink-mute">
-                  <span>Competition index</span>
-                  <span>{scores.competition_index ?? '—'}/100</span>
-                </div>
-                <Meter value={scores.competition_index ?? 0} tone="coral" height="xs" className="mt-1" />
+            <div className="mt-2.5">
+              <div className="flex justify-between text-[9.5px] font-semibold text-ink-mute">
+                <span>Competition score</span>
+                <span>{scores.competition_index ?? '—'}/100</span>
               </div>
-              <div>
-                <div className="flex justify-between text-[9.5px] font-semibold text-ink-mute">
-                  <span>Data completeness</span>
-                  <span>{scores.data_completeness ?? '—'}/100</span>
-                </div>
-                <Meter value={scores.data_completeness ?? 0} tone="gold" height="xs" className="mt-1" />
-              </div>
+              <Meter value={scores.competition_index ?? 0} tone="coral" height="xs" className="mt-1" />
             </div>
             <div className="mt-3 rounded-xl border border-line/60 bg-white/40 p-2.5 text-[9.5px] leading-relaxed text-ink-mute">
-              <p className="font-bold text-ink">Analysis centre</p>
+              <p className="font-bold text-ink">Selected centre</p>
               <p className="mt-0.5">{snapshot?.catchment?.center_label ?? '—'}</p>
               <p className="mt-0.5 text-ink-faint">
                 {snapshot?.catchment?.center_kind
                   ? snapshot.catchment.center_kind.replaceAll('_', ' ')
                   : 'Approximate context'}{' '}
-                · {radius / 1000} km circular catchment
+                · {radius / 1000} km search radius
               </p>
             </div>
             {snapshot?.data_status === 'insufficient_data' && (
@@ -687,22 +650,22 @@ function AssistantWorkspace() {
 
           <GlassPanel className="p-4">
             <PanelHeader
-              eyebrow="Data boundaries"
-              title="Included limitations"
-              description="The assistant is instructed to preserve these boundaries."
+              eyebrow="Transparency"
+              title="Data limitations"
+              description="Key limits applied to assistant answers."
               icon={Info}
             />
             <div className="mt-3 space-y-2">
-              {(snapshot?.data_notes ?? []).slice(0, 5).map((note) => (
-                <SourceNote key={note}>{note}</SourceNote>
+              {(snapshot?.data_notes ?? []).slice(0, 3).map((note) => (
+                <SourceNote key={note}>{humanizeMarketText(note)}</SourceNote>
               ))}
               {!snapshot?.data_notes?.length && (
-                <SourceNote>Mapped businesses come from OpenStreetMap and are not a verified business register.</SourceNote>
+                <SourceNote>Mapped businesses come from OpenStreetMap and are not a complete business register.</SourceNote>
               )}
             </div>
             <div className="mt-2 flex items-center gap-1.5 text-[8.5px] font-semibold text-jade-700">
               <CheckCircle2 className="h-3 w-3" />
-              Includes risk, nearby businesses, locality rankings, and trends
+              Includes risk, nearby competitors, locality rankings, and trends
             </div>
           </GlassPanel>
         </div>
